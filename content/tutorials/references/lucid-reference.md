@@ -833,11 +833,18 @@ The result of a logical invert is a single bit. It is `1` if `expr` is equal to 
 
 The negate operator allows you to negate the 2's complement interpretation of an array.
 
-It takes the form `-expr` where `expr` must be a 1-D array or bit.  The result is the negative value of `expr`. The width of the result is always 1 bit wider than `expr` to accommodate overflow.
+It takes the form `-expr` where `expr` must be a 1-D array or bit.  
+The result is the negative value of `expr`. 
 
-For example, `-4b0001` is equal to `5b11111`.
+The width of the result is the same as `expr` if `expr` is a signal.
 
-Using this operator does not mark the value to be considered [signed](#signed).
+If `expr` is a constant value, the width will be expanded to fit the negative value.
+If the width is wider than required, it will not be reduced.
+
+For example, `-2b11` is equal to `$signed(3b101)`.
+
+Using this operator marks the value as [signed](#signed).
+
 ## Multiply and Divide
 
 The multiply and divide operators do what you would expect, they multiply or divide two expressions.
@@ -1207,7 +1214,7 @@ In the table below, the argument type of _Value_ means a 1-D array or bit. In ot
 
 | Function                                  | Argument Type                                                          | Purpose                                                                                                                                                                                                                                                                                                                                                                  |
 |-------------------------------------------|------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `$width(expr, dim)`                       | `expr` is an array and `dim` is a constant value                       | Provides the width of `expr` on dimension `dim`. If `expr` is a 1-D array or bit, `dim` is optional and assumed to be `0`. If `expr` is a multi-dimensional array, then `dim` is required. For example, `$width({4b0,4b0}, 0)` is equal to `2`, `$width({4b0,4b0}, 1)` is equal to `4`, and `$width(8b0)` is equal to `8`.                                               |
+| `$width(expr)`                            | Array                                                                  | Provides the width of `expr`. For example, `$width({4b0,4b0})` is equal to `2`, and `$width(8b0)` is equal to `8`.                                                                                                                                                                                                                                                       |
 | `$signed(expr)`                           | Value                                                                  | Marks the value to be interpreted as signed without changing the underlying bits.                                                                                                                                                                                                                                                                                        |
 | `$unsigned(expr)`                         | Value                                                                  | Marks the value to be interpreted as unsigned without changing the underlying bits.                                                                                                                                                                                                                                                                                      |
 | `$clog2(expr)`                            | Constant value                                                         | Calculates ceiling log base 2 of `expr`.                                                                                                                                                                                                                                                                                                                                 |
