@@ -694,6 +694,7 @@
     &.setup-tutorials h1::before,
     &.background-tutorials h1::before,
     &.reference-tutorials h1::before,
+    &.components-tutorials h1::before,
     &.archive-tutorials h1::before {
       width: 54px;
       height: 54px;
@@ -713,12 +714,21 @@
       background-image: url("/icons/alchitry_beaker.svg");
     }
 
+    &.components-tutorials h1::before {
+      background-image: url("/icons/component.svg");
+    }
+
     &.archive-tutorials h1::before {
       background-image: url("/icons/tome.svg");
     }
 
     .post-entry {
       margin-bottom: 0;
+    }
+
+    &.components-tutorials .pinout-details > h2 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
     }
 
     .tutorials {

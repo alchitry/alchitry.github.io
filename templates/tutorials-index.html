@@ -41,6 +41,11 @@
         {{ m::render_tutorial_section(section=section) }}
     </div>
 
+    <div class="components-tutorials tutorial-section" id="components-tutorials">
+        {% set section = get_section(path="tutorials/components/_index.md") %}
+        {{ m::render_component_library(section=section) }}
+    </div>
+
     <div class="starter-tutorials tutorial-section" id="starter-tutorials">
         {% set section = get_section(path="tutorials/starter/_index.md") %}
         {{ m::render_tutorial_section(section=section) }}

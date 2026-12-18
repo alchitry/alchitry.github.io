@@ -1,0 +1,88 @@
++++
+sort_by = "title"
+title = "UART Rx"
++++
+
+UART (Serial) receiver with configurable baud rate.
+
+```lucid,short
+module uart_rx #(
+    CLK_FREQ ~ 100_000_000 : CLK_FREQ > 0,            // clock frequency
+    BAUD ~ 1_000_000 : BAUD > 0 && BAUD <= CLK_FREQ/4 // desired baud rate
+)(
+    input clk,       // clock input
+    input rst,       // reset active high
+    input rx,        // UART rx input
+    output data[8],  // received data
+    output new_data  // new data flag (1 = new data)
+) {
+
+    const CLK_PER_BIT = (CLK_FREQ + BAUD) / BAUD - 1 // clock cycles per bit
+    const CTR_SIZE = $clog2(CLK_PER_BIT) // bits required to store CLK_PER_BIT - 1
+
+    enum States {IDLE, WAIT_HALF, WAIT_FULL, WAIT_HIGH}
+
+    .clk(clk) {
+        .rst(rst) {
+            dff state[$width(States)] // FSM for receiver
+        }
+        dff ctr[CTR_SIZE]    // delay counter
+        dff bit_ctr[3]       // bit counter
+        dff saved_data[8]    // received data
+        dff new_data_buffer  // new data flag buffer
+        dff rxd[3]           // input buffer
+    }
+
+    always {
+        rxd.d = c{rxd.q[-2:0], rx} // buffer rx
+        new_data_buffer.d = 0 // default to 0
+
+        // outputs
+        data = saved_data.q
+        new_data = new_data_buffer.q
+
+    /* When a new byte is being received, the input goes low. This is the
+       start bit. When the beginning of this bit is detected we need to wait
+       one and a half bit widths before reading in the first data bit. The
+       half cycle is so that we read in the middle of the bit for the most
+       accurate result. WAIT_HALF waits this half cycle and WAIT_FULL waits
+       a full cycle then reads in a bit. After 8 bits are read, the data is
+       output and the FSM waits for the RX input to go high again to signal
+       the end of the transmission. The FSM then returns to IDLE ready to
+       receive the next byte.                                               */
+        case (state.q) {
+            States.IDLE:
+                bit_ctr.d = 0                              // reset counter
+                ctr.d = 0                                  // reset counter
+                if (rxd.q[-1] == 0)                        // if rx line is low (start bit)
+                    state.d = States.WAIT_HALF             // switch state
+
+            States.WAIT_HALF:
+                ctr.d = ctr.q + 1                          // increment the counter
+                if (ctr.q == (CLK_PER_BIT >> 1)) {         // if counter is the max value
+                    ctr.d = 0                              // reset counter
+                    state.d = States.WAIT_FULL             // switch state
+                }
+
+            States.WAIT_FULL:
+                ctr.d = ctr.q + 1                                  // increment counter
+                if (ctr.q == CLK_PER_BIT - 1) {                    // if ctr is the max value
+                    saved_data.d = c{rxd.q[-1], saved_data.q[7:1]} // shift in new data
+                    bit_ctr.d = bit_ctr.q + 1                      // increment bit counter
+                    ctr.d = 0                                      // reset counter
+                    if (bit_ctr.q == 7) {                          // if we have received 8 bits
+                        state.d = States.WAIT_HIGH                 // switch state
+                        new_data_buffer.d = 1                      // signal new byte received
+                    }
+                }
+
+            States.WAIT_HIGH:
+                if (rxd.q[-1] == 1)                        // wait for input to go high (idle)
+                    state.d = States.IDLE                  // switch state
+
+            default:
+                state.d = States.IDLE                      // if in an invalid state, reset to idle
+        }
+    }
+}
+```

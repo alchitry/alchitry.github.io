@@ -24,3 +24,45 @@
 {% endfor %}
 </div>
 {% endmacro render_tutorial_section %}
+
+{% macro render_component_library(section) %}
+<h1>{{ section.title }}</h1>
+{% if section.content %}
+<div class="post-content">
+    {{ section.content | safe }}
+</div>
+{% endif %}
+<details class="pinout-details">
+    <summary>Component Categories</summary>
+
+    {# 1. Fetch all category sections into an array #}
+    {% set_global categories = [] %}
+    {% for category_path in section.subsections %}
+    {% set cat = get_section(path=category_path) %}
+    {% set_global categories = categories | concat(with=cat) %}
+    {% endfor %}
+
+    {# 2. Loop over the array sorted by title #}
+    {% for category in categories | sort(attribute="title") %}
+    <h2>{{ category.title }}</h2>
+    <div class="tutorials">
+        {% for page in category.pages %}
+        <article class="post-entry">
+            <header class="entry-header">
+                <h2>{{ page.title }}</h2>
+            </header>
+            {% if page.summary %}
+            <div class="entry-content">
+                <p>{{ page.summary | safe }}</p>
+            </div>
+            {% endif %}
+            <footer class="entry-footer">
+                {% include "partials/post_card_meta.html" %}
+            </footer>
+            <a class="entry-link" aria-label="post link to {{ page.title }}" href="{{ page.permalink }}"></a>
+        </article>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</details>
+{% endmacro render_component_library %}
