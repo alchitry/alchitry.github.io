@@ -1,0 +1,15 @@
+{% extends "section.html" %}
+{% import "macros/render_tutorial_section.html" as m %}
+
+{% block section_content %}
+{% if section.content %}
+<div class="post-content">
+    {{ section.content | safe }}
+</div>
+{% endif %}
+<div class="tutorials-page">
+    <div class="components-tutorials tutorial-section">
+        {{ m::render_component_categories(section=section) }}
+    </div>
+</div>
+{% endblock section_content %}

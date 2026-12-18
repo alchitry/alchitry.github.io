@@ -25,16 +25,8 @@
 </div>
 {% endmacro render_tutorial_section %}
 
-{% macro render_component_library(section) %}
-<h1>{{ section.title }}</h1>
-{% if section.content %}
-<div class="post-content">
-    {{ section.content | safe }}
-</div>
-{% endif %}
-<details class="pinout-details">
-    <summary>Component Categories</summary>
-
+{% macro render_component_categories(section) %}
+<div class="component-categories">
     {# 1. Fetch all category sections into an array #}
     {% set_global categories = [] %}
     {% for category_path in section.subsections %}
@@ -64,5 +56,18 @@
         {% endfor %}
     </div>
     {% endfor %}
+</div>
+{% endmacro render_component_categories %}
+
+{% macro render_component_library(section) %}
+<h1>{{ section.title }}</h1>
+{% if section.content %}
+<div class="post-content">
+    {{ section.content | safe }}
+</div>
+{% endif %}
+<details class="pinout-details">
+    <summary>Component Categories</summary>
+    {{ self::render_component_categories(section=section) }}
 </details>
 {% endmacro render_component_library %}
