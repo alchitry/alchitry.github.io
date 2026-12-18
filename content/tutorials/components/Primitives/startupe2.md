@@ -3,10 +3,6 @@ sort_by = "title"
 title = "STARTUPE2"
 +++
 
-This module wraps the Xilinx STARTUPE2 primitive to expose it to Lucid.
-
-See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/STARTUPE2
-
 ```verilog
 module startupe2 #(
     parameter PROG_USR = "FALSE" // Activate program event security feature. Requires encrypted bitstreams.
@@ -46,3 +42,7 @@ module startupe2 #(
 
 endmodule
 ```
+
+This module wraps the Xilinx STARTUPE2 primitive to expose it to Lucid.
+
+See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/STARTUPE2

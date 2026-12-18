@@ -3,35 +3,6 @@ sort_by = "title"
 title = "I2C Controller"
 +++
 
-This is an I2C controller interface. With this
-you can communicate to multiple I2C peripheral devices.
-
-Each I2C transaction begins with the start event. This
-is triggered by setting the start input high for one
-clock cycle. You can then send as many read and write
-commands as you want. To end a transaction, you need
-to set the stop input high for one clock cycle.
-
-Each time a command is sent (start, stop,
-read, or write) you must make sure the busy flag is
-not set before issuing the command. Otherwise, your
-command will be ignored.
-
-Typically, a transaction will start by writing a byte
-that contains the ID of the device to talk to and
-if the operation is a read or write to it. See your
-device's datasheet for what to send.
-
-After that, multiple reads or writes can take place
-depending on the operation.
-
-When performing a read, you must specify if the read
-should be acknowledged by setting ack_read to 1 to
-acknowledge or 0 to not.
-
-When performing a write, ack_write will tell if your
-write was acknowledged by the peripheral device.
-
 ```lucid,short
 module i2c_controller #(
     CLK_DIV = 8 : CLK_DIV >= 4 // divide clock by 2^CLK_DIV, must be 4 or more
@@ -227,3 +198,32 @@ module i2c_controller #(
     }
 }
 ```
+
+This is an I2C controller interface. With this
+you can communicate to multiple I2C peripheral devices.
+
+Each I2C transaction begins with the start event. This
+is triggered by setting the start input high for one
+clock cycle. You can then send as many read and write
+commands as you want. To end a transaction, you need
+to set the stop input high for one clock cycle.
+
+Each time a command is sent (start, stop,
+read, or write) you must make sure the busy flag is
+not set before issuing the command. Otherwise, your
+command will be ignored.
+
+Typically, a transaction will start by writing a byte
+that contains the ID of the device to talk to and
+if the operation is a read or write to it. See your
+device's datasheet for what to send.
+
+After that, multiple reads or writes can take place
+depending on the operation.
+
+When performing a read, you must specify if the read
+should be acknowledged by setting ack_read to 1 to
+acknowledge or 0 to not.
+
+When performing a write, ack_write will tell if your
+write was acknowledged by the peripheral device.

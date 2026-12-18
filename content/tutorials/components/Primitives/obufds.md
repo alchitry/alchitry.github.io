@@ -3,10 +3,6 @@ sort_by = "title"
 title = "OBUFDS"
 +++
 
-This module wraps the Xilinx OBUFDS primitive to expose it to Lucid.
-
-See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/OBUFDS
-
 ```verilog
 module obufds (
     input i,
@@ -18,3 +14,7 @@ module obufds (
 
 endmodule
 ```
+
+This module wraps the Xilinx OBUFDS primitive to expose it to Lucid.
+
+See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/OBUFDS

@@ -3,12 +3,6 @@ sort_by = "title"
 title = "MIG Wrapper (DDR3)"
 +++
 
-This is a wrapper for the ddr MIG from Xilinx. It wraps the interface into two
-structs to make assignments easier and interfaces cleaner.
-
-It requires that you have a MIG generated in your project with the name
-mig_7series_0. This can be created by going to Project->Add Memory Controller.
-
 ```lucid,short
 global Memory {
     struct in {
@@ -99,3 +93,9 @@ module mig_wrapper (
     }
 }
 ```
+
+This is a wrapper for the ddr MIG from Xilinx. It wraps the interface into two
+structs to make assignments easier and interfaces cleaner.
+
+It requires that you have a MIG generated in your project with the name
+mig_7series_0. This can be created by going to Project->Add Memory Controller.

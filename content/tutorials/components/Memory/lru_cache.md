@@ -3,29 +3,6 @@ sort_by = "title"
 title = "LRU Cache"
 +++
 
-This is a cache the approximates a fully associative LRU cache.
-
-This module can be used with the memory interface for the DDR3 on the
-Alchitry Au to provide cached access to the memory with configurable
-word sizes.
-
-Due to the cache being fully associative and not using BRAM to store
-cache lines, you should set ENTRIES to be as small as possible to save
-resources. For most simple loads, a value of 2 works well.
-
-The WORD_SIZE parameter sets the number of bits per word. The cache
-line size is fixed at 128 bits and words can be set to 8, 16, 32, 64,
-or 128 bits.
-
-The AGE_BITS parameter can be used to allow for more precise cache line
-ages. The default value of 3 is fine for most applications. Small values
-will result in less accurate LRU behavior while large values incur
-a performance penalty.
-
-The cache is lazy in that it will not actively write values to the RAM
-until the cache line is needed. You can use the flush input to signal
-that it should write all dirty data to the DDR memory.
-
 ```lucid,short
 module lru_cache #(
     ENTRIES ~ 4 : ENTRIES > 0,
@@ -356,3 +333,26 @@ module lru_cache #(
     }
 }
 ```
+
+This is a cache the approximates a fully associative LRU cache.
+
+This module can be used with the memory interface for the DDR3 on the
+Alchitry Au to provide cached access to the memory with configurable
+word sizes.
+
+Due to the cache being fully associative and not using BRAM to store
+cache lines, you should set ENTRIES to be as small as possible to save
+resources. For most simple loads, a value of 2 works well.
+
+The WORD_SIZE parameter sets the number of bits per word. The cache
+line size is fixed at 128 bits and words can be set to 8, 16, 32, 64,
+or 128 bits.
+
+The AGE_BITS parameter can be used to allow for more precise cache line
+ages. The default value of 3 is fine for most applications. Small values
+will result in less accurate LRU behavior while large values incur
+a performance penalty.
+
+The cache is lazy in that it will not actively write values to the RAM
+until the cache line is needed. You can use the flush input to signal
+that it should write all dirty data to the DDR memory.

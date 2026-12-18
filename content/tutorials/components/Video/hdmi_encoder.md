@@ -3,54 +3,6 @@ sort_by = "title"
 title = "HDMI Encoder"
 +++
 
-X_RES and Y_RES define the resolution of the images to be sent. However,
-HDMI requires that you send an image that is bigger than the acutual video
-data. The "blank" spaces around the image are where horizontal and vertical
-sync signals are encoded. These are here mostly for legacy reasons (CRT
-devices) but must still be present.
-
-The X_FRONT_PORCH and Y_FRONT_PORCH are the number of pixel clocks between
-the edge of the image and the start of the hsync or vsync "pulse".
-
-HSYNC_WIDTH and VSYNC_WIDTH are the number of pixel clocks used by hsync and
-vsync.
-
-Finally, X_FRAME and Y_FRAME define the full frame size. This should typically
-be larger than than the three previous values added together to allow for a
-"back porch."
-
-A row will look something like this:
-|========== IMAGE DATA ==========|= X_FRONT_PORCH =|= HSYNC_WIDTH =|======|
-The total width is X_FRAME.
-
-The same format is repeated in the Y direction.
-
-The total number of clocks per frame is X_FRAME * Y_FRAME. The pixel clock
-should then be set to X_FRAME * Y_FRAME * framerate. The pixel clock should
-not exceed 125MHz. This is the limit of the SERDES on the -2 speed Artix 7.
-
-Here are some common settings.
-1080p50:
-Pixel clock = 123.75 MHz
-RES = (1920, 1080)
-FRONT_PORCH = (88, 4)
-SYNC_WIDTH = (44, 5)
-FRAME = (2200, 1125)
-
-720p120:
-Pixel clock = 122.54 MHz
-RES = (1280, 720)
-FRONT_PORCH = (20, 5)
-SYNC_WIDTH = (5, 5)
-FRAME = (1380, 740)
-
-720p60:
-Pixel clock = 74.25 MHz
-RES = (1280, 720)
-FRONT_PORCH = (110, 5)
-SYNC_WIDTH = (40, 5)
-FRAME = (1650, 750)
-
 ```lucid,short
 module hdmi_encoder #(
     X_RES ~ 1920 : X_RES > 0,
@@ -124,3 +76,51 @@ module hdmi_encoder #(
     }
 }
 ```
+
+X_RES and Y_RES define the resolution of the images to be sent. However,
+HDMI requires that you send an image that is bigger than the acutual video
+data. The "blank" spaces around the image are where horizontal and vertical
+sync signals are encoded. These are here mostly for legacy reasons (CRT
+devices) but must still be present.
+
+The X_FRONT_PORCH and Y_FRONT_PORCH are the number of pixel clocks between
+the edge of the image and the start of the hsync or vsync "pulse".
+
+HSYNC_WIDTH and VSYNC_WIDTH are the number of pixel clocks used by hsync and
+vsync.
+
+Finally, X_FRAME and Y_FRAME define the full frame size. This should typically
+be larger than than the three previous values added together to allow for a
+"back porch."
+
+A row will look something like this:
+|========== IMAGE DATA ==========|= X_FRONT_PORCH =|= HSYNC_WIDTH =|======|
+The total width is X_FRAME.
+
+The same format is repeated in the Y direction.
+
+The total number of clocks per frame is X_FRAME * Y_FRAME. The pixel clock
+should then be set to X_FRAME * Y_FRAME * framerate. The pixel clock should
+not exceed 125MHz. This is the limit of the SERDES on the -2 speed Artix 7.
+
+Here are some common settings.
+1080p50:
+Pixel clock = 123.75 MHz
+RES = (1920, 1080)
+FRONT_PORCH = (88, 4)
+SYNC_WIDTH = (44, 5)
+FRAME = (2200, 1125)
+
+720p120:
+Pixel clock = 122.54 MHz
+RES = (1280, 720)
+FRONT_PORCH = (20, 5)
+SYNC_WIDTH = (5, 5)
+FRAME = (1380, 740)
+
+720p60:
+Pixel clock = 74.25 MHz
+RES = (1280, 720)
+FRONT_PORCH = (110, 5)
+SYNC_WIDTH = (40, 5)
+FRAME = (1650, 750)

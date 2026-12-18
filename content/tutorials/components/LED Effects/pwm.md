@@ -3,42 +3,6 @@ sort_by = "title"
 title = "PWM"
 +++
 
-This module can be used to produce a PWM
-(pulse width modulated) output. That means it
-will output a continuous chain of pulses whose
-duty cycle (percent of time high) is
-proportional to the input value.
-
-When you want to set the PWM value, pull update
-high. The input value will then be saved and
-applied on the next pulse. This way you will
-not get glitches due to updates in the middle
-of a cycle. This is important when working
-with servos since they will see these glitches
-and twitch.
-
-You can set WIDTH to the resolution you need.
-
-If you need a specific period (i.e. for servos),
-you can use DIV to divide the clock in powers
-of 2 and TOP to set the max value.
-
-If TOP is 0, 2^WIDTH is used for TOP.
-
-Note that if WIDTH isn't big enough to store the
-TOP value, TOP will never be reached and 2^WIDTH
-will be used instead.
-
-The duty cycle is: value / TOP
-The period is: TOP / (CLK_FREQ / 2^DIV)
-
-For a servo, you typically want a frequency of
-50Hz, or a period of 0.02 seconds. With a
-clock frequency of 50MHz, you should use
-TOP = 244, DIV = 12, and WIDTH = 8. If you
-want more resolution you can use
-TOP = 62500, DIV = 4, and WIDTH = 16.
-
 ```lucid,short
 module pwm #(
     WIDTH ~ 8 : WIDTH > 0, // resolution of PWM counter
@@ -81,3 +45,39 @@ module pwm #(
     }
 }
 ```
+
+This module can be used to produce a PWM
+(pulse width modulated) output. That means it
+will output a continuous chain of pulses whose
+duty cycle (percent of time high) is
+proportional to the input value.
+
+When you want to set the PWM value, pull update
+high. The input value will then be saved and
+applied on the next pulse. This way you will
+not get glitches due to updates in the middle
+of a cycle. This is important when working
+with servos since they will see these glitches
+and twitch.
+
+You can set WIDTH to the resolution you need.
+
+If you need a specific period (i.e. for servos),
+you can use DIV to divide the clock in powers
+of 2 and TOP to set the max value.
+
+If TOP is 0, 2^WIDTH is used for TOP.
+
+Note that if WIDTH isn't big enough to store the
+TOP value, TOP will never be reached and 2^WIDTH
+will be used instead.
+
+The duty cycle is: value / TOP
+The period is: TOP / (CLK_FREQ / 2^DIV)
+
+For a servo, you typically want a frequency of
+50Hz, or a period of 0.02 seconds. With a
+clock frequency of 50MHz, you should use
+TOP = 244, DIV = 12, and WIDTH = 8. If you
+want more resolution you can use
+TOP = 62500, DIV = 4, and WIDTH = 16.

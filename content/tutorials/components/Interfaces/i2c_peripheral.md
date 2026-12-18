@@ -3,8 +3,6 @@ sort_by = "title"
 title = "I2C Peripheral"
 +++
 
-I2C peripheral (slave) that can be used to interface with an I2C controller. It has a configurable device ID. After a byte is read, you need to tell the module if it should respond with a byte or wait for more bytes to be read.
-
 ```lucid,short
 module i2c_peripheral #(
     DEVICE_ID = 7h50 : $resize($unsigned(DEVICE_ID),7) == DEVICE_ID
@@ -148,3 +146,5 @@ module i2c_peripheral #(
     }
 }
 ```
+
+I2C peripheral (slave) that can be used to interface with an I2C controller. It has a configurable device ID. After a byte is read, you need to tell the module if it should respond with a byte or wait for more bytes to be read.

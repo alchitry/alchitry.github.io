@@ -3,17 +3,6 @@ sort_by = "title"
 title = "HDMI Decoder"
 +++
 
-The MAX_CLK_FREQ and MIN_CLK_FREQ paramters are used to specify the expected
-minimum and maximum pixel clocks. Timing is performed based on MAX_CLK_FREQ
-and the MIN_CLK_FREQ is used to check if the minimum frequency will be
-supported by the PLL used to create the x5 data clock.
-
-These will usually be the max range of 80-125MHz.
-
-Y_FRAME and X_FRAME are used to specify the maximum expected frame size.
-The frame size is not just the resolution of the image but also the blank
-portions around it. These are used to define counter sizes.
-
 ```lucid,short
 module hdmi_decoder #(
     MAX_CLK_FREQ ~ 125_000_000 : MAX_CLK_FREQ > 14_000_000 && MAX_CLK_FREQ <= 125_000_000,
@@ -87,3 +76,14 @@ module hdmi_decoder #(
     }
 }
 ```
+
+The MAX_CLK_FREQ and MIN_CLK_FREQ paramters are used to specify the expected
+minimum and maximum pixel clocks. Timing is performed based on MAX_CLK_FREQ
+and the MIN_CLK_FREQ is used to check if the minimum frequency will be
+supported by the PLL used to create the x5 data clock.
+
+These will usually be the max range of 80-125MHz.
+
+Y_FRAME and X_FRAME are used to specify the maximum expected frame size.
+The frame size is not just the resolution of the image but also the blank
+portions around it. These are used to define counter sizes.

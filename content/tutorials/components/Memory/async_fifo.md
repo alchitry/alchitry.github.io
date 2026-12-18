@@ -3,19 +3,6 @@ sort_by = "title"
 title = "Asynchronous FIFO"
 +++
 
-This is an asynchronous fifo. That means it has two independently clocked
-interfaces that allow you to write data from one clock domain and read
-it from another.
-
-This is a first-word-fall-through fifo meaning that dout is valid whenever
-empty is 0. If you want to perform a read, simply check if empty is 0 and
-if it is read the value of dout and set rget high to advance to the next
-value.
-
-SYNC_STAGES is used to set the number of chained dffs used when crossing
-clock domains. 3 is usually a good default, but fewer can be used when latency
-is a priority over reliability.
-
 ```lucid,short
 module async_fifo #(
     WIDTH ~ 4 : WIDTH > 0, // Size of the data
@@ -113,3 +100,16 @@ module async_fifo #(
     }
 }
 ```
+
+This is an asynchronous fifo. That means it has two independently clocked
+interfaces that allow you to write data from one clock domain and read
+it from another.
+
+This is a first-word-fall-through fifo meaning that dout is valid whenever
+empty is 0. If you want to perform a read, simply check if empty is 0 and
+if it is read the value of dout and set rget high to advance to the next
+value.
+
+SYNC_STAGES is used to set the number of chained dffs used when crossing
+clock domains. 3 is usually a good default, but fewer can be used when latency
+is a priority over reliability.

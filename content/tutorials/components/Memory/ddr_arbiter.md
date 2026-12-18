@@ -3,13 +3,6 @@ sort_by = "title"
 title = "DDR Arbiter"
 +++
 
-This is an arbiter for the DDR3 memory on the Alchitry Au.
-
-It takes the single memory interface to the MIG and creates DEVICES number
-of identically behaving interfaces. The interface 0 has the highest priority
-for any read or write commands. It is possible for a higher priority client to
-starve a lower priority one.
-
 ```lucid,short
 module ddr_arbiter #(
     DEVICES ~ 2 : DEVICES > 1
@@ -111,3 +104,10 @@ module ddr_arbiter #(
     }
 }
 ```
+
+This is an arbiter for the DDR3 memory on the Alchitry Au.
+
+It takes the single memory interface to the MIG and creates DEVICES number
+of identically behaving interfaces. The interface 0 has the highest priority
+for any read or write commands. It is possible for a higher priority client to
+starve a lower priority one.

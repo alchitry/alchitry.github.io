@@ -3,29 +3,6 @@ sort_by = "title"
 title = "Ft Interface"
 +++
 
-This module can be used to interface with the Ft or Ft+.
-
-Parameters:
-BUS_WIDTH: Set to 16 for the Ft (FT600) or 32 for the Ft+ (FT601)
-
-TX_BUFFER: The depth of the tx buffer. Must be a power of 2.
-
-RX_BUFFER: The depth of the rx buffer. Must be a power of 2.
-
-PRIORITY: Sets whether to prioritize receiving or transmitting data.
-Set to "RX" to prioritize receiving data and "TX" to prioritize
-transmitting data. Caution should be taken not to starve the other
-direction.
-
-PREEMPT: Whether or not a non-priority transfer should be interrupted
-when a priority transfer could be happening. Set to 1 to enable
-the interruption. For example, if PRIORITY is set to "TX" and a
-write is in progress but ft_rxf goes low the write operation will
-end before emptying the TX_BUFFER and a read will start.
-
-When it is 0, a read or write will continue as long as there is
-data in the sending buffer and space in the receiving buffer.
-
 ```lucid,short
 module ft #(
     BUS_WIDTH ~ 16 : BUS_WIDTH == 16 || BUS_WIDTH == 32, // 16 = Ft,  32 = Ft+
@@ -148,3 +125,26 @@ module ft #(
     }
 }
 ```
+
+This module can be used to interface with the Ft or Ft+.
+
+Parameters:
+BUS_WIDTH: Set to 16 for the Ft (FT600) or 32 for the Ft+ (FT601)
+
+TX_BUFFER: The depth of the tx buffer. Must be a power of 2.
+
+RX_BUFFER: The depth of the rx buffer. Must be a power of 2.
+
+PRIORITY: Sets whether to prioritize receiving or transmitting data.
+Set to "RX" to prioritize receiving data and "TX" to prioritize
+transmitting data. Caution should be taken not to starve the other
+direction.
+
+PREEMPT: Whether or not a non-priority transfer should be interrupted
+when a priority transfer could be happening. Set to 1 to enable
+the interruption. For example, if PRIORITY is set to "TX" and a
+write is in progress but ft_rxf goes low the write operation will
+end before emptying the TX_BUFFER and a read will start.
+
+When it is 0, a read or write will continue as long as there is
+data in the sending buffer and space in the receiving buffer.

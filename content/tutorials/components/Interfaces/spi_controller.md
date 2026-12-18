@@ -3,8 +3,6 @@ sort_by = "title"
 title = "SPI Controller"
 +++
 
-SPI controller (master). It has configurable CPOL and CPHA as well as a configurable clock divider.
-
 ```lucid,short
 module spi_controller #(
     CLK_DIV = 8 : CLK_DIV > 1, // Clock divider
@@ -87,3 +85,5 @@ module spi_controller #(
     }
 }
 ```
+
+SPI controller (master). It has configurable CPOL and CPHA as well as a configurable clock divider.

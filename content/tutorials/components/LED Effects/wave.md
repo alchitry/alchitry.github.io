@@ -3,11 +3,6 @@ sort_by = "title"
 title = "Wave"
 +++
 
-This module generates the fancy wave
-pattern for the default program loaded on
-the Mojo. Changing CTR_LEN will change how
-fast it goes.
-
 ```lucid,short
 module wave #(
     RES = $is_sim() ? 3 : 8 : RES > 1,
@@ -42,3 +37,8 @@ module wave #(
     }
 }
 ```
+
+This module generates the fancy wave
+pattern for the default program loaded on
+the Mojo. Changing CTR_LEN will change how
+fast it goes.

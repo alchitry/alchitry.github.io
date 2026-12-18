@@ -3,13 +3,6 @@ sort_by = "title"
 title = "DVI Decoder"
 +++
 
-The MAX_CLK_FREQ and MIN_CLK_FREQ paramters are used to specify the expected
-minimum and maximum pixel clocks. Timing is performed based on MAX_CLK_FREQ
-and the MIN_CLK_FREQ is used to check if the minimum frequency will be
-supported by the PLL used to create the x5 data clock.
-
-These will usually be the max range of 80-125MHz.
-
 ```lucid,short
 module dvi_decoder  #(
     MAX_CLK_FREQ ~ 125_000_000 : MAX_CLK_FREQ > 14_000_000 && MAX_CLK_FREQ <= 125_000_000,
@@ -78,3 +71,10 @@ module dvi_decoder  #(
     }
 }
 ```
+
+The MAX_CLK_FREQ and MIN_CLK_FREQ paramters are used to specify the expected
+minimum and maximum pixel clocks. Timing is performed based on MAX_CLK_FREQ
+and the MIN_CLK_FREQ is used to check if the minimum frequency will be
+supported by the PLL used to create the x5 data clock.
+
+These will usually be the max range of 80-125MHz.

@@ -3,19 +3,6 @@ sort_by = "title"
 title = "Servo Controller"
 +++
 
-This module can be used to control a servo using PWM. It is
-designed to be fully customizable to work with most servos.
-
-The neutral position can be set by adjusting CENTER_WIDTH. Most servos have a
-center position around 1.5ms, or 1500us. MIN_MAX_DIFF sets how much the pulse
-width can deviate from the center width. The default values allow for pulse
-widths from 1000us to 2000us (1500us +/- 500us). PERIOD sets how often a
-pulse is sent. Most servos require 50 pulses per second, or a period of 20ms.
-
-RESOLUTION can be used to adjust how precise you can control the servo. There
-is a maximum you can set this to. With the default settings this is 16 bits.
-If you need higher resolution you will need to increase the clock frequency.
-
 ```lucid,short
 module servo #(
     // Clock frequency (Hz)
@@ -77,3 +64,16 @@ module servo #(
     }
 }
 ```
+
+This module can be used to control a servo using PWM. It is
+designed to be fully customizable to work with most servos.
+
+The neutral position can be set by adjusting CENTER_WIDTH. Most servos have a
+center position around 1.5ms, or 1500us. MIN_MAX_DIFF sets how much the pulse
+width can deviate from the center width. The default values allow for pulse
+widths from 1000us to 2000us (1500us +/- 500us). PERIOD sets how often a
+pulse is sent. Most servos require 50 pulses per second, or a period of 20ms.
+
+RESOLUTION can be used to adjust how precise you can control the servo. There
+is a maximum you can set this to. With the default settings this is 16 bits.
+If you need higher resolution you will need to increase the clock frequency.

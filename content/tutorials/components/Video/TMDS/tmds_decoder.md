@@ -3,8 +3,6 @@ sort_by = "title"
 title = "TMDS Decoder"
 +++
 
-Decodes 10 bit TMDS data into the original 8 bits.
-
 ```lucid,short
 module tmds_decoder #(
     CLK_FREQ ~ 75_000_000 : CLK_FREQ > 0
@@ -88,3 +86,5 @@ module tmds_decoder #(
     }
 }
 ```
+
+Decodes 10 bit TMDS data into the original 8 bits.

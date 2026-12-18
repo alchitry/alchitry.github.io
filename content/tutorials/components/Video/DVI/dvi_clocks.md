@@ -3,12 +3,6 @@ sort_by = "title"
 title = "DVI Clocks"
 +++
 
-Generates x1 and x5 clocks to be used with DVI modules.
-
-See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/PLLE2_BASE
-https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/BUFG
-https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet
-
 ```verilog
 module dvi_clocks #(
     parameter CLK_FREQ = 75000000
@@ -50,3 +44,9 @@ module dvi_clocks #(
 
 endmodule
 ```
+
+Generates x1 and x5 clocks to be used with DVI modules.
+
+See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/PLLE2_BASE
+https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/BUFG
+https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet

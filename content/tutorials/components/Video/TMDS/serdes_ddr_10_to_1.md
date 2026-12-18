@@ -3,10 +3,6 @@ sort_by = "title"
 title = "SerDes DDR 10 to 1"
 +++
 
-This module wraps the Xilinx primitives to expose it to Lucid.
-
-See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/OSERDESE2
-
 ```verilog
 module serdes_ddr_10_to_1 (
     input ioclk,
@@ -78,3 +74,7 @@ module serdes_ddr_10_to_1 (
     );
 endmodule
 ```
+
+This module wraps the Xilinx primitives to expose it to Lucid.
+
+See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/OSERDESE2

@@ -3,8 +3,6 @@ sort_by = "title"
 title = "UART Rx"
 +++
 
-UART (Serial) receiver with configurable baud rate.
-
 ```lucid,short
 module uart_rx #(
     CLK_FREQ ~ 100_000_000 : CLK_FREQ > 0,            // clock frequency
@@ -86,3 +84,5 @@ module uart_rx #(
     }
 }
 ```
+
+UART (Serial) receiver with configurable baud rate.

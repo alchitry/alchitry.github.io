@@ -3,8 +3,6 @@ sort_by = "title"
 title = "DVI Encoder"
 +++
 
-Encodes video data into a DVI stream. Typically used by the HDMI Encoder module and not directly.
-
 ```lucid,short
 module dvi_encoder (
     input pclk, // must be <= 125MHz
@@ -73,3 +71,5 @@ module dvi_encoder (
     }
 }
 ```
+
+Encodes video data into a DVI stream. Typically used by the HDMI Encoder module and not directly.

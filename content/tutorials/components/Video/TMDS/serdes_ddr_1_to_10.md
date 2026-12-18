@@ -3,13 +3,6 @@ sort_by = "title"
 title = "SerDes DDR 1 to 10"
 +++
 
-This module wraps the Xilinx primitives to expose it to Lucid.
-
-See:
-https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/IBUFDS
-https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/IDELAYE2
-https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/ISERDESE2
-
 ```verilog
 module serdes_ddr_1_to_10 (
     input rst,         // reset
@@ -140,3 +133,10 @@ module serdes_ddr_1_to_10 (
 
 endmodule
 ```
+
+This module wraps the Xilinx primitives to expose it to Lucid.
+
+See:
+https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/IBUFDS
+https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/IDELAYE2
+https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/ISERDESE2

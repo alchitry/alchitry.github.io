@@ -3,12 +3,6 @@ sort_by = "title"
 title = "Binary to Decimal"
 +++
 
-This module takes a binary number and splits it into
-base 10 decimal digits. The maximum number of digits is specified by the
-parameter DIGITS. If LEADING_ZEROS is 0, leading zeros will have the value
-of 10. If it is 1, they will be regular 0's. If the input value is too large
-for a decimal number of DIGITS digits, all digits will have the value 11.
-
 ```lucid,short
 module bin_to_dec #(
     DIGITS ~ 4 : DIGITS > 0 && DIGITS < 20,           // limited by 64 bit constants in the tools
@@ -48,3 +42,9 @@ module bin_to_dec #(
     }
 }
 ```
+
+This module takes a binary number and splits it into
+base 10 decimal digits. The maximum number of digits is specified by the
+parameter DIGITS. If LEADING_ZEROS is 0, leading zeros will have the value
+of 10. If it is 1, they will be regular 0's. If the input value is too large
+for a decimal number of DIGITS digits, all digits will have the value 11.

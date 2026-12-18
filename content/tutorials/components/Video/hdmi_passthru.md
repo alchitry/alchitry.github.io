@@ -3,21 +3,6 @@ sort_by = "title"
 title = "HDMI Passthru"
 +++
 
-The MAX_CLK_FREQ and MIN_CLK_FREQ parameters are used to specify the expected
-minimum and maximum pixel clocks. Timing is performed based on MAX_CLK_FREQ
-and the MIN_CLK_FREQ is used to check if the minimum frequency will be
-supported by the PLL used to create the x5 data clock.
-
-These will usually be the max range of 80-125MHz.
-
-Y_FRAME and X_FRAME are used to specify the maximum expected frame size.
-The frame size is not just the resolution of the image but also the blank
-portions around it. These are used to define counter sizes.
-
-LATENCY is the number of clock cycles to delay the stream to the encoder.
-This allows you to get some time between receiving pixel data and providing
-the modified pixel data.
-
 ```lucid,short
 module hdmi_passthru #(
     MAX_CLK_FREQ ~ 125_000_000 : MAX_CLK_FREQ > 14_000_000 && MAX_CLK_FREQ <= 125_000_000,
@@ -119,3 +104,18 @@ module hdmi_passthru #(
     }
 }
 ```
+
+The MAX_CLK_FREQ and MIN_CLK_FREQ parameters are used to specify the expected
+minimum and maximum pixel clocks. Timing is performed based on MAX_CLK_FREQ
+and the MIN_CLK_FREQ is used to check if the minimum frequency will be
+supported by the PLL used to create the x5 data clock.
+
+These will usually be the max range of 80-125MHz.
+
+Y_FRAME and X_FRAME are used to specify the maximum expected frame size.
+The frame size is not just the resolution of the image but also the blank
+portions around it. These are used to define counter sizes.
+
+LATENCY is the number of clock cycles to delay the stream to the encoder.
+This allows you to get some time between receiving pixel data and providing
+the modified pixel data.

@@ -3,8 +3,6 @@ sort_by = "title"
 title = "Counter"
 +++
 
-Configurable counter module. It can count up or down and has an adjustable size, max value, and clock divider.
-
 ```lucid,short
 module counter #(
     SIZE = 8 : SIZE > 0, // Width of the output
@@ -43,3 +41,5 @@ module counter #(
     }
 }
 ```
+
+Configurable counter module. It can count up or down and has an adjustable size, max value, and clock divider.

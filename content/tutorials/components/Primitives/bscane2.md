@@ -3,10 +3,6 @@ sort_by = "title"
 title = "BSCANE2"
 +++
 
-This module wraps the Xilinx BSCANE2 primitive to expose it to Lucid.
-
-See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/BSCANE2
-
 ```verilog
 module bscane2 #(
     parameter JTAG_CHAIN = 1 // Value for USER command. Accepts 1-4
@@ -40,3 +36,7 @@ module bscane2 #(
 
 endmodule
 ```
+
+This module wraps the Xilinx BSCANE2 primitive to expose it to Lucid.
+
+See: https://docs.amd.com/r/en-US/ug953-vivado-7series-libraries/BSCANE2

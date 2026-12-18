@@ -3,8 +3,6 @@ sort_by = "title"
 title = "UART Tx"
 +++
 
-UART (Serial) transmitter with configurable baud rate.
-
 ```lucid,short
 module uart_tx #(
     CLK_FREQ ~ 100_000_000 : CLK_FREQ > 0,            // clock frequency
@@ -91,3 +89,5 @@ module uart_tx #(
     }
 }
 ```
+
+UART (Serial) transmitter with configurable baud rate.

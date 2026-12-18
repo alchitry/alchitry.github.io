@@ -3,15 +3,6 @@ sort_by = "title"
 title = "Fake Pull-Down 2D"
 +++
 
-Pull Down 2D: This module can be used to fake a pull-down resistor
-by setting the pin to an output and pulling it low for a
-brief period of time. It then releases it and takes a reading
-of the value. This is repeated over an over so that the output
-of this module looks as if it was simply an input with a
-pull-down.
-
-This version of the module can be used on 2D arrays.
-
 ```lucid,short
 module fake_pull_down_2d #(
     DIM_1 = 1 : DIM_1 > 0,
@@ -36,3 +27,12 @@ module fake_pull_down_2d #(
     }
 }
 ```
+
+Pull Down 2D: This module can be used to fake a pull-down resistor
+by setting the pin to an output and pulling it low for a
+brief period of time. It then releases it and takes a reading
+of the value. This is repeated over an over so that the output
+of this module looks as if it was simply an input with a
+pull-down.
+
+This version of the module can be used on 2D arrays.

@@ -3,14 +3,6 @@ sort_by = "title"
 title = "SPI Peripheral"
 +++
 
-This module works well for slower SPI buses. The frequency of sck must be at
-most 1/16th of the frequency of clk. With a clk frequency of 100MHz, sck must
-not exceed 6.25MHz. For faster clocks, see the spi_fast_peripheral which comes
-with its own tradeoffs.
-
-Data to be sent out is saved on the falling edge of cs as well as at the end
-of each byte on the cycle that data_out_valid is high.
-
 ```lucid,short
 module spi_peripheral #(
     // clock polarity, 0 = inactive low, 1 = inactive high
@@ -92,3 +84,11 @@ module spi_peripheral #(
     }
 }
 ```
+
+This module works well for slower SPI buses. The frequency of sck must be at
+most 1/16th of the frequency of clk. With a clk frequency of 100MHz, sck must
+not exceed 6.25MHz. For faster clocks, see the spi_fast_peripheral which comes
+with its own tradeoffs.
+
+Data to be sent out is saved on the falling edge of cs as well as at the end
+of each byte on the cycle that data_out_valid is high.

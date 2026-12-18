@@ -3,12 +3,6 @@ sort_by = "title"
 title = "Register Interface"
 +++
 
-This module provides a standardized way to interface with your design over
-the USB (virtual serial) port on the Mojo. It allows you to issue read and
-write commands to 32 bit addresses with 32 bits of data. The addresses can be
-used to index various parts of your design or even give access to actual
-memory.
-
 ```lucid,short
 global Register {
     struct request {                                // request device outputs
@@ -157,3 +151,9 @@ module register_interface #(
     }
 }
 ```
+
+This module provides a standardized way to interface with your design over
+the USB (virtual serial) port on the Mojo. It allows you to issue read and
+write commands to 32 bit addresses with 32 bits of data. The addresses can be
+used to index various parts of your design or even give access to actual
+memory.

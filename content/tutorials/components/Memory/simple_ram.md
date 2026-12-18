@@ -3,28 +3,6 @@ sort_by = "title"
 title = "Simple RAM"
 +++
 
-This module is a simple single port RAM. This RAM is implemented in such a
-way that the tools will recognize it as a RAM and implement large
-instances in block RAM instead of flip-flops.
-
-The parameter WIDTH is used to specify the word size. That is the size of
-each entry in the RAM.
-
-The parameter ENTRIES is used to specify how many entries are in the RAM.
-
-read_data outputs the value of the entry pointed to by address in the previous
-clock cycle. That means to read address 10, you would set address to be 10
-and wait one cycle for its value to show up. The RAM is always reading whatever
-address is. If you don't need to read, just ignore this value.
-
-To write, set write_enable to 1, write_data to the value to write,
-and address to the address you want to write.
-
-If you read and write the same address, the first clock cycle the address will
-be written, the second clock cycle the old value will be output on read_data,
-and on the third clock cycle the newly updated value will be output on
-read_data.
-
 ```verilog
 module simple_ram #(
     parameter WIDTH = 1,                  // size of each entry
@@ -48,3 +26,25 @@ module simple_ram #(
 
 endmodule
 ```
+
+This module is a simple single port RAM. This RAM is implemented in such a
+way that the tools will recognize it as a RAM and implement large
+instances in block RAM instead of flip-flops.
+
+The parameter WIDTH is used to specify the word size. That is the size of
+each entry in the RAM.
+
+The parameter ENTRIES is used to specify how many entries are in the RAM.
+
+read_data outputs the value of the entry pointed to by address in the previous
+clock cycle. That means to read address 10, you would set address to be 10
+and wait one cycle for its value to show up. The RAM is always reading whatever
+address is. If you don't need to read, just ignore this value.
+
+To write, set write_enable to 1, write_data to the value to write,
+and address to the address you want to write.
+
+If you read and write the same address, the first clock cycle the address will
+be written, the second clock cycle the old value will be output on read_data,
+and on the third clock cycle the newly updated value will be output on
+read_data.

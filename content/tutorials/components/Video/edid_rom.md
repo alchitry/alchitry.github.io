@@ -3,13 +3,6 @@ sort_by = "title"
 title = "EDID ROM"
 +++
 
-EDID ROM for providing display information to a device connected over HDMI.
-
-This ROM specifies 1080p50, 720p120, and 720p60 with pixel clocks beween
-80-125MHz.
-
-See: https://en.wikipedia.org/wiki/Extended_Display_Identification_Data
-
 ```lucid,short
 module edid_rom (
     input clk,
@@ -171,3 +164,10 @@ module edid_rom (
     }
 }
 ```
+
+EDID ROM for providing display information to a device connected over HDMI.
+
+This ROM specifies 1080p50, 720p120, and 720p60 with pixel clocks beween
+80-125MHz.
+
+See: https://en.wikipedia.org/wiki/Extended_Display_Identification_Data

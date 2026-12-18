@@ -3,20 +3,6 @@ sort_by = "title"
 title = "TMDS Bit Align"
 +++
 
-This module is responsible for triggering bitslip operations and finding an
-optimal delay value for the ODELAYE2 of the deserializer.
-
-This is done by looking for Dvi.CTRLTOKENx in the input stream. If they aren't
-found after one frame then a bitslip is performed. If 10 bitslips are performed
-and tokens still aren't seen, then the delay is increased.
-
-After 2^TOKEN_CTR_SIZE tokens are found, the bus is considered to be aligned.
-
-Starting with a delay of 0, the bus attempts to align with increasing delays
-until it succeeds. This delay is saved. The delay continues to increase until
-the bus fails to align. The average working delay is then set and the bus
-aligns for a final time. At that point, the aligned output goes high.
-
 ```lucid,short
 module tmds_bit_align #(
     CLK_FREQ ~ 75_000_000 : CLK_FREQ > 0,
@@ -139,3 +125,17 @@ module tmds_bit_align #(
     }
 }
 ```
+
+This module is responsible for triggering bitslip operations and finding an
+optimal delay value for the ODELAYE2 of the deserializer.
+
+This is done by looking for Dvi.CTRLTOKENx in the input stream. If they aren't
+found after one frame then a bitslip is performed. If 10 bitslips are performed
+and tokens still aren't seen, then the delay is increased.
+
+After 2^TOKEN_CTR_SIZE tokens are found, the bus is considered to be aligned.
+
+Starting with a delay of 0, the bus attempts to align with increasing delays
+until it succeeds. This delay is saved. The delay continues to increase until
+the bus fails to align. The average working delay is then set and the bus
+aligns for a final time. At that point, the aligned output goes high.

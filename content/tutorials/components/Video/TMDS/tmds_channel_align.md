@@ -3,8 +3,6 @@ sort_by = "title"
 title = "TMDS Channel Align"
 +++
 
-This aligns multiple channels by delaying the fast ones through a FIFO.
-
 ```lucid,short
 module tmds_channel_align (
     input clk,
@@ -51,3 +49,5 @@ module tmds_channel_align (
     }
 }
 ```
+
+This aligns multiple channels by delaying the fast ones through a FIFO.

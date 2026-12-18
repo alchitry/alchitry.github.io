@@ -3,14 +3,6 @@ sort_by = "title"
 title = "Synchronous FIFO"
 +++
 
-This is an synchronous fifo. That means it has one clock for both the read
-and write interfaces.
-
-This is a first-word-fall-through fifo meaning that dout is valid whenever
-empty is 0. If you want to perform a read, simply check if empty is 0 and
-if it is read the value of dout and set rget high to advance to the next
-value.
-
 ```lucid,short
 module fifo #(
     WIDTH ~ 4 : WIDTH > 0, // Size of the data
@@ -84,3 +76,11 @@ module fifo #(
     }
 }
 ```
+
+This is an synchronous fifo. That means it has one clock for both the read
+and write interfaces.
+
+This is a first-word-fall-through fifo meaning that dout is valid whenever
+empty is 0. If you want to perform a read, simply check if empty is 0 and
+if it is read the value of dout and set rget high to advance to the next
+value.

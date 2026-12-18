@@ -3,18 +3,6 @@ sort_by = "title"
 title = "Pipeline"
 +++
 
-This is a generic pipeline. It
-will delay 'in' by 'DEPTH' clock cycles.
-This is helpful when trying to sync data
-with some other pipelined stage. It is
-also helpful to synchronize external
-inputs.
-
-If you need it to be wider than one bit,
-simply instantiate an array of them.
-
-pipeline my_pipe[10] (#DEPTH(3), .clk(clk));
-
 ```lucid,short
 module pipeline #(
     DEPTH ~ 3 : DEPTH > 0 // number of stages
@@ -40,3 +28,15 @@ module pipeline #(
     }
 }
 ```
+
+This is a generic pipeline. It
+will delay 'in' by 'DEPTH' clock cycles.
+This is helpful when trying to sync data
+with some other pipelined stage. It is
+also helpful to synchronize external
+inputs.
+
+If you need it to be wider than one bit,
+simply instantiate an array of them.
+
+pipeline my_pipe[10] (#DEPTH(3), .clk(clk));

@@ -3,12 +3,6 @@ sort_by = "title"
 title = "Button Conditioner"
 +++
 
-This module will synchronize and debounce a button input
-so that you can reliably tell when it is pressed.
-
-The debounce time can be adjusted by setting MIN_DELAY. Note that the actual
-delay will be between MIN_DELAY and 2 * MIN_DELAY.
-
 ```lucid,short
 module button_conditioner #(
     CLK_FREQ ~ 100000000 : CLK_FREQ > 0,// clock frequency
@@ -39,3 +33,9 @@ module button_conditioner #(
     }
 }
 ```
+
+This module will synchronize and debounce a button input
+so that you can reliably tell when it is pressed.
+
+The debounce time can be adjusted by setting MIN_DELAY. Note that the actual
+delay will be between MIN_DELAY and 2 * MIN_DELAY.

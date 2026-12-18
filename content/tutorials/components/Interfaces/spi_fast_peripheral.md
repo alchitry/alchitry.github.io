@@ -3,26 +3,6 @@ sort_by = "title"
 title = "SPI Fast Peripheral"
 +++
 
-This module works well for faster SPI buses. The frequency of sck may be at
-most 1x of the frequency of clk. With a clk frequency of 100MHz, sck must
-not exceed 100MHz. For slower clocks, see the spi_peripheral which allows for
-faster responses.
-
-The parameter OUTPUT_ON_FALLING should usually be set to 0 to output bits on
-the rising edge if clock speeds are above 40MHz to improve timing.
-
-The sck signal is used to directly clock DFFs so it should be connected to
-a clock capable pin (MRCC or SRCC) or routed through a BUFR. Failing to do
-this will cause the build to fail.
-
-Data to be sent out is saved during bits 2-3 of a transmission and is sent on
-the following byte. This means that this module will always send 0 for the
-first byte. It also can't use data from the first received byte during the
-second byte. This means that a typical application would have a dummy byte
-between the first and third bytes.
-
-This module uses SPI mode 0, CPOL = 0 and CPHA = 0.
-
 ```lucid,short
 module spi_fast_peripheral #(
     OUTPUT_ON_FALLING ~ 1 : OUTPUT_ON_FALLING == 0 || OUTPUT_ON_FALLING == 1
@@ -123,3 +103,23 @@ module spi_fast_peripheral #(
     }
 }
 ```
+
+This module works well for faster SPI buses. The frequency of sck may be at
+most 1x of the frequency of clk. With a clk frequency of 100MHz, sck must
+not exceed 100MHz. For slower clocks, see the spi_peripheral which allows for
+faster responses.
+
+The parameter OUTPUT_ON_FALLING should usually be set to 0 to output bits on
+the rising edge if clock speeds are above 40MHz to improve timing.
+
+The sck signal is used to directly clock DFFs so it should be connected to
+a clock capable pin (MRCC or SRCC) or routed through a BUFR. Failing to do
+this will cause the build to fail.
+
+Data to be sent out is saved during bits 2-3 of a transmission and is sent on
+the following byte. This means that this module will always send 0 for the
+first byte. It also can't use data from the first received byte during the
+second byte. This means that a typical application would have a dummy byte
+between the first and third bytes.
+
+This module uses SPI mode 0, CPOL = 0 and CPHA = 0.

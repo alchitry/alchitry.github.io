@@ -3,8 +3,6 @@ sort_by = "title"
 title = "DVI Globals"
 +++
 
-Control token definitions for DVI.
-
 ```lucid,short
 global Dvi {
     const CTRLTOKEN0 = 10b1101010100
@@ -13,3 +11,5 @@ global Dvi {
     const CTRLTOKEN3 = 10b1010101011
 }
 ```
+
+Control token definitions for DVI.

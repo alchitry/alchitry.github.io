@@ -3,8 +3,6 @@ sort_by = "title"
 title = "TMDS Encoder"
 +++
 
-Encodeds 8 bits of data into 10 bits of TMDS data.
-
 ```lucid,short
 module tmds_encoder (
     input clk,
@@ -91,3 +89,5 @@ module tmds_encoder (
     }
 }
 ```
+
+Encodeds 8 bits of data into 10 bits of TMDS data.

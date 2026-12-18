@@ -3,11 +3,6 @@ sort_by = "title"
 title = "Edge Detector"
 +++
 
-This module will detect when there is an edge on 'in' and will
-set 'out' high for that clock cycle. You can specify what type of edge you
-want to look for by setting 'RISE' to 1 for rising edges and/or 'FALL' to 1
-for falling edges.
-
 ```lucid,short
 module edge_detector #(
     RISE = 1 : RISE == 0 || RISE == 1,
@@ -40,3 +35,8 @@ module edge_detector #(
     }
 }
 ```
+
+This module will detect when there is an edge on 'in' and will
+set 'out' high for that clock cycle. You can specify what type of edge you
+want to look for by setting 'RISE' to 1 for rising edges and/or 'FALL' to 1
+for falling edges.

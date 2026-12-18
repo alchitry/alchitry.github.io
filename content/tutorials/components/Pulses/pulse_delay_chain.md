@@ -3,20 +3,6 @@ sort_by = "title"
 title = "Pulse Delay Chain"
 +++
 
-This module accepts single cycle pulses and delays them. It can be configured
-to provide multiple "taps" into the delay chain allowing a single event to
-trigger multiple other events.
-
-The maximum delay is DEPTH * TAPS + 1
-
-The input 'in' is assumed to be single clock cycle pulses and have at least
-TAPS cycles between pulses. If more than one pulse occures in TAPS cycles, they
-will be treated as one pulse.
-
-The output is single clock cycle pulses.
-
-The output delayed 1 + TAPS * delay_cycles cycles.
-
 ```lucid,short
 module pulse_delay_chain #(
     DEPTH ~ 1024 : DEPTH > 0 && DEPTH == $pow(2,$clog2(DEPTH)), // DEPTH is a power of 2
@@ -70,3 +56,17 @@ module pulse_delay_chain #(
     }
 }
 ```
+
+This module accepts single cycle pulses and delays them. It can be configured
+to provide multiple "taps" into the delay chain allowing a single event to
+trigger multiple other events.
+
+The maximum delay is DEPTH * TAPS + 1
+
+The input 'in' is assumed to be single clock cycle pulses and have at least
+TAPS cycles between pulses. If more than one pulse occures in TAPS cycles, they
+will be treated as one pulse.
+
+The output is single clock cycle pulses.
+
+The output delayed 1 + TAPS * delay_cycles cycles.

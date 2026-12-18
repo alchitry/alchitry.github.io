@@ -3,14 +3,6 @@ sort_by = "title"
 title = "Pulse Extender"
 +++
 
-This module takes a single cycle pulse and extends it to be MIN_PULSE_TIME
-nanoseconds long.
-
-Pulses that are sent during the MIN_PULSE_TIME are ignored.
-
-This module fails if the pulse length of in is longer than MIN_PULSE_CYCLES.
-It is intended to be used with a single clock cycle pulse.
-
 ```lucid,short
 module pulse_extender #(
     CLK_FREQ ~ 100000000     : CLK_FREQ > 0,
@@ -39,3 +31,11 @@ module pulse_extender #(
     }
 }
 ```
+
+This module takes a single cycle pulse and extends it to be MIN_PULSE_TIME
+nanoseconds long.
+
+Pulses that are sent during the MIN_PULSE_TIME are ignored.
+
+This module fails if the pulse length of in is longer than MIN_PULSE_CYCLES.
+It is intended to be used with a single clock cycle pulse.
