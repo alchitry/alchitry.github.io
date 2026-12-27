@@ -3,7 +3,7 @@ sort_by = "title"
 title = "TMDS Decoder"
 +++
 
-```lucid,short
+```lucid,short=true
 module tmds_decoder #(
     CLK_FREQ ~ 75_000_000 : CLK_FREQ > 0
 )(

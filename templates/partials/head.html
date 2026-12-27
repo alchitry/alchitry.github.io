@@ -2,27 +2,27 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>{% if page.title %}{{ page.title }}{% else %}{{ config.title }}{% endif %}</title>
+<title>{% if page is defined and page.title %}{{ page.title }}{% elif section is defined and section.title %}{{ section.title }}{% else %}{{ config.title | default(value="") }}{% endif %}</title>
 
-{% if page.keywords %}
-<meta name="keywords" content="{{ page.keywords | join(sep=', ') }}">
+{% if page is defined and page.extra.keywords is defined %}
+<meta name="keywords" content="{{ page.extra.keywords | join(sep=', ') }}">
 {% else %}
 <meta name="keywords" content="{{ config.extra.papermod.keywords | join(sep=', ') }}">
 {% endif %}
 
-{% if page.description %}
+{% if page is defined and page.description %}
 <meta name="description" content="{{ page.description }}">
 {% else %}
-<meta name="description" content="{{ config.description }}">
+<meta name="description" content="{{ config.description | default(value='') }}">
 {% endif %}
 
-{% if page.author %}
-<meta name="author" content="{{ page.author }}">
+{% if page is defined and page.authors | length > 0 %}
+<meta name="author" content="{{ page.authors | join(sep=', ') }}">
 {% elif config.author %}
 <meta name="author" content="{{ config.author }}">
 {% else %}
 {% endif %}
-{% if current_url %}
+{% if current_url is defined and current_url %}
 <link rel="canonical" href="{{ current_url }}">
 {% endif %}
 
@@ -54,8 +54,8 @@
 <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png')}}"><!-- 180×180 -->
 <meta name="theme-color" content="#333333">
 
-{% if config.generate_feed %}
-<link rel="alternate" type={% if config.feed_filename == "atom.xml" %}"application/atom+xml"{% else %}"application/rss+xml"{% endif %} title="RSS" href="{{ get_url(path=config.feed_filename) | safe }}">
+{% if config.generate_feeds %}
+<link rel="alternate" type={% if config.feed_filenames[0] == "atom.xml" %}"application/atom+xml"{% else %}"application/rss+xml"{% endif %} title="RSS" href="{{ get_url(path=config.feed_filenames[0]) | safe }}">
 {% endif %}
 
 <noscript>
@@ -96,16 +96,6 @@
     </style>
     {% endif %}
 </noscript>
-
-{% block ext_head %}
-    {#- /* Misc */}}
-    {{- if hugo.IsProduction | or (eq site.Params.env "production") }}
-    {{- template "_internal/google_analytics.html" . }}
-    {{- template "partials/templates/opengraph.html" . }}
-    {{- template "partials/templates/twitter_cards.html" . }}
-    {{- template "partials/templates/schema_json.html" . }}
-    {{- end -#}
-{% endblock %}
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSQHJ80N5H"></script>

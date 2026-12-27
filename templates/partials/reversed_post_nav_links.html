@@ -1,5 +1,5 @@
 {% set posts_section = get_section(path=page.ancestors | last) %}
-{% set num_posts = posts_section | length %}
+{% set num_posts = posts_section.pages | length %}
 {% if num_posts > 1 %}
 <nav class="paginav">
     {% if page.higher %}

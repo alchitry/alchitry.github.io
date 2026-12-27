@@ -3,7 +3,7 @@ sort_by = "title"
 title = "I2C Controller"
 +++
 
-```lucid,short
+```lucid,short=true
 module i2c_controller #(
     CLK_DIV = 8 : CLK_DIV >= 4 // divide clock by 2^CLK_DIV, must be 4 or more
 )(

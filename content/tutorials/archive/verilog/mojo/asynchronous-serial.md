@@ -52,7 +52,7 @@ You may have noticed that order of the bits is reversed. That is because the **L
 
 If you download the [Mojo Base Project](https://github.com/embmicro/mojo-base-project/archive/master.zip), in the source directory you will find a file named **serial_tx.v**. This is the serial transmitter used by the Mojo to communicate with the AVR. 
 
-```verilog,short
+```verilog,short=true
 module serial_tx #(
     parameter CLK_PER_BIT = 50
   )(
@@ -182,7 +182,7 @@ This is a more realistic example of using state machines than the state machine 
 
 The receiver code can be found in the **serial_rx.v** file in the [Mojo Base Project](https://github.com/embmicro/mojo-base-project/archive/master.zip).
 
-```verilog,short
+```verilog,short=true
 module serial_rx #(
     parameter CLK_PER_BIT = 50
   )(

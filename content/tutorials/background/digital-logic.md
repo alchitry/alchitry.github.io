@@ -3,7 +3,7 @@ title = "Digital Logic"
 weight=1
 +++
 
-{{ youtube(id="Aw53UIwnJqU?si=vCHwPU4e9bXF4An0") }}
+{{ <youtube id="Aw53UIwnJqU?si=vCHwPU4e9bXF4An0" /> }}
 
 What is digital logic? As you may or may not already know, digital systems are based on two logic levels which are usually represented as 1's and 0's.
 

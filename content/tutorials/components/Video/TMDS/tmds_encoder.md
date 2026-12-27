@@ -3,7 +3,7 @@ sort_by = "title"
 title = "TMDS Encoder"
 +++
 
-```lucid,short
+```lucid,short=true
 module tmds_encoder (
     input clk,
     input rst,

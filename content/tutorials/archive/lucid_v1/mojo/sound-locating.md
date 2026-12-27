@@ -134,7 +134,7 @@ On each rising edge of the microphone clock, we have another bit of PDM data fro
 
 All that's left is to feed the data into the CIC filters and output the data from them after converting it to 16 bits. The CIC filter data is signed, so when we convert to 16 bits and want to saturate on overflows, we need to check for negative and positive overflow separately:
 
-```lucid,short
+```lucid,short=true
 module pdm_mics (
     input clk,             // clock
     input rst,             // reset
@@ -276,12 +276,12 @@ Finally, after the RAM is full, we perform some initialization for the next stat
 ```lucid
 state.CAPTURE:
   // set each channel's write address to addr.q (minus the LSB)
-  ram.waddr = 7x{{2x{{addr.q[addr.WIDTH-1:1]}}}};
+  ram.waddr = 7x{% raw %}{{{% endraw %}2x{% raw %}{{{% endraw %}addr.q[addr.WIDTH-1:1]}}}};
  
   if (new_sample_in) {
     // write each sample to RAM
     for (i = 0; i < 7; i++) {
-      ram.write_data[i] = 2x{{sample_in[i]}};
+      ram.write_data[i] = 2x{% raw %}{{{% endraw %}sample_in[i]}};
       // write alternating samples to the upper and lower channels
       ram.write_en[i][addr.q[0]] = 1;
     }
@@ -311,7 +311,7 @@ Once we've filled the FFT, we increment the channel and wait for the FFT to be r
 ```lucid
 state.FFT:
   // read from addr.q minus LSB
-  ram.raddr = 7x{{2x{{addr.q[addr.WIDTH-1:1]}}}};
+  ram.raddr = 7x{% raw %}{{{% endraw %}2x{% raw %}{{{% endraw %}addr.q[addr.WIDTH-1:1]}}}};
  
   // only load the seven channels
   if (load_ch_ctr.q < 7) {
@@ -378,7 +378,7 @@ After we have unloaded the last of the data from the last channel, we can change
 ```lucid
 // recover the address from the user channel
 ram.waddr = 
-  7x{{2x{{mag_phase.m_axis_dout_tuser[addr.WIDTH-2:0]}}}};
+  7x{% raw %}{{{% endraw %}2x{% raw %}{{{% endraw %}mag_phase.m_axis_dout_tuser[addr.WIDTH-2:0]}}}};
 ram.write_en[unload_ch_ctr.q] =
   2x{mag_phase.m_axis_dout_tvalid
   // write only first half of values
@@ -393,7 +393,7 @@ if (mag_phase.m_axis_dout_tvalid && mag_phase.m_axis_dout_tlast) {
   // if we have processed all 7 channels
   if (unload_ch_ctr.q == 6) {
     state.d = state.DIFFERENCE;            // move to the next stage
-    addr_pipe.d = 2x{{addr.WIDTHx{1b0}}};
+    addr_pipe.d = 2x{% raw %}{{{% endraw %}addr.WIDTHx{1b0}}};
   }
 }
 ```
@@ -435,7 +435,7 @@ Some of the scaling is really simple; for example, the first microphone is at (â
 
 With all the scaled phase values calculated, they are summed and then divided by 8, which is the closest power of 2 greater than 6 (the number of microphones). The division is used to keep the values in a 16-bit range:
 
-```lucid,short
+```lucid,short=true
 /* Sample coordinates
    0: (-1,    0)
    1: (-1/2,  sqrt(3)/2)
@@ -525,7 +525,7 @@ We now just need to feed the output of the CORDIC back into the RAM. This is bas
 
 ```lucid
 // write the phase data into the RAM channel 0
-ram.waddr = 7x{{2x{{mag_phase.m_axis_dout_tuser[addr.WIDTH-2:0]}}}};
+ram.waddr = 7x{% raw %}{{{% endraw %}2x{% raw %}{{{% endraw %}mag_phase.m_axis_dout_tuser[addr.WIDTH-2:0]}}}};
 ram.write_data[0] =
   {mag_phase.m_axis_dout_tdata[31:16], mag_phase.m_axis_dout_tdata[15:0]};
 ram.write_en[0] = 2x{mag_phase.m_axis_dout_tvalid};
@@ -545,7 +545,7 @@ Even though we have 256 frequencies to work with, we will be summing only the on
 
 The bin selection is performed with a series of _if_ statements that check whether the angle lies in a particular bin's range. Only the 8 MSBs are used to save on the size of the comparisons. It doesn't make a difference if the bin boundaries aren't perfectly precise. These comparisons are all signed, so the constants are wrapped in _\$signed_. The signal _angle_ is declared as _signed_, so the _\$signed_ function isn't required:
 
-```lucid,short
+```lucid,short=true
 state.AGGREGATE:
   addr.d = addr.q + 1;
   angle = ram.read_data[0][1][15:8]; // angle calculated in the last step

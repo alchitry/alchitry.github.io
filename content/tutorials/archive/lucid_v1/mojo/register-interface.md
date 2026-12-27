@@ -20,7 +20,7 @@ Now open up the components library and add the _Register Interface_ component, w
 
 We now need to hook it up to the serial port of the _AVR Interface_ in _mojo_top.luc_.
 
-```lucid,linenos,short
+```lucid,linenos,short=true
 module mojo_top (
     input clk,              // 50MHz clock
     input rst_n,            // reset button (active low)
@@ -146,7 +146,7 @@ When we detect a write request, we update the value of _leds_, but when detect a
 
 Here is the fully modified module.
 
-```lucid,short
+```lucid,short=true
 module mojo_top (
     input clk,              // 50MHz clock
     input rst_n,            // reset button (active low)

@@ -1,5 +1,5 @@
 {% if page.toc %}
-{% set expand_toc = page.extra.toc_open | default(value=config.extra.papermod.default_toc_open) %}
+{% if page.extra.toc_open is defined %}{% set expand_toc = page.extra.toc_open %}{% else %}{% set expand_toc = config.extra.papermod.default_toc_open %}{% endif %}
 <div class="toc">
     <details {% if expand_toc == true %} open{% endif %}>
         <summary accesskey="c" title="(Alt + C)">

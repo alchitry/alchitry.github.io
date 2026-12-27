@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Binary to Decimal"
 +++
 
-```lucid,short
+```lucid,short=true
 module bin_to_dec #(
     DIGITS ~ 4 : DIGITS > 0 && DIGITS < 20,           // limited by 64 bit constants in the tools
     LEADING_ZEROS = 0 : LEADING_ZEROS == 0 || LEADING_ZEROS == 1
@@ -12,7 +12,7 @@ module bin_to_dec #(
     output digits[DIGITS][4]                          // decimal output
 ) {
     always {
-        digits = DIGITSx{{4d11}}                            // default to invalid number for all digits
+        digits = DIGITSx{% raw %}{{{% endraw %}4d11}}                            // default to invalid number for all digits
 
         sig remainder[$width(value)] = value                // initialize remainder
         sig blank = !LEADING_ZEROS                          // set blank zero flag

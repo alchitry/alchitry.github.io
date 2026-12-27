@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Register Interface"
 +++
 
-```lucid,short
+```lucid,short=true
 global Register {
     struct request {                                // request device outputs
         new_cmd,                                    // 1 = new command

@@ -90,7 +90,7 @@ Just like before, since we added a new module, we need to instantiate it in the 
 
 For this example we are going to instantiate 8 PWM modules and give each one a different constant compare value. That way we should get each of the LEDs on the Mojo to be at a different brightness.
 
-```verilog,short
+```verilog,short=true
 module mojo_top(
     // 50MHz clock input
     input clk,
@@ -353,7 +353,7 @@ This code is fairly straight forward, but it uses a new feature of Verilog. Take
 assign led = {8{pwm}};
 ```
 
-The `{{}}` syntax allows you to duplicate a signal a set number of times. In this case we are duplicating the one wire wide signal **pwm** into an eight wire wide signal with identical values. This is just to make all the LEDs do the same thing without having to assign each one **pwm** individually.
+The `{% raw %}{{{% endraw %}}}` syntax allows you to duplicate a signal a set number of times. In this case we are duplicating the one wire wide signal **pwm** into an eight wire wide signal with identical values. This is just to make all the LEDs do the same thing without having to assign each one **pwm** individually.
 
 You can now synthesize your project and check it out on the Mojo. All the LEDs should fade in and out.
 

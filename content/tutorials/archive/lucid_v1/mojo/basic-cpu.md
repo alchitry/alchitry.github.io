@@ -120,7 +120,7 @@ We are going to put all the instructions for whatever program we write into a RO
 
 Now that we have all the pieces, let's take a look at the actual module. You should create a new project based on the _Base Project_ and create a new module named _cpu_.
 
-```lucid,short,linenos
+```lucid,short=true,linenos
 global Inst {
   const NOP   = 4d0;  // 0 filled
   const LOAD  = 4d1;  // dest, op1, offset  : R[dest] = M[R[op1] + offset]

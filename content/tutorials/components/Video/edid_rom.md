@@ -3,7 +3,7 @@ sort_by = "title"
 title = "EDID ROM"
 +++
 
-```lucid,short
+```lucid,short=true
 module edid_rom (
     input clk,
     input rst,

@@ -29,7 +29,7 @@ This hexapod is fully controlled by a single Mojo leveraging the power that an F
 
 ## Blob Tracking
 
-{{ youtube(id="KxeSHZFrkOw?si=FpYJ0RTmOG-YkKYP") }}
+{{ <youtube id="KxeSHZFrkOw?si=FpYJ0RTmOG-YkKYP" /> }}
 
 You can download the complete FPGA project and Arduino project below.
 

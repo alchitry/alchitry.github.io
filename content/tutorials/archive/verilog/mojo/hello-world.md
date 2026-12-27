@@ -79,7 +79,7 @@ Since we want to send the string _Hello World!_ through the serial port we need 
 
 Here is the ROM we will use. Create a new file named **message_rom.v** and add the following code.
 
-```verilog,short
+```verilog,short=true
 module message_rom (
     input clk,
     input [3:0] addr,
@@ -149,7 +149,7 @@ The text-book example is a traffic light. The light has a few states, red, yello
 
 In our example, our state machine is very simple and it has only two states, **IDLE** and **PRINT_MESSAGE**. As the names suggest, the **IDLE** state just waits for a signal to transition to the **PRINT_MESSAGE** state. The **PRINT_MESSAGE** state will print out our _Hello World!_ message then return to the **IDLE** state.
 
-```verilog,linenos,short
+```verilog,linenos,short=true
 module message_printer (
     input clk,
     input rst,
@@ -242,7 +242,7 @@ It is important to always have a **default** entry in your case statement that w
 
 Here is the code for **mojo_top.v**
 
-```verilog,short
+```verilog,short=true
 module mojo_top(
     // 50MHz clock input
     input clk,

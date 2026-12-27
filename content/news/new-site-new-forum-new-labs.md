@@ -68,7 +68,7 @@ The grammar was updated to allow for trailing commas in lists.
 
 For example...
 
-``` lucid
+```lucid
 module myModule (
     input clk,
     input rst,

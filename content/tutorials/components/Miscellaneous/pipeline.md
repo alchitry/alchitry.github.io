@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Pipeline"
 +++
 
-```lucid,short
+```lucid,short=true
 module pipeline #(
     DEPTH ~ 3 : DEPTH > 0 // number of stages
 )(

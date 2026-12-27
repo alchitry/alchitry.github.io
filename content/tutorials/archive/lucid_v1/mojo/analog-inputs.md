@@ -112,7 +112,7 @@ module adc_to_leds (
   always {
     channel = LED_TO_CHANNEL[ch.q];                   // set the channel to sample
  
-    pwm.value = 8x{{sample}};                         // all PWM values are from sample
+    pwm.value = 8x{% raw %}{{{% endraw %}sample}};                         // all PWM values are from sample
     pwm.update = 8b0;                                 // default to not updating
  
    // when there is a new sample for our given channel

@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Pulse Extender"
 +++
 
-```lucid,short
+```lucid,short=true
 module pulse_extender #(
     CLK_FREQ ~ 100000000     : CLK_FREQ > 0,
     MIN_PULSE_TIME_NS ~ 2000 : MIN_PULSE_TIME_NS > 0

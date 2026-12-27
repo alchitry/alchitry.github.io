@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Asynchronous FIFO"
 +++
 
-```lucid,short
+```lucid,short=true
 module async_fifo #(
     WIDTH ~ 4 : WIDTH > 0, // Size of the data
     ENTRIES ~ 8 : ENTRIES == $pow(2,$clog2(ENTRIES)), // ENTRIES must be a power of 2

@@ -3,7 +3,7 @@ sort_by = "title"
 title = "HDMI Encoder"
 +++
 
-```lucid,short
+```lucid,short=true
 module hdmi_encoder #(
     X_RES ~ 1920 : X_RES > 0,
     Y_RES ~ 1080 : Y_RES > 0,

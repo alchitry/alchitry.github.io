@@ -10,7 +10,7 @@ This tutorial goes over all the information you need to create your own custom e
 
 # Pinout
 
-{{ youtube(id="9MR1ovY6iic?si=RrO2I0FKkwfP4FXy") }}
+{{ <youtube id="9MR1ovY6iic?si=RrO2I0FKkwfP4FXy" /> }}
 
 The Alchitry V2 boards have
 three [DF40](https://www.hirose.com/en/product/document?clcode=&productname=&series=DF40&documenttype=Catalog&lang=en&documentid=en_DF40_CAT)
@@ -39,43 +39,43 @@ See below for the full pinouts.
 
 [Cu Schematic](https://cdn.alchitry.com/docs/Cu-V2/CuSchematic.pdf)
 
-{{ cu_pinout() }}
+{{ <cu_pinout /> }}
 
 ## Au
 
 [Au Schematic](https://cdn.alchitry.com/docs/Au-V2/AuSchematic.pdf)
 
-{{ au_pinout() }}
+{{ <au_pinout /> }}
 
 ## Pt
 
 [Pt Schematic](https://cdn.alchitry.com/docs/Pt-V2/Alchitry%20Platinum%20Rev%20A.pdf)
 
-{{ pt_pinout() }}
+{{ <pt_pinout /> }}
 
 ## Io
 
 [Io Schematic](https://cdn.alchitry.com/docs/Io-V2/IoSchematic.pdf)
 
-{{ io_pinout() }}
+{{ <io_pinout /> }}
 
 ## Hd
 
 [Hd Schematic](https://cdn.alchitry.com/docs/Hd-V2/HdSchematic.pdf)
 
-{{ hd_pinout() }}
+{{ <hd_pinout /> }}
 
 ## Ft
 
 [Ft Schematic](https://cdn.alchitry.com/docs/Ft-V2/FtSchematic.pdf)
 
-{{ ft_pinout() }}
+{{ <ft_pinout /> }}
 
 ## Ft+
 
 [Ft+ Schematic](https://cdn.alchitry.com/docs/Ft-V2/FtPlusSchematic.pdf)
 
-{{ ft_plus_pinout() }}
+{{ <ft_plus_pinout /> }}
 
 ## Other Schematics
 
@@ -90,7 +90,7 @@ See below for the full pinouts.
 
 ## Alchitry V2 Element Libraries
 
-{{ youtube(id="oYNjJetM8HE?si=Gd8msYS6K-9yDPi8") }}
+{{ <youtube id="oYNjJetM8HE?si=Gd8msYS6K-9yDPi8" /> }}
 
 These are libraries that already have the connectors in the right place and the pins labeled with the signal names.
 

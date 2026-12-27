@@ -34,7 +34,7 @@ If you open the **Cores** section of the project tree, you should see the _mig_7
 
 You can use this core directly in your design if you want, but it is generally more convenient to wrap it. Go to **Project->Add Components** and under **Memory** select the **MIG Wrapper**. Click **Add** to add it to your project.
 
-```lucid,short
+```lucid,short=true
 global Memory {
   struct in {
     addr[28],
@@ -135,7 +135,7 @@ These names are actually important since the pins they connect to are defined in
 
 We can copy/paste these connections to our top level module and hook them up.
 
-```lucid,short
+```lucid,short=true
 module au_top (
     input clk,              // 100MHz clock
     input rst_n,            // reset button (active low)
@@ -242,7 +242,7 @@ Back in Alchitry Labs, you should see some text in the console about finding the
 
 We can now hook up the clocks to the memory interface core.
 
-```lucid,short
+```lucid,short=true
 module au_top (
     input clk,              // 100MHz clock
     input rst_n,            // reset button (active low)
@@ -359,7 +359,7 @@ In this next section, we will create a small state machine that first initialize
 
 Here's the full top level module.
 
-```lucid,short,linenos
+```lucid,short=true,linenos
 module au_top (
     input clk,              // 100MHz clock
     input rst_n,            // reset button (active low)
@@ -529,7 +529,7 @@ Luckily, there is a component in the _component library_ that can help us with t
 
 Go to **Project->Add Components** and under _Memory_ select _LRU Cache_.
 
-```lucid,short
+```lucid,short=true
 module lru_cache #(
     ENTRIES = 2 : ENTRIES > 0,
     WORD_SIZE = 16 : WORD_SIZE >= 8 && WORD_SIZE <= 128 && (WORD_SIZE == $pow(2,$clog2(WORD_SIZE/8))*8), // 8,16,32,64,128 valid
@@ -898,7 +898,7 @@ If you have a cache in your design and are also reading values from another piec
 
 With the cache component in our design, we can use it to more efficiently use the DDR3.
 
-```lucid,short
+```lucid,short=true
 module au_top (
     input clk,              // 100MHz clock
     input rst_n,            // reset button (active low)
@@ -1025,7 +1025,7 @@ In this super basic use case, the cache component is overkill. However, the tool
 
 It is common to want to interface multiple parts of your design with the one memory interface. To make this easy there is a component in the _Components LIbrary_ called _DDR Arbiter_ under the _Memory_ section.
 
-```lucid,short
+```lucid,short=true
 module ddr_arbiter #(
     DEVICES = 2 : DEVICES > 1
   )(

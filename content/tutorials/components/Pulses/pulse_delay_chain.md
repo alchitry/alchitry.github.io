@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Pulse Delay Chain"
 +++
 
-```lucid,short
+```lucid,short=true
 module pulse_delay_chain #(
     DEPTH ~ 1024 : DEPTH > 0 && DEPTH == $pow(2,$clog2(DEPTH)), // DEPTH is a power of 2
     TAPS ~ 8 : TAPS > 0 && TAPS == $pow(2,$clog2(TAPS)) // TAPS is a power of 2

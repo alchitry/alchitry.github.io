@@ -3,7 +3,7 @@ sort_by = "title"
 title = "TMDS Bit Align"
 +++
 
-```lucid,short
+```lucid,short=true
 module tmds_bit_align #(
     CLK_FREQ ~ 75_000_000 : CLK_FREQ > 0,
     TOKEN_CTR_SIZE = 12 : TOKEN_CTR_SIZE > 0

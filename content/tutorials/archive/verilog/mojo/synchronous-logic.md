@@ -5,7 +5,7 @@ inline_language = "verilog"
 aliases = ["tutorials/verilog/mojo/synchronous-logic.md"]
 +++
 
-{{ youtube(id="kOE1GXge11k?si=nZOT0nboMJxjkcVl") }}
+{{ <youtube id="kOE1GXge11k?si=nZOT0nboMJxjkcVl" /> }}
 
 Synchronous logic if a fundamental building block for just about any digital design. It allows you to create much more complex systems that accomplish something over a series of steps. It also gives you the ability to save states or other information. In this tutorial you will be introduced to the **D flip flop** and how you can use these to make an LED blink.
 
@@ -164,7 +164,7 @@ This isn't too important now, just know that <= is generally used in the synchro
 
 Now we have to instantiate our module from the top level of our design. Open up **mojo_top** and edit it so it looks like the following.
 
-```verilog,short
+```verilog,short=true
 module mojo_top(
     // 50MHz clock input
     input clk,

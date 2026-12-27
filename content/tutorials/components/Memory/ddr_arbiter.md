@@ -3,7 +3,7 @@ sort_by = "title"
 title = "DDR Arbiter"
 +++
 
-```lucid,short
+```lucid,short=true
 module ddr_arbiter #(
     DEVICES ~ 2 : DEVICES > 1
 )(

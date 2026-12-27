@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Ft Interface"
 +++
 
-```lucid,short
+```lucid,short=true
 module ft #(
     BUS_WIDTH ~ 16 : BUS_WIDTH == 16 || BUS_WIDTH == 32, // 16 = Ft,  32 = Ft+
     TX_BUFFER = 64 : TX_BUFFER == $pow(2,$clog2(TX_BUFFER)), // TX_BUFFER must be a power of 2

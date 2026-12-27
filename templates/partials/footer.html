@@ -104,10 +104,19 @@
         copybutton.addEventListener('click', (cb) => {
             let codeText = '';
 
-            // 1. Check if the codeblock contains a table (Line Numbers present)
+            // 1. Check if the codeblock contains Giallo line spans (or legacy table line numbers)
+            const gialloLines = codeblock.querySelectorAll('.giallo-l');
             const tableRows = codeblock.querySelectorAll('table tr');
 
-            if (tableRows.length > 0) {
+            if (gialloLines.length > 0) {
+                const lines = [];
+                gialloLines.forEach(line => {
+                    const clone = line.cloneNode(true);
+                    clone.querySelectorAll('.giallo-ln').forEach(ln => ln.remove());
+                    lines.push(clone.textContent);
+                });
+                codeText = lines.join('\n');
+            } else if (tableRows.length > 0) {
                 const lines = [];
                 tableRows.forEach(row => {
                     // The actual code is in the last TD
@@ -124,7 +133,7 @@
                 });
                 codeText = lines.join('\n');
             } else {
-                // 2. No table, use standard text extraction
+                // 2. Plain code block, use standard text extraction
                 codeText = codeblock.textContent;
             }
 

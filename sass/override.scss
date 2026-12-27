@@ -3,6 +3,22 @@
   border-radius: var(--radius);
 }
 
+.giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+
+.giallo-ln {
+  display: inline-block;
+  user-select: none;
+  margin-right: 1em;
+  padding: 0;
+  min-width: 2ch;
+  text-align: right;
+  color: #7f7f7f;
+}
+
 .post-content pre code > table {
   margin: 0px auto;
   border-radius: var(--radius);

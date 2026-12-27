@@ -3,7 +3,7 @@ sort_by = "title"
 title = "SPI Fast Peripheral"
 +++
 
-```lucid,short
+```lucid,short=true
 module spi_fast_peripheral #(
     OUTPUT_ON_FALLING ~ 1 : OUTPUT_ON_FALLING == 0 || OUTPUT_ON_FALLING == 1
 )(

@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Arbiter"
 +++
 
-```lucid,short
+```lucid,short=true
 module arbiter #(
     WIDTH ~ 8 : WIDTH > 0             // Width of the arbiter
 )(

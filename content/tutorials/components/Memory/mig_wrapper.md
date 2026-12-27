@@ -3,7 +3,7 @@ sort_by = "title"
 title = "MIG Wrapper (DDR3)"
 +++
 
-```lucid,short
+```lucid,short=true
 global Memory {
     struct in {
         addr[28],

@@ -200,7 +200,7 @@ This will allow us to directly manipulate the flow of the program by messing wit
 Now that we have all the pieces, let's take a look at the actual module. 
 You should create a new project using the _Base Project_ template and create a new module named _cpu_.
 
-```lucid,short,linenos
+```lucid,short=true,linenos
 global Inst {
     const NOP   = 4d0  // 0 filled
     const LOAD  = 4d1  // dest, op1, offset  : R[dest] = M[R[op1] + offset]

@@ -3,7 +3,7 @@ sort_by = "title"
 title = "DVI Globals"
 +++
 
-```lucid,short
+```lucid,short=true
 global Dvi {
     const CTRLTOKEN0 = 10b1101010100
     const CTRLTOKEN1 = 10b0010101011

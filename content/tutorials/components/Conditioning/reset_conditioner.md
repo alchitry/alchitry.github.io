@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Reset Conditioner"
 +++
 
-```lucid,short
+```lucid,short=true
 module reset_conditioner #(
     STAGES = 4 : STAGES > 1 // number of stages
 )(

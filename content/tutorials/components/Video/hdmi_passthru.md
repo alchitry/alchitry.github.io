@@ -3,7 +3,7 @@ sort_by = "title"
 title = "HDMI Passthru"
 +++
 
-```lucid,short
+```lucid,short=true
 module hdmi_passthru #(
     MAX_CLK_FREQ ~ 125_000_000 : MAX_CLK_FREQ > 14_000_000 && MAX_CLK_FREQ <= 125_000_000,
     MIN_CLK_FREQ ~ 80_000_000 : MIN_CLK_FREQ > 14_000_000 && MIN_CLK_FREQ <= MAX_CLK_FREQ &&

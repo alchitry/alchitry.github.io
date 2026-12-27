@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Fake Pull Down"
 +++
 
-```lucid,short
+```lucid,short=true
 module fake_pull_down #(
     SIZE = 1 : SIZE > 0
 )(

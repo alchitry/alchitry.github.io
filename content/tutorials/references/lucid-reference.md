@@ -651,12 +651,12 @@ The `.d` input is the data input. This is used to update the value of the `dff`.
 
 The `.clk` input is the clock input. Whenever this transitions from 0 to 1, a rising edge, the `.d` input is saved. 
 
-{% callout(type="warning") %}
+{% <callout type="warning"> %}
 Generally, the `.clk` of every `dff` should all connect to the same system clock. 
 You shouldn't drive this signal with other logic. 
 FPGAs have special dedicated clock routing resources to efficiently distribute a clock signal to the entire (or large portions) of the FPGA. 
 Messing with this can cause your design to simulate fine but fail in the real world.
-{% end %}
+{% </callout> %}
 
 The `.rst` input is the reset input. 
 This is used to force the `dff` into a known state (0 or 1). 
@@ -860,13 +860,13 @@ The `expr` used in either must be 1-D arrays or bits.
 
 For the computation to be [signed](#signed), both `expr` must be signed. If either is unsigned, the computation will be unsigned.
 
-{% callout(type="warning") %}
+{% <callout type="warning"> %}
 FPGAs typically have some number of dedicated multipliers that make multiplication pretty fast. 
 
 Division can be very costly to perform. However, it is basically free if your denominator is a power of 2.
 
 A simple trick you can often use is to multiply the numerator by something then divide by a power of 2 to approximate the division. For example dividing by 3 can be efficiently approximated with `n * 85 / 256`.
-{% end %}
+{% </callout> %}
 
 ## Addition and Subtract
 
@@ -1113,11 +1113,11 @@ This would print the following (in a simulation).
 (i, j) = (2, 2)
 ```
 
-{% callout() %}
+{% <callout> %}
 While it may seem like `repeat` works like `for` loops in many programming languages, it is important to remember that `always` blocks are only a convenient abstraction for describing a circuit's behavior. When your design is synthesized it must be converted to hardware.
 
 This means that all loops must be _unrolled_. A `repeat` block is identical to simply copy-pasting the contents over and over and replacing the loop variable with a different value for each one.
-{% end %}
+{% </callout> %}
 
 ## Function call
 
@@ -1222,7 +1222,7 @@ In the table below, the argument type of _Value_ means a 1-D array or bit. In ot
 | `$pow(expr, expo)`                        | Constant values                                                        | Calculates `expr` to the power of `expo`.                                                                                                                                                                                                                                                                                                                                |
 | `$reverse(expr)`                          | Constant array                                                         | Reverses the indices of the outer most dimension of `expr`.                                                                                                                                                                                                                                                                                                              |
 | `$flatten(expr)`                          | Anything                                                               | Returns a 1-D array of all the bits in `expr`. Arrays are concatenated in order and structs are in the order their elements were declared.                                                                                                                                                                                                                               |
-| `$build(expr, dims...)`                   | `expr` is a value and `dims` are constant values                       | Converts a 1-D array into a multi-dimensional array based on the `dims` passed in. Each `dim` corresponds to how many times it should be split. For example, `$build(b111000, 2)` will split it into 2 becoming `{b111, b000}`. More than one `dim` can be supplied to build more dimensions. For example, `$build(b11001001, 2, 2)` becomes `{{b11, b00}, {b10, b01}}`. |
+| `$build(expr, dims...)`                   | `expr` is a value and `dims` are constant values                       | Converts a 1-D array into a multi-dimensional array based on the `dims` passed in. Each `dim` corresponds to how many times it should be split. For example, `$build(b111000, 2)` will split it into 2 becoming `{b111, b000}`. More than one `dim` can be supplied to build more dimensions. For example, `$build(b11001001, 2, 2)` becomes `{% raw %}{{{% endraw %}b11, b00}, {b10, b01}}`. |
 | `$resize(expr, size)`                     | `expr` is a value and `size` is a constant values                      | Resizes a value either smaller or wider. If `expr` is signed, it will be sign extended.                                                                                                                                                                                                                                                                                  |
 | `$fixed_point(real, width, fractional)`   | `real` is a real number, `width` and `fractional` are  constant values | Calculates the nearest fixed-point representation of `real` using a total width of `width` and `fractional` fractional bits. For example, `$fixed_point(3.14, 8, 4)` produces `8d50`.                                                                                                                                                                                    |
 | `$c_fixed_point(real, width, fractional)` | `real` is a real number, `width` and `fractional` are  constant values | Calculates the smallest fixed-point representation of `real`  that is still larger than it using a total width of `width` and `fractional` fractional bits. For example, `$c_fixed_point(3.14, 8, 4)` produces `8d51`.                                                                                                                                                   |

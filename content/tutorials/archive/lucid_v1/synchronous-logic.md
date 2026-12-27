@@ -5,7 +5,7 @@ inline_language = "lucid"
 aliases = ["tutorials/lucid_v1/synchronous-logic.md"]
 +++
 
-{{ youtube(id="kOE1GXge11k?si=nZOT0nboMJxjkcVl") }}
+{{ <youtube id="kOE1GXge11k?si=nZOT0nboMJxjkcVl" /> }}
 
 Synchronous logic is a fundamental building block for just about any digital design. It allows you to create much more complex systems that accomplish something over a series of steps. It also gives you the ability to save states or other information. In this tutorial you will be introduced to the **D flip flop** and how you can use these to make an LED blink.
 
@@ -195,7 +195,7 @@ Now that we have a blinker module we need to add it to our top level module.
 
 Open up the top file and make the edits so it looks the same as below.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={1} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 module au_top (
     input clk,              // 100MHz clock
@@ -299,7 +299,7 @@ module mojo_top (
   }
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 In the nested _.clk(clk)_ and _.rst(rst)_ blocks, I instantiated the blinker module and named it _myBlinker_. Notice I'm using the batch way of connecting the _clk_ and _rst_ inputs this time. This is because you will likely want to add more modules to your top level module so it can nice to set it up beforehand.
 

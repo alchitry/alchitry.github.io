@@ -72,7 +72,7 @@ Take a look now at the state diagram with the transitions labeled.
 
 The easiest way to understand how to write an FSM is to just take a look at one.
 
-```verilog,short,linenos
+```verilog,short=true,linenos
 module robot_fsm (
     input clk,
     input rst,
@@ -276,6 +276,6 @@ These are fed to two servo modules (see the [servos tutorial](@/tutorials/archiv
 
 Now check out the FSM in action!
 
-{{ youtube(id="eqGPOE-J_CU?si=FoF80eUCaDhFixnF") }}
+{{ <youtube id="eqGPOE-J_CU?si=FoF80eUCaDhFixnF" /> }}
 
 You can download the full project code [here](https://cdn.embeddedmicro.com/fsm/Mojo-FSM.zip).

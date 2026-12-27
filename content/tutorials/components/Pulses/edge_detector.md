@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Edge Detector"
 +++
 
-```lucid,short
+```lucid,short=true
 module edge_detector #(
     RISE = 1 : RISE == 0 || RISE == 1,
     FALL = 1 : FALL == 0 || FALL == 1

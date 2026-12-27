@@ -6,17 +6,16 @@
             {% block breadcrumb %}
             <div class="breadcrumb-container">
                 <a class="breadcrumb-path" href="/">Home</a>
-                {% set current = section | default(value=page) %}
-                {% for ancestor in current.ancestors %}
+                {% for ancestor in page.ancestors %}
                 {% if loop.first %}
                 {% continue %}
                 {% endif %}
                 <span class="breadcrumb-separator">»</span>
-                {% set section = get_section(path=ancestor) %}
-                <a class="breadcrumb-path" href="{{ section.permalink }}">{{ section.title }}</a>
+                {% set anc_section = get_section(path=ancestor) %}
+                <a class="breadcrumb-path" href="{{ anc_section.permalink }}">{{ anc_section.title }}</a>
                 {% endfor %}
                 <span class="breadcrumb-separator">»</span>
-                <a class="breadcrumb-path active" href="{{ current.permalink }}">{{ current.title }}</a>
+                <a class="breadcrumb-path active" href="{{ page.permalink }}">{{ page.title }}</a>
             </div>
             {% endblock breadcrumb %}
         </div>
@@ -34,7 +33,7 @@
         {% endif %}
     </header>
 
-    {% if config.extra.papermod.show_toc | default(value=true) %}
+    {% if config.extra.papermod.show_toc is not defined or config.extra.papermod.show_toc %}
     {% include "partials/toc.html" %}
     {% endif %}
 
@@ -45,10 +44,10 @@
     {% endif %}
 
     <footer class="post-footer">
-        {% if page.taxonomies.tags %}
+        {% if page.taxonomies.tags is defined and page.taxonomies.tags %}
         <ul class="post-tags">
             {% for tag in page.taxonomies.tags %}
-            {% set tag_url = get_taxonomy_url(kind="tags", name=tag, lang=page.lang) %}
+            {% set tag_url = get_taxonomy_url(kind="tags", term=tag, lang=page.lang) %}
             <li><a href="{{ tag_url }}">{{ tag }}</a></li>
             {% endfor %}
         </ul>

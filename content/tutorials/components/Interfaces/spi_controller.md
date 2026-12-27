@@ -3,7 +3,7 @@ sort_by = "title"
 title = "SPI Controller"
 +++
 
-```lucid,short
+```lucid,short=true
 module spi_controller #(
     CLK_DIV = 8 : CLK_DIV > 1, // Clock divider
 

@@ -3,7 +3,7 @@ sort_by = "title"
 title = "DVI Encoder"
 +++
 
-```lucid,short
+```lucid,short=true
 module dvi_encoder (
     input pclk, // must be <= 125MHz
     input pclkx5, // x5 the frequency of pclk, should be phase aligned

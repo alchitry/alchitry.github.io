@@ -72,7 +72,7 @@ Create a new project based on the _Base Project_. We now need to add the SDRAM c
 
 Open up the _sdram.luc_ file and take a look at it. It can be helpful to have the [datasheet](http://cdn.embeddedmicro.com/sdram-shield/256Mb_sdr.pdf) for the SDRAM chip open.
 
-```lucid,short
+```lucid,short=true
 // Interface to the SDRAM chip
 global Sdram {
   // Outputs
@@ -796,7 +796,7 @@ To perform a read we set _master.write_ to 0, _master.addr_ to the address to re
 
 Create a new module named _ram_test_ and copy the following into it.
 
-```lucid,short
+```lucid,short=true
 module ram_test (
     input clk,                         // clock
     input rst,                         // reset
@@ -962,7 +962,7 @@ inout<Sdram.inOut> sdramInOut // SDRAM inouts
 
 We now just need to instantiate our modules and hook everything up.
 
-```lucid,short
+```lucid,short=true
 module mojo_top (
     input clk,                    // 50MHz clock
     input rst_n,                  // reset button (active low)

@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Counter"
 +++
 
-```lucid,short
+```lucid,short=true
 module counter #(
     SIZE = 8 : SIZE > 0, // Width of the output
     DIV = 0  : DIV >= 0, // number of bits to use as divisor

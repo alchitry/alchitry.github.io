@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Fake Pull-Down 2D"
 +++
 
-```lucid,short
+```lucid,short=true
 module fake_pull_down_2d #(
     DIM_1 = 1 : DIM_1 > 0,
     DIM_2 = 1 : DIM_2 > 0
@@ -20,7 +20,7 @@ module fake_pull_down_2d #(
 
     always {
         flip.d = flip.q + 1
-        in = flip.q ? DIM_2x{{DIM_1x{bz}}} : DIM_2x{{DIM_1x{b0}}}
+        in = flip.q ? DIM_2x{% raw %}{{{% endraw %}DIM_1x{bz}}} : DIM_2x{% raw %}{{{% endraw %}DIM_1x{b0}}}
         if (flip.q > 2)
             saved.d = in
         out = saved.q

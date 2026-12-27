@@ -3,7 +3,7 @@ sort_by = "title"
 title = "TMDS Channel Align"
 +++
 
-```lucid,short
+```lucid,short=true
 module tmds_channel_align (
     input clk,
     input data_in[10],

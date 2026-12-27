@@ -527,7 +527,8 @@ code {
   font-family: Ubuntu Mono, monospace;
 }
 
-code.short {
+code.short,
+code[data-short] {
   max-height: 500px;
   overflow: scroll;
 }

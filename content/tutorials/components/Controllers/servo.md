@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Servo Controller"
 +++
 
-```lucid,short
+```lucid,short=true
 module servo #(
     // Clock frequency (Hz)
     CLOCK_FREQ ~ 100000000 : CLOCK_FREQ > 0,

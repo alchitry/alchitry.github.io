@@ -3,7 +3,7 @@ sort_by = "title"
 title = "I2C Peripheral"
 +++
 
-```lucid,short
+```lucid,short=true
 module i2c_peripheral #(
     DEVICE_ID = 7h50 : $resize($unsigned(DEVICE_ID),7) == DEVICE_ID
 )(

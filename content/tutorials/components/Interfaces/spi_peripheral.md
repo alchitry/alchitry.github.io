@@ -3,7 +3,7 @@ sort_by = "title"
 title = "SPI Peripheral"
 +++
 
-```lucid,short
+```lucid,short=true
 module spi_peripheral #(
     // clock polarity, 0 = inactive low, 1 = inactive high
     CPOL = 0 : CPOL == 0 || CPOL == 1,

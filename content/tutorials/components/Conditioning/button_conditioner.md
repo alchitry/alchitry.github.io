@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Button Conditioner"
 +++
 
-```lucid,short
+```lucid,short=true
 module button_conditioner #(
     CLK_FREQ ~ 100000000 : CLK_FREQ > 0,// clock frequency
     MIN_DELAY = 20 : MIN_DELAY > 0,     // minimum delay in ms

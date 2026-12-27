@@ -280,7 +280,7 @@ In this first example we are simply going to mirror the stream. This means we ne
 
 Putting this all together we get a ﻿_mojo_top_﻿ module that looks like this.
 
-```lucid,short
+```lucid,short=true
 module mojo_top (
     input clk,              // 50MHz clock
     input rst_n,            // reset button (active low)

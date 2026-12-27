@@ -3,7 +3,7 @@ sort_by = "title"
 title = "PWM"
 +++
 
-```lucid,short
+```lucid,short=true
 module pwm #(
     WIDTH ~ 8 : WIDTH > 0, // resolution of PWM counter
     TOP = 0   : TOP >= 0,  // max value of counter

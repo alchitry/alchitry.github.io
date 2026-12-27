@@ -73,7 +73,7 @@ The interface to this module is exactly the same as before but it is now a bit m
 Like most tutorials, I'll post the entire module here and then break it down.
 Feel free to copy and paste this into our old 'greeter' module and follow along.
 
-```lucid,short,linenos
+```lucid,short=true,linenos
 module greeter (
     input clk,         // clock
     input rst,         // reset

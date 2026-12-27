@@ -44,7 +44,7 @@ built-in USB port.
 
 Here's the full module.
 
-```lucid,short,linenos,linenostart=34
+```lucid,short=true,linenos,linenostart=34
 global Register {
     struct request {                                // request device outputs
         new_cmd,                                    // 1 = new command
@@ -333,7 +333,7 @@ In the LED example, we are throwing away the top 24 bits, but you could use them
 
 Here's the full `alchitry_top` module.
 
-```lucid,short,linenos
+```lucid,short=true,linenos
 module alchitry_top (
     input clk,              // 100MHz clock
     input rst_n,            // reset button (active low)

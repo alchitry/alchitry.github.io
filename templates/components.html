@@ -1,0 +1,159 @@
+{% component youtube(id) %}
+<div class="video-container">
+    <iframe class="video" src="https://www.youtube.com/embed/{{ id }}"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+{% endcomponent %}
+
+{% component video(url) %}
+<video loop muted autoplay style="width:100%"><source src="{{ url }}" type="video/mp4"></video>
+{% endcomponent %}
+
+{% component callout(type="info") %}
+<div class="callout-box callout-{{ type }}">
+    <div class="callout-icon"></div>
+    <div class="callout-content">
+        {{ body | markdown | safe }}
+    </div>
+</div>
+{% endcomponent %}
+
+{% component fenced_code_tab(tabs, id=1) %}
+{% set blocks = body | markdown | split(pat="<hr />") %}
+{% if tabs | length != blocks | length %}
+{{ throw(message="You must provide as many tab names as there are code blocks") }}
+{% endif %}
+<div class="md-fenced-code-tabs" id="tab-tab-group-{{ id }}">
+{%- for tab in tabs -%}
+{% set i = loop.index0 %}
+<input
+name="tab-group-{{ id }}"
+type="radio"
+id="tab-group-{{ id }}-{{ i }}_{{ tab }}"{% if i == 0 %}
+checked="checked"{% endif %}
+class="code-tab"
+data-lang="{{ tab }}"
+aria-controls="tab-group-{{ id }}-{{ i }}_{{ tab }}-panel"
+aria-hidden="true"
+role="tab"
+>
+<label
+for="tab-group-{{ id }}-{{ i }}_{{ tab }}"
+class="code-tab-label"
+data-lang="{{ tab }}"
+id="tab-group-{{ id }}-{{ i }}_{{ tab }}-label"
+>{{ tab }}</label>
+<div
+	class="code-tabpanel"
+	role="tabpanel"
+	data-lang="{{ tab }}"
+	id="tab-group-{{ id }}-{{ i }}_{{ tab }}-panel"
+	aria-labelledby="tab-group-{{ id }}-{{ i }}_{{ tab }}-label"
+> {{ blocks[i] | safe }} </div>
+{%- endfor %}
+</div>
+{% endcomponent %}
+
+{% component au_pinout() %}
+{% include "pinouts/au_pinout.html" %}
+{% endcomponent %}
+
+{% component cu_pinout() %}
+{% include "pinouts/cu_pinout.html" %}
+{% endcomponent %}
+
+{% component ft_pinout() %}
+{% include "pinouts/ft_pinout.html" %}
+{% endcomponent %}
+
+{% component ft_plus_pinout() %}
+{% include "pinouts/ft_plus_pinout.html" %}
+{% endcomponent %}
+
+{% component hd_pinout() %}
+{% include "pinouts/hd_pinout.html" %}
+{% endcomponent %}
+
+{% component io_pinout() %}
+{% include "pinouts/io_pinout.html" %}
+{% endcomponent %}
+
+{% component pt_pinout() %}
+{% include "pinouts/pt_pinout.html" %}
+{% endcomponent %}
+
+{% component render_tutorial_section(section, @config) %}
+<h1>{{ section.title }}</h1>
+{% if section.content %}
+<div class="post-content">
+    {{ section.content | safe }}
+</div>
+{% endif %}
+<div class="tutorials">
+{% for page in section.pages %}
+<article class="post-entry">
+    <header class="entry-header">
+        <h2>{{ page.title }}</h2>
+    </header>
+    {% if page.summary %}
+    <div class="entry-content">
+        <p>{{ page.summary | safe }}</p>
+    </div>
+    {% endif %}
+    <footer class="entry-footer">
+        {% include "partials/post_card_meta.html" %}
+    </footer>
+    <a class="entry-link" aria-label="post link to {{ page.title }}" href="{{ page.permalink }}"></a>
+</article>
+{% endfor %}
+</div>
+{% endcomponent %}
+
+{% component render_component_categories(section, @config) %}
+<div class="component-categories">
+    {# 1. Fetch all category sections into an array #}
+    {% set categories = [] %}
+    {% for category_path in section.subsections %}
+    {% set cat = get_section(path=category_path) %}
+    {% set_global categories = [...categories, cat] %}
+    {% endfor %}
+
+    {# 2. Loop over the array sorted by title #}
+    {% for category in categories | sort(attribute="title") %}
+    <h2>{{ category.title }}</h2>
+    <div class="tutorials">
+        {% for page in category.pages %}
+        <article class="post-entry">
+            <header class="entry-header">
+                <h2>{{ page.title }}</h2>
+            </header>
+            {% if page.summary %}
+            <div class="entry-content">
+                <p>{{ page.summary | safe }}</p>
+            </div>
+            {% endif %}
+            <footer class="entry-footer">
+                {% include "partials/post_card_meta.html" %}
+            </footer>
+            <a class="entry-link" aria-label="post link to {{ page.title }}" href="{{ page.permalink }}"></a>
+        </article>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+{% endcomponent %}
+
+{% component render_component_library(section, @config) %}
+<h1>{{ section.title }}</h1>
+{% if section.content %}
+<div class="post-content">
+    {{ section.content | safe }}
+</div>
+{% endif %}
+<details class="pinout-details">
+    <summary>Component Categories</summary>
+    {{ <render_component_categories section={section} /> }}
+</details>
+{% endcomponent %}

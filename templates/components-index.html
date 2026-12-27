@@ -1,5 +1,4 @@
 {% extends "section.html" %}
-{% import "macros/render_tutorial_section.html" as m %}
 
 {% block section_content %}
 {% if section.content %}
@@ -9,7 +8,7 @@
 {% endif %}
 <div class="tutorials-page">
     <div class="components-tutorials tutorial-section">
-        {{ m::render_component_categories(section=section) }}
+        {{ <render_component_categories section={section} /> }}
     </div>
 </div>
 {% endblock section_content %}

@@ -136,7 +136,7 @@ The previous example is a great way to get you feet wet with test benches, but t
 
 To show to do this, we will be testing the pwm module from the [pulse-width modulation tutorial](@/tutorials/archive/verilog/mojo/pulse-width-modulation.md). 
 
-```verilog,short
+```verilog,short=true
 module pwm #(parameter CTR_LEN = 8) (
     input clk,
     input rst,

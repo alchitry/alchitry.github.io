@@ -82,7 +82,7 @@ As mentioned above, this matrix is responsible for all the translations, rotatio
 
 The `matrix_generator` module is responsible for creating the matrix.
 
-```lucid,short
+```lucid,short=true
 module matrix_generator (
     input clk,  // clock
     input rst,  // reset
@@ -119,7 +119,7 @@ module matrix_generator (
         cos = cordic.m_axis_dout_tdata[9:0]
         valid = cordic.m_axis_dout_tvalid
         
-        matrix = 3x{{4x{{10b0}}}}
+        matrix = 3x{% raw %}{{{% endraw %}4x{% raw %}{{{% endraw %}10b0}}}}
         
         /*
         // Rotate Z
@@ -196,7 +196,7 @@ This is the format used through most of the pipeline.
 
 This is all done in the `model_provider` module.
 
-```lucid,short
+```lucid,short=true
 module model_provider (
     input clk,  // clock
     input rst,  // reset
@@ -296,7 +296,7 @@ These two stages are packed into the `model_drawer` module.
 This module is kind of like the client of our GPU. 
 It makes the requests of what to draw.
 
-```lucid,short
+```lucid,short=true
 module model_drawer (
     input clk,  // clock
     input rst,  // reset
@@ -363,7 +363,7 @@ This stage takes the triangle and multiplies each coordinate by the model matrix
 
 This is done in the `model_transform` module.
 
-```lucid,short
+```lucid,short=true
 module model_transform (
     input clk,  // clock
     input rst,  // reset
@@ -471,7 +471,7 @@ Then using this value to apply a shadow to the triangle.
 
 This is done in the `shader` module.
 
-```lucid,short
+```lucid,short=true
 module shader (
     input clk,  // clock
     input rst,  // reset
@@ -688,7 +688,7 @@ The projector stage is responsible for taking the 3D vertices and projecting the
 
 This is done in the `projector` module.
 
-```lucid,short
+```lucid,short=true
 module projector (
     input clk,  // clock
     input rst,  // reset
@@ -884,7 +884,7 @@ It takes in the triangle data and outputs the minimum bounding box that the rast
 
 It takes into account the display resolution, so time isn't wasted looking at pixels off-screen.
 
-```lucid,short
+```lucid,short=true
 module bounding_box (
     input clk,  // clock
     input rst,  // reset
@@ -977,7 +977,7 @@ weights for every display address that is covered by the triangle.
 
 This is done in the `rasterizer` module.
 
-```lucid,short
+```lucid,short=true
 module rasterizer (
     input clk,  // clock
     input rst,  // reset
@@ -1072,7 +1072,7 @@ The core of the module lies in calculating the barycentric weights for each pixe
 
 This actually happens in a separate module, the `barycentric_calc` module.
 
-```lucid,short
+```lucid,short=true
 /* 7-cycle latency */
 module barycentric_calc (
     input clk,  // clock
@@ -1216,7 +1216,7 @@ If not, we throw away our pixel.
 
 This is done in the `z_buffer` module.
 
-```lucid,short
+```lucid,short=true
 module z_buffer (
     input clk,  // clock
     input rst,  // reset
@@ -1416,7 +1416,7 @@ Our values are only 16 bits wide, so we can batch eight of them to each memory a
 
 This is what the `write_buffer` does for us.
 
-```lucid,short
+```lucid,short=true
 module write_buffer (
     input clk,  // clock
     input rst,  // reset

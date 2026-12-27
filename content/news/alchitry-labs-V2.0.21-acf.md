@@ -121,7 +121,7 @@ That is, a comma seperated list of attributes followed by a block of constraints
 
 Here's the constraint file for the Io V1 with pulldowns enabled.
 
-```acf,short
+```acf,short=true
 PINOUT(V1), STANDARD(LVCMOS33) {
     pin io_led[0][0] B21
     pin io_led[0][1] B20

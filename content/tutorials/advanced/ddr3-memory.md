@@ -17,13 +17,13 @@ The first step is to create a project.
 Open [Alchitry Labs](@/alchitry-labs.md), and create a new project based on the _DDR3 Base Project_. 
 I called mine _DDR Demo_, but feel free to name yours whatever you want.
 
-{% callout(type="warning") %}
+{% <callout type="warning"> %}
 This project temple is a bit special in that it includes some _Vivado IP Cores_.
 The cores themselves aren't included in the temple but scripts for their creation are.
 These are fired off when the project is created.
 
 Make sure to have Vivado setup correctly before creating the project, or the IP cores will fail to generate, and you'll have to delete your project and start fresh.
-{% end %}
+{% </callout> %}
 
 When the project first opens, there will be some errors reported in `alchitry_top` and the `mig_wrapper`.
 These will clear up once the IP cores have finished generating.
@@ -53,7 +53,7 @@ This is an empty Verilog file that defines all the connections to the core.
 You can use this core directly in your design if you want, but it is generally more convenient to wrap it.
 The `mig_wrapper` component does just that.
 
-```lucid,short
+```lucid,short=true
 global Memory {
     struct in {
         addr[28],
@@ -156,7 +156,7 @@ You don't need to specify their pinouts in your constraints file.
 
 The basic connections for the wrapper are already handled for you in `alchitry_top`.
 
-```lucid,short,linenos
+```lucid,short=true,linenos
 module alchitry_top (
     input clk,              // 100MHz clock
     input rst_n,            // reset button (active low)
@@ -366,7 +366,7 @@ In this next section, we will create a small state machine that first initialize
 
 Here's the full top level module.
 
-```lucid,short,linenos
+```lucid,short=true,linenos
 module alchitry_top (
     input clk,              // 100MHz clock
     input rst_n,            // reset button (active low)
@@ -565,7 +565,7 @@ Luckily, there is a component in the _Component Library_ that can help us with t
 
 Open the _Component Library_ and under _Memory_ select _LRU Cache_.
 
-```lucid,short
+```lucid,short=true
 module lru_cache #(
     ENTRIES = 4 : ENTRIES > 0,
     WORD_SIZE = 16 : WORD_SIZE >= 8 && WORD_SIZE <= 128 && (WORD_SIZE == $pow(2,$clog2(WORD_SIZE/8))*8), // 8,16,32,64,128 valid
@@ -959,7 +959,7 @@ When `flush` and `flush_ready` are high, the cache will write all dirty entries 
 
 With the cache component in our design, we can use it to more efficiently use the DDR3.
 
-```lucid,short
+```lucid,short=true
 module alchitry_top (
     input clk,              // 100MHz clock
     input rst_n,            // reset button (active low)
@@ -1091,7 +1091,7 @@ However, the tools will optimize a lot of the logic out keeping it fairly effici
 It is common to want to interface multiple parts of your design with the one-memory interface. 
 To make this easy, there is a component in the _Components Library_ called _DDR Arbiter_ under the _Memory_ section.
 
-```lucid,short
+```lucid,short=true
 module ddr_arbiter #(
     DEVICES ~ 2 : DEVICES > 1
 )(

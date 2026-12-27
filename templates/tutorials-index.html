@@ -1,5 +1,4 @@
 {% extends "section.html" %}
-{% import "macros/render_tutorial_section.html" as m %}
 
 {% block section_content %}
 
@@ -33,47 +32,47 @@
 
     <div class="setup-tutorials tutorial-section" id="setup-tutorials">
         {% set section = get_section(path="tutorials/introduction/_index.md") %}
-        {{ m::render_tutorial_section(section=section) }}
+        {{ <render_tutorial_section section={section} /> }}
     </div>
 
     <div class="reference-tutorials tutorial-section" id="reference-tutorials">
         {% set section = get_section(path="tutorials/references/_index.md") %}
-        {{ m::render_tutorial_section(section=section) }}
+        {{ <render_tutorial_section section={section} /> }}
     </div>
 
     <div class="components-tutorials tutorial-section" id="components-tutorials">
         {% set section = get_section(path="tutorials/components/_index.md") %}
-        {{ m::render_component_library(section=section) }}
+        {{ <render_component_library section={section} /> }}
     </div>
 
     <div class="starter-tutorials tutorial-section" id="starter-tutorials">
         {% set section = get_section(path="tutorials/starter/_index.md") %}
-        {{ m::render_tutorial_section(section=section) }}
+        {{ <render_tutorial_section section={section} /> }}
     </div>
 
     <div class="intermediate-tutorials tutorial-section" id="intermediate-tutorials">
         {% set section = get_section(path="tutorials/intermediate/_index.md") %}
-        {{ m::render_tutorial_section(section=section) }}
+        {{ <render_tutorial_section section={section} /> }}
     </div>
 
     <div class="advanced-tutorials tutorial-section" id="advanced-tutorials">
         {% set section = get_section(path="tutorials/advanced/_index.md") %}
-        {{ m::render_tutorial_section(section=section) }}
+        {{ <render_tutorial_section section={section} /> }}
     </div>
 
     <div class="project-tutorials tutorial-section" id="projects">
         {% set section = get_section(path="tutorials/projects/_index.md") %}
-        {{ m::render_tutorial_section(section=section) }}
+        {{ <render_tutorial_section section={section} /> }}
     </div>
 
     <div class="background-tutorials tutorial-section" id="background-tutorials">
         {% set section = get_section(path="tutorials/background/_index.md") %}
-        {{ m::render_tutorial_section(section=section) }}
+        {{ <render_tutorial_section section={section} /> }}
     </div>
 
     <div class="archive-tutorials tutorial-section" id="archive">
         {% set section = get_section(path="tutorials/archive/_index.md") %}
-        {{ m::render_tutorial_section(section=section) }}
+        {{ <render_tutorial_section section={section} /> }}
     </div>
 
 </div>

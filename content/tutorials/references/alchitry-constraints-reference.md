@@ -10,7 +10,7 @@ This page is a reference for Alchitry Constraints V2.
 
 <!-- more -->
 
-{{ youtube(id="dnk6_uN5UyE?si=eKinloydxoEf2rXi") }}
+{{ <youtube id="dnk6_uN5UyE?si=eKinloydxoEf2rXi" /> }}
 
 # Alchitry Constraints File Contents
 
@@ -63,7 +63,7 @@ Attribute blocks can also be nested to allow for fine-grained assignments.
 
 For example, the Hd constraints uses two `STANDARD` blocks along with a single `PINOUT` block.
 
-```acf,short
+```acf,short=true
 PINOUT(V2) {
     STANDARD(LVCMOS33) { // standard 3.3V IO standard
         pin hdmi_sda_1 A70

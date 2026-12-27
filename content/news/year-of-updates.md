@@ -44,7 +44,7 @@ We have lots of things in the works that should help fill them out nicely.
 
 # New Videos
 
-{{ youtube(id="dnk6_uN5UyE?si=eKinloydxoEf2rXi") }}
+{{ <youtube id="dnk6_uN5UyE?si=eKinloydxoEf2rXi" /> }}
 
 If you've been poking around the new website, you've probably already run into some of our new videos.
 

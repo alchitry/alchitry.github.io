@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Encoder"
 +++
 
-```lucid,short
+```lucid,short=true
 module encoder #(
     WIDTH ~ 8 : WIDTH > 1 // width of the input
 )(

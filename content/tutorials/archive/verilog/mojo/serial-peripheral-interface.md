@@ -30,7 +30,7 @@ Since the **MISO** signal can be connected to multiple devices, each device will
 
 In the [Mojo Base Project](https://github.com/embmicro/mojo-base-project/archive/master.zip), the file **spi_slave.v** contains the SPI module used to interface with the AVR. The AVR, in this case, is the master and the FPGA is the slave. The reason the AVR is the master is because the SPI bus is used to transfer data from the analog pins. Since the FPGA has no way of knowing when the data would be available, the FPGA would have to keep asking the AVR if it had any data. By making the AVR the master, it allows it to send the data right when it's ready.
 
-```verilog,short
+```verilog,short=true
 module spi_slave(
     input clk,
     input rst,
@@ -119,7 +119,7 @@ It waits for **SS** to go low. Once **SS** is low, it starts shifting data into 
 
 Our Clock/Visualizer Shield, uses a **R**eal-**T**ime **C**lock (**RTC**) device that provides the Mojo with the current time. The RTC is connected to the Mojo through an SPI bus. In this case, the FPGA on the Mojo is the master and the RTC is the slave.
 
-```verilog,short
+```verilog,short=true
 module spi #(parameter CLK_DIV = 2)(
     input clk,
     input rst,

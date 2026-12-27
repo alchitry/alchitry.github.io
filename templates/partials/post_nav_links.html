@@ -1,6 +1,6 @@
 {% set posts_section = get_section(path=page.ancestors | last) %}
-{% set num_posts = posts_section | length %}
-{% set reverse = posts_section.extra["reverse"] | default(value=false) %}
+{% set num_posts = posts_section.pages | length %}
+{% set reverse = posts_section.extra.reverse is defined and posts_section.extra.reverse %}
 {% if num_posts > 1 %}
 <nav class="paginav">
     {% if reverse %}

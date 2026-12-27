@@ -22,7 +22,7 @@ Before you click _Create_, select _Io Base_ from the _Template_ drop-down menu. 
 
 The only difference between this project and the standard base project is that this has the connections to the Io Element already defined for you.
 
-{% callout(type="warning") %}
+{% <callout type="warning"> %}
 If you have a Cu with an older Io Element, you should use the _Io Base Fake Pull-downs_ template instead.
 
 If your Io Element says "Built by: SparkFun" on the back with a little "V2" towards the end, you can use the normal version.
@@ -50,11 +50,11 @@ By repeating this process over and over, we can simulate having a normal pull-do
 
 Thanks to this module, you can ignore that any of this is even happening and simply use its output as you would the input with a pull-down.
 The only difference is instead of using `io_dip` or `io_button` you use `dip_pd.out` and `button_pd.out` respectively.
-{% end %}
+{% </callout> %}
 
 Let's take a look at the top file.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={1} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 module alchitry_top (
     input clk,              // 100MHz clock
@@ -85,7 +85,7 @@ module alchitry_top (
         
         usb_tx = usb_rx          // loop serial port
         
-        io_led = 3x{{8h00}}
+        io_led = 3x{% raw %}{{{% endraw %}8h00}}
         io_segment = 8hFF
         io_select = 4hF
     }
@@ -125,13 +125,13 @@ module alchitry_top (
         
         usb_tx = usb_rx         // loop serial port
         
-        io_led = 3x{{8h00}}
+        io_led = 3x{% raw %}{{{% endraw %}8h00}}
         io_segment = 8hFF
         io_select = 4hF
     }
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 You can see we have a handful of inputs and outputs named `io*`. 
 These are the Io Element specific signals.
@@ -143,7 +143,7 @@ For example, if you want to get the first group (rightmost) of LEDs you would us
 Because `io_led` is a 2D array, when we set all the LEDs to 0, we have to use a little fancy syntax.
 
 ```lucid
-io_led = 3x{{8h00}}
+io_led = 3x{% raw %}{{{% endraw %}8h00}}
 ```
 
 We need the dimensions of our constant to match `io_led`. 
@@ -155,7 +155,7 @@ This isn't what we want as it is still a 1D array.
 Instead, we need to first create a 1 by 8 array and duplicate it three times. 
 To do this we use the array building syntax, `{}`. 
 The value `{8h00}` is a 1 by 8 2D array.
-We then use `3x{{8h00}}` to get a 3 by 8 array of all zeros. 
+We then use `3x{% raw %}{{{% endraw %}8h00}}` to get a 3 by 8 array of all zeros. 
 Note that we could have also written `{8h00, 8h00, 8h00}`, but the duplication syntax is a bit cleaner.
 
 `io_segment` and `io_select` are used to control the 4 seven-segment LED displays. 
@@ -172,7 +172,7 @@ If you aren't familiar with what logic gates (AND, OR, NOT, XOR) are, you should
 
 In this example we are going to start by making the first LED light up when switch 0 **and** 1 are turned on.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={2} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 always {
     reset_cond.in = ~rst_n  // input raw inverted reset signal
@@ -182,7 +182,7 @@ always {
     
     usb_tx = usb_rx         // loop serial port
     
-    io_led = 3x{{8h00}}
+    io_led = 3x{% raw %}{{{% endraw %}8h00}}
     io_segment = 8hFF
     io_select = 4hF
     
@@ -199,14 +199,14 @@ always {
     
     usb_tx = usb_rx         // loop serial port
     
-    io_led = 3x{{8h00}}
+    io_led = 3x{% raw %}{{{% endraw %}8h00}}
     io_segment = 8hFF
     io_select = 4hF
     
     io_led[0][0] = dip_pd.out[0][0] & dip_pd.out[0][1]
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Take a look at the last line. 
 First we need to index the first LED. 
@@ -238,7 +238,7 @@ That means that they operate on two equally sized arrays and will perform their 
 
 For example, if we want to light up the LED in the first group only when the corresponding switch in the first and second groups are both on we could do the following.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={3} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 io_led[0] = io_dip[0] & io_dip[1]
 ```
@@ -246,7 +246,7 @@ io_led[0] = io_dip[0] & io_dip[1]
 ```lucid
 io_led[0] = dip_pd.out[0] & dip_pd.out[1]
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Note that `io_led[0]` is an array of width 8. So is `io_dip[0]` and `io_dip[1]`. 
 This single statement will create 8 individual AND gates.
@@ -256,7 +256,7 @@ You can again use the OR and XOR operators in the same way.
 We can also chain multiple gates together. 
 For example, what if we want the LED to light only when the corresponding switch in all three groups is on?
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={4} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 io_led[0] = io_dip[0] & io_dip[1] & io_dip[2]
 ```
@@ -264,7 +264,7 @@ io_led[0] = io_dip[0] & io_dip[1] & io_dip[2]
 ```lucid
 io_led[0] = dip_pd.out[0] & dip_pd.out[1] & dip_pd.out[2]
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Bit-wise operators are evaluated from left to right.
 In this case, `io_dip[0]` will be ANDed with `io_dip[1]` and the result will then be ANDed with `io_dip[2]`. 
@@ -286,7 +286,7 @@ The number of inputs is equal to the size of the array the operator is used on.
 In this example, we want to turn the first LED on only if every switch in the first group is turned on. 
 To do this we can use the `&` reduction operator.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={5} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 io_led[0][0] = &io_dip[0]
 ```
@@ -294,11 +294,11 @@ io_led[0][0] = &io_dip[0]
 ```lucid
 io_led[0][0] = &dip_pd.out[0]
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 This is equivalent to ANDing each bit individually as shown below.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={6} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 io_led[0][0] = io_dip[0][0] & io_dip[0][1] & io_dip[0][2] & io_dip[0][3] & io_dip[0][4] & io_dip[0][5] & io_dip[0][6] & io_dip[0][7]
 ```
@@ -306,14 +306,14 @@ io_led[0][0] = io_dip[0][0] & io_dip[0][1] & io_dip[0][2] & io_dip[0][3] & io_di
 ```lucid
 io_led[0][0] = dip_pd.out[0][0] & dip_pd.out[0][1] & dip_pd.out[0][2] & dip_pd.out[0][3] & dip_pd.out[0][4] & dip_pd.out[0][5] & dip_pd.out[0][6] & dip_pd.out[0][7]
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 However, as you can tell, the reduction operator is much more compact.
 
 It is even possible to use the reduction operators on multidimensional arrays. 
 For example, if we want the LED to turn on when _any_ switch is on we could use the following.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={7} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 io_led[0][0] = |io_dip
 ```
@@ -321,7 +321,7 @@ io_led[0][0] = |io_dip
 ```lucid
 io_led[0][0] = |dip_pd.out
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 I tend to use the AND version to easily detect if a signal is at its maximum value (all 1's). 
 The OR version basically tells you if the value is not 0 and the XOR version will tell you if there is an odd number of 1's.
@@ -342,7 +342,7 @@ This means everything will be in binary, so if you aren't familiar with binary c
 
 Let's start with some addition. We will add the binary values from the first and second groups of DIP switches.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={8} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 sig result[24]              // result of our operations
 
@@ -354,7 +354,7 @@ always {
     
     usb_tx = usb_rx         // loop serial port
     
-    io_led = 3x{{8h00}}
+    io_led = 3x{% raw %}{{{% endraw %}8h00}}
     io_segment = 8hFF
     io_select = 4hF
     
@@ -375,7 +375,7 @@ always {
     
     usb_tx = usb_rx         // loop serial port
     
-    io_led = 3x{{8h00}}
+    io_led = 3x{% raw %}{{{% endraw %}8h00}}
     io_segment = 8hFF
     io_select = 4hF
     
@@ -384,7 +384,7 @@ always {
     io_led = $build(result, 3) // convert result from a 24-bit array to a 3x8 array
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Because the result of many of our operations will be more than 8 bits, we can create a signal, `result`, to hold the value. 
 You can think of signals (`sig`) simply as wires. 
@@ -418,7 +418,7 @@ The result on the LEDs should be 4, or 0000 0100.
 
 Now change the `+` to a `-` to subtract the first switch value from the second.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={9} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 result = io_dip[1] - io_dip[0] // subtract the switch values
 ```
@@ -426,7 +426,7 @@ result = io_dip[1] - io_dip[0] // subtract the switch values
 ```lucid
 result = dip_pd.out[1] - dip_pd.out[0] // subtract the switch values
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 What happens when you set the second switch to 0 and the first to 1 so you're performing 0-1? 
 All 24 LEDs turn on! 
@@ -440,7 +440,7 @@ This is because when the value would be negative, dropping the leading 1's doesn
 
 Finally, change the `-` to `*` to test out multiplication.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={10} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 result = io_dip[1] * io_dip[0] // multiply the switch values
 ```
@@ -448,7 +448,7 @@ result = io_dip[1] * io_dip[0] // multiply the switch values
 ```lucid
 result = dip_pd.out[1] * dip_pd.out[0] // multiply the switch values
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 You should notice that multiplying two numbers can generate a much bigger result than the operands. 
 The result will generally be the size of the inputs combined. 
@@ -532,7 +532,7 @@ It's always a good idea to check out the source and read the description of the 
 Many components have parameters that you can set to customize them for your use. 
 We'll be doing exactly that with these two.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={11} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 .clk(clk) {
     // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -563,7 +563,7 @@ decoder num_to_seg(#WIDTH(3))
 
 decoder num_to_seg(#WIDTH(3))
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Here we add the `counter` and `decoder` modules to the top level module. 
 The `counter` component requires both a clock and reset signal so we have it in the nested in both the `.clk` and `.rst` connection blocks. 
@@ -598,7 +598,7 @@ Note that the output of the decoder is 2^`SIZE` bits wide. So in our case, 2^3 =
 
 Now we can hook up the modules.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={12} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 always {
     reset_cond.in = ~rst_n  // input raw inverted reset signal
@@ -636,7 +636,7 @@ always {
     io_led = $build(result, 3)
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 We feed the binary counter value into the decoder and the output of the decoder to `io_segment`. 
 Note that `io_segment` and `io_select` are both _active low_. 
@@ -657,7 +657,7 @@ That way once each LED of a specific digit is lit, the next digit is selected.
 However, we don't actually need another counter to do this! We can simply make our existing counter 2 bits wider. 
 By adding extra bits, these will increment only when the lower three bits overflow, creating the behavior we want.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={13} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 .clk(clk) {
     // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -690,13 +690,13 @@ decoder num_to_digit(#WIDTH(2))
 decoder num_to_seg(#WIDTH(3))
 decoder num_to_digit(#WIDTH(2))
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Here we increase the `SIZE` of `ctr` to 5. 
 We also add another decoder with `WIDTH` of 2. 
 We need 2 since we have 4 digits to select from and an input of 2 bits gives us possible values of 0-3.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={14} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 always {
     reset_cond.in = ~rst_n  // input raw inverted reset signal
@@ -736,7 +736,7 @@ always {
     io_led = $build(result, 3)
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 We can select the lower three bits of `ctr.value` by using the bit selector `[2:0]`. 
 This says we want bits 2 down-to 0 inclusive. 
@@ -795,7 +795,7 @@ If `char` is an invalid number (not 0-9), then all the segments will be off.
 
 To test out our look-up table, let's connect it to our counter in our top file.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={15} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 .clk(clk) {
     // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -826,7 +826,7 @@ seven_seg seg
 
 seven_seg seg
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 We need `ctr` to count from 0-9 so we set `TOP` to 9 to cap its value. 
 Also, we need to change `SIZE` to 4, as we only need 4 bits to represent 0-9.
@@ -835,7 +835,7 @@ Because we don't need the decoders anymore, we can remove them and add our `seve
 
 Finally, we need to wire it up the LEDs
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={16} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 always {
     reset_cond.in = ~rst_n  // input raw inverted reset signal
@@ -873,7 +873,7 @@ always {
     io_led = $build(result, 3)
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 `io_select` is set to `~4h1` so that only the right most digit is on.
 
@@ -934,7 +934,7 @@ For simulations, we don't have this problem so we set it to `0`.
 
 Let's test out this module by feeding it some constant numbers to show.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={17} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 .clk(clk) {
     // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -961,11 +961,11 @@ Let's test out this module by feeding it some constant numbers to show.
     }
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 We don't need the counter or the `seven_seg` modules from before, but we need the `multi_seven_seg` module now.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={18} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 always {
     reset_cond.in = ~rst_n // input raw inverted reset signal
@@ -1003,7 +1003,7 @@ always {
     io_led = $build(result, 3)
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 On the line starting with `seg.values`, we feed the values to display into the driver.
 
@@ -1103,7 +1103,7 @@ You can configure which edges you care about.
 
 Let's add all the modules to `alchitry_top`.
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={19} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 .clk(clk) {
     // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -1138,7 +1138,7 @@ Let's add all the modules to `alchitry_top`.
     }
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 For the edge detector, we set `RISE` to 1 and `FALL` to 0. 
 This means we will generate a pulse only on rising edges.
@@ -1147,7 +1147,7 @@ We now have the multi-digit driver, the multi-digit counter, and a way to genera
 
 Let's wire them all up!
 
-{% fenced_code_tab(tabs=["Standard", "Fake Pull-downs"]) %}
+{% <fenced_code_tab id={20} tabs={["Standard", "Fake Pull-downs"]}> %}
 ```lucid
 always {
     reset_cond.in = ~rst_n  // input raw inverted reset signal
@@ -1189,7 +1189,7 @@ always {
     io_led = $build(result, 3)
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 The value from the counter is fed into the edge detector. 
 The pulse from the edge detector is fed into the decimal counter. 

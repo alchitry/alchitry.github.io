@@ -15,7 +15,7 @@ The only difference between this project and the standard base project is that t
 
 Let's take a look at the top file. You can use the tabs to select the version for your board.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={1} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 module au_top (
     input clk,              // 100MHz clock
@@ -46,7 +46,7 @@ module au_top (
      
     led = 8h00;             // turn LEDs off
      
-    io_led = 3x{{8h00}};    // turn LEDs off
+    io_led = 3x{% raw %}{{{% endraw %}8h00}};    // turn LEDs off
     io_seg = 8hff;          // turn segments off
     io_sel = 4hf;           // select no digits
   }
@@ -86,7 +86,7 @@ module cu_top (
      
     led = 8h00;             // turn LEDs off
      
-    io_led = 3x{{8h00}};    // turn LEDs off
+    io_led = 3x{% raw %}{{{% endraw %}8h00}};    // turn LEDs off
     io_seg = 8hff;          // turn segments off
     io_sel = 4hf;           // select no digits
   }
@@ -131,13 +131,13 @@ module mojo_top (
     spi_channel = bzzzz;    // not using flags
     avr_rx = bz;            // not using serial port
      
-    io_led = 3x{{8h00}};    // turn LEDs off
+    io_led = 3x{% raw %}{{{% endraw %}8h00}};    // turn LEDs off
     io_seg = 8hff;          // turn segments off
     io_sel = 4hf;           // select no digits
   }
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 You can see we have a handful of inputs and outputs named `io_*`. These are the Io Element specific signals.
 
@@ -146,10 +146,10 @@ You can see we have a handful of inputs and outputs named `io_*`. These are the 
 Because `io_led` is a 2D array, when we set all the LEDs to 0, we have a little fancy syntax.
 
 ```lucid
-io_led = 3x{{8h00}};    // turn LEDs off
+io_led = 3x{% raw %}{{{% endraw %}8h00}};    // turn LEDs off
 ```
 
-We need the dimensions of our constant to match `io_led`. In this case, `io_led` is a 3 by 8 array. We use `8h00` as the base constant which is a single dimensional array of width 8. The `x{}` syntax takes the outermost dimension and duplicates it. If we wrote `3x{8h00}`, we would end up with `24h000000` since the outer most dimension is 8. This isn't what we want as it is still a 1D array. Instead, we need to first create a 1 by 8 array and duplicate it three times. To do this we use the array building syntax, `{}`. The value `{8h00}` is a 1 by 8 2D array. We then use `3x{{8h00}}` to get a 3 by 8 array of all zeros. Note that we could have also written `{8h00, 8h00, 8h00}`, but the duplication syntax is a bit cleaner.
+We need the dimensions of our constant to match `io_led`. In this case, `io_led` is a 3 by 8 array. We use `8h00` as the base constant which is a single dimensional array of width 8. The `x{}` syntax takes the outermost dimension and duplicates it. If we wrote `3x{8h00}`, we would end up with `24h000000` since the outer most dimension is 8. This isn't what we want as it is still a 1D array. Instead, we need to first create a 1 by 8 array and duplicate it three times. To do this we use the array building syntax, `{}`. The value `{8h00}` is a 1 by 8 2D array. We then use `3x{% raw %}{{{% endraw %}8h00}}` to get a 3 by 8 array of all zeros. Note that we could have also written `{8h00, 8h00, 8h00}`, but the duplication syntax is a bit cleaner.
 
 `io_seg` and `io_sel` are used to control the 4 seven-segment LED displays. They are active low (0 = on, 1 = off) and they will be covered in more detail later.
 
@@ -183,7 +183,7 @@ The first example we will work though is connecting a few DIP switches to the LE
 
 In this example we are going to start by making the first LED light up when switch 0 **and** 1 are turned on.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={2} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 always {
   reset_cond.in = ~rst_n; // input raw inverted reset signal
@@ -193,7 +193,7 @@ always {
      
   led = 8h00;             // turn LEDs off
      
-  io_led = 3x{{8h00}};    // turn LEDs off
+  io_led = 3x{% raw %}{{{% endraw %}8h00}};    // turn LEDs off
   io_seg = 8hff;          // turn segments off
   io_sel = 4hf;           // select no digits
      
@@ -210,7 +210,7 @@ always {
      
   led = 8h00;             // turn LEDs off
      
-  io_led = 3x{{8h00}};    // turn LEDs off
+  io_led = 3x{% raw %}{{{% endraw %}8h00}};    // turn LEDs off
   io_seg = 8hff;          // turn segments off
   io_sel = 4hf;           // select no digits
      
@@ -228,14 +228,14 @@ always {
   spi_channel = bzzzz;    // not using flags
   avr_rx = bz;            // not using serial port
      
-  io_led = 3x{{8h00}};    // turn LEDs off
+  io_led = 3x{% raw %}{{{% endraw %}8h00}};    // turn LEDs off
   io_seg = 8hff;          // turn segments off
   io_sel = 4hf;           // select no digits
      
   io_led[0][0] = io_dip[0][0] & io_dip[0][1];
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Take a look at the last line. First we need to index the first LED. The first LED is in the first group (group 0) and is the first in its group, so we used the index `[0][0]`. We then index the first and second switches in the same manner. Finally, we use the **&** operator to **AND** the bits together. **&** is the bit-wise AND operator.
 
@@ -258,7 +258,7 @@ The operators we have talked about so far are all bit-wise operators. That means
 
 For example, if we want to light up the LED in the first group only when the corresponding switch in the first and second groups are both on we could do the following.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={3} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 io_led[0] = io_dip[0] & io_dip[1];
 ```
@@ -270,7 +270,7 @@ io_led[0] = dip_pd.out[0] & dip_pd.out[1];
 ```lucid
 io_led[0] = io_dip[0] & io_dip[1];
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Note that `io_led[0]` is an array of width 8, and so is `io_dip[0]` and `io_dip[1]`. This single statement will create 8 individual AND gates.
 
@@ -278,7 +278,7 @@ You can again use the OR, XOR, and XNOR operators in the same way.
 
 We can also chain multiple gates together. For example, what if we want the LED to light only when the corresponding switch in all three groups is on?
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={4} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 io_led[0] = io_dip[0] & io_dip[1] & io_dip[2];
 ```
@@ -290,7 +290,7 @@ io_led[0] = dip_pd.out[0] & dip_pd.out[1] & dip_pd.out[2];
 ```lucid
 io_led[0] = io_dip[0] & io_dip[1] & io_dip[2];
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Bit-wise operators are evaluated from left to right so in this case `io_dip[0]` will be ANDed with `io_dip[1]` and the result will then be ANDed with `io_dip[2]`. In the case of AND gates, the order actually doesn't matter. However, if you start mixing and matching operators the order can matter. You can also use parenthesis to make the order you want things evaluated explicit.
 
@@ -304,7 +304,7 @@ You can think of these operators as one huge logic gate with many inputs. The nu
 
 In our example, we want to turn the first LED on only if every switch in the first group is turned on. To do this we can use the **&** reduction operator.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={5} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 io_led[0][0] = &io_dip[0];
 ```
@@ -316,11 +316,11 @@ io_led[0][0] = &dip_pd.out[0];
 ```lucid
 io_led[0][0] = &io_dip[0];
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 This is equivalent to ANDing each bit individually as shown below.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={6} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 io_led[0][0] = io_dip[0][0] & io_dip[0][1] & io_dip[0][2] & io_dip[0][3] & io_dip[0][4] & io_dip[0][5] & io_dip[0][6] & io_dip[0][7];
 ```
@@ -332,13 +332,13 @@ io_led[0][0] = dip_pd.out[0][0] & dip_pd.out[0][1] & dip_pd.out[0][2] & dip_pd.o
 ```lucid
 io_led[0][0] = io_dip[0][0] & io_dip[0][1] & io_dip[0][2] & io_dip[0][3] & io_dip[0][4] & io_dip[0][5] & io_dip[0][6] & io_dip[0][7];
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 However, as you can tell, the reduction operator is much more compact.
 
 It is even possible to use the reduction operators on multi-dimensional arrays. For example, if we want the LED to turn on when **any** switch is on we could use the following.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={7} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 io_led[0][0] = |io_dip; 
 ```
@@ -350,7 +350,7 @@ io_led[0][0] = |dip_pd.out;
 ```lucid
 io_led[0][0] = |io_dip; 
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 I tend to use the AND version to easily detect if a signal is at its maximum value (all 1's). The OR version basically tells you if the value is not 0 and the XOR version will tell you if there is an odd number of 1's.
 
@@ -364,7 +364,7 @@ This part of the tutorial we will look at addition, subtraction, and multiplicat
 
 Let's start with some addition. We will add the binary values from the first and second groups of DIP switches.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={8} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 sig result [24];          // result of our operations
    
@@ -425,7 +425,7 @@ always {
   io_led = $build(result, 3); // convert result from a 24-bit array to a 3x8 array
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Because the result of many of our operations will be more than 8 bits, we can create a signal, `result`, to hold the value. You can think of signals (**sig**) simply as wires. They don't add any cost to your design as they simply define the connection from something to something else.
 
@@ -441,7 +441,7 @@ Build and load your project to your board. Congratulations! You've just build a 
 
 Now change the **+** to a **-** to subtract the first switch value from the second.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={9} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 result = io_dip[1] - io_dip[0]; // subtract the switch values
 ```
@@ -453,7 +453,7 @@ result = dip_pd.out[1] - dip_pd.out[0]; // subtract the switch values
 ```lucid
 result = io_dip[1] - io_dip[0]; // subtract the switch values
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 What happens when you set the second switch to 0 and the first to 1 so you're performing 0-1? All 24 LEDs turn on! You can interpret this answer in two different ways. The first is that the result simply underflowed and restarted back at the maximum value. The second way is to assume the number is a 2's complement representation of -1. Both are valid interpretations and what you use will depend on the scenario.
 
@@ -461,7 +461,7 @@ Even though when the number is negative all 24 LEDs light up, you only need 9 bi
 
 Finally, change the **-** to ***** to test out multiplication.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={10} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 result = io_dip[1] * io_dip[0]; // multiply the switch values
 ```
@@ -473,7 +473,7 @@ result = dip_pd.out[1] * dip_pd.out[0]; // multiply the switch values
 ```lucid
 result = io_dip[1] * io_dip[0]; // multiply the switch values
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 You should notice that multiplying two numbers can generate a much bigger result than the operands. The result will generally be twice the size of the inputs. So in our case, up to 16 bits wide.
 
@@ -509,7 +509,7 @@ You can now find the source for these components under **Components** in the lef
 
 It's always a good idea to check out the source and read the description of the component. Many components have parameters that you can set to customize them for your use. We'll be doing exactly that with these two.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={11} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 .clk(clk) {
   // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -554,7 +554,7 @@ decoder num_to_seg (#WIDTH(3));
    
 decoder num_to_seg (#WIDTH(3));
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Here we add the `counter` and `decoder` modules to the top level module. The `counter` component requires both a clock and reset signal so we have it in the nested in both the `.clk` and `.rst` connection blocks. On the other hand, `decoder` doesn't require either, so it is outside of both.
 
@@ -570,7 +570,7 @@ Note that the output of the decoder is 2^_WIDTH_ bits wide. So in our case, 2^3 
 
 Now we can hook up the modules.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={12} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 always {
   reset_cond.in = ~rst_n; // input raw inverted reset signal
@@ -631,7 +631,7 @@ always {
   io_led = $build(result, 3); // convert result from a 24-bit array to a 3x8 array
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 We feed the binary counter value into the decoder and the output of the decoder to `io_seg`. Note that `io_seg` and `io_sel` are both **active low**. This means that when the signal is 0, it is active. To turn only one LED on we need to invert the output of the decoder with the bit-wise inversion, `~`, operator. This will make the signal zero-hot.
 
@@ -641,7 +641,7 @@ Build and load your project to your board. You should now see the segments of al
 
 Now what if we wanted to cycle through each digit? We need another counter that increments each time the original counter overflows. That way once each LED of a specific digit is lit, the next digit is selected. However, we don't actually need another counter to do this! We can simply make our existing counter 2 bits wider. By adding extra bits, these will increment only when the lower three bits overflow, creating the behavior we want.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={13} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 .clk(clk) {
   // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -689,11 +689,11 @@ decoder num_to_digit (#WIDTH(2));
 decoder num_to_seg (#WIDTH(3));
 decoder num_to_digit (#WIDTH(2));
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 Here we increase the `SIZE` of `ctr` to 5. We also add another decoder with `WIDTH` of 2. We need 2 since we have 4 digits to select from and an input of 2 bits gives us possible values of 0-3.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={14} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 always {
   reset_cond.in = ~rst_n; // input raw inverted reset signal
@@ -757,7 +757,7 @@ always {
   io_led = $build(result, 3); // convert result from a 24-bit array to a 3x8 array
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 We can select the lower three bits of `ctr.value` by using the bit selector `[2:0]`. This says we want bits 2 down-to 0 inclusive. We can do the same thing for the upper two bits.
 
@@ -805,7 +805,7 @@ If `char` is an invalid number (not 0-9), then all the segments will be off.
 
 To test out our look-up table, let's connect it to our counter.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={15} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 .clk(clk) {
   // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -850,7 +850,7 @@ seven_seg seg;
    
 seven_seg seg;
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 We need `ctr` to count from 0-9 so we set `TOP` to 9 to cap its value. Also, we need to change `SIZE` to 4, as we only need 4 bits to represent 0-9.
 
@@ -858,7 +858,7 @@ Because we don't need the decoders anymore, we can remove them and add our `seve
 
 Finally, we need to wire it up the LEDs
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={16} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 always {
   reset_cond.in = ~rst_n; // input raw inverted reset signal
@@ -919,7 +919,7 @@ always {
   io_led = $build(result, 3); // convert result from a 24-bit array to a 3x8 array
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 `io_sel` is set to `~4h1` so that only the right most digit is on.
 
@@ -975,7 +975,7 @@ We can tweak `DIV`, but if it is set too high, we will start to see the digits f
 
 Let's test out this module by feeding it some constant numbers to show.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={17} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 .clk(clk) {
   // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -1014,11 +1014,11 @@ Let's test out this module by feeding it some constant numbers to show.
   }
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 We don't need the counter or the seven_seg modules from before, but we need the `multi_seven_seg` now.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={18} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 always {
   reset_cond.in = ~rst_n; // input raw inverted reset signal
@@ -1079,7 +1079,7 @@ always {
   io_led = $build(result, 3); // convert result from a 24-bit array to a 3x8 array
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 On the line starting with `seg.values`, we feed the values to display into the driver.
 
@@ -1165,7 +1165,7 @@ This component takes a signal and sends out a pulse when it detects a rising, fa
 
 Let's add all the modules to `mojo_top`.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={19} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 .clk(clk) {
   // The reset conditioner is used to synchronize the reset signal to the FPGA
@@ -1216,7 +1216,7 @@ Let's add all the modules to `mojo_top`.
   }
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 For the edge detector, we set `RISE` to 1 and `FALL` to 0. This means we will generate a pulse only on rising edges.
 
@@ -1224,7 +1224,7 @@ We now have the multi-digit driver, the multi-digit counter, and a way to genera
 
 Let's wire them all up!
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={20} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 always {
   reset_cond.in = ~rst_n; // input raw inverted reset signal
@@ -1291,7 +1291,7 @@ always {
   io_led = $build(result, 3); // convert result from a 24-bit array to a 3x8 array
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 The value from the counter is fed into the edge detector. The pulse from the edge detector is fed into the decimal counter. The decimals from the decimal counter are sent to the multi-digit driver. Finally, the multi-digit driver is connected to the actual display.
 

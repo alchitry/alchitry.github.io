@@ -3,7 +3,7 @@ sort_by = "title"
 title = "UART Rx"
 +++
 
-```lucid,short
+```lucid,short=true
 module uart_rx #(
     CLK_FREQ ~ 100_000_000 : CLK_FREQ > 0,            // clock frequency
     BAUD ~ 1_000_000 : BAUD > 0 && BAUD <= CLK_FREQ/4 // desired baud rate

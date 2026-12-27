@@ -36,7 +36,7 @@ Once the image is loaded, you can save it as a .png by clicking _Save Image_.
 
 It's time to dig into the design to understand what's going on. It's always a good idea to start at the top level and work down, so open up _mojo_top.luc_.
 
-```lucid,short
+```lucid,short=true
 module mojo_top (
     input clk,                    // 50MHz clock
     input rst_n,                  // reset button (active low)
@@ -185,7 +185,7 @@ There's a lot going on, so I drew a block diagram to help you out.
 
 The _ov2640.luc_ component deals with initializing the camera and reading in the pixel data. Open up this file and take a look.
 
-```lucid,short
+```lucid,short=true
 global Camera {
   // structure for storing the image data
   struct image_data {
@@ -374,7 +374,7 @@ Now that we have the camera setup and spitting out useful pixel information, we 
 
 In this tutorial, we are going to simply save the pixel data into SDRAM so that it can be used later. Open up _img_capture.luc_.
 
-```lucid,short
+```lucid,short=true
 module img_capture (
     input clk,                       // clock
     input rst,                       // reset
@@ -517,7 +517,7 @@ We now have a way to take an image, save it, and retrieve the data. However, the
 
 We need a way to give both modules access to the SDRAM. Good thing we have the _memory_arbiter_ component. This component allows you to connect an arbitrary number of modules implementing the master memory interface (things that want to write/read from RAM) to a single slave (the SDRAM controller).
 
-```lucid,short
+```lucid,short=true
 module memory_arbiter #(
     DEVICES = 2 : DEVICES > 0                               // number of devices to arbitrate
   )(

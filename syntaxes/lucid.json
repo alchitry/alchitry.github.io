@@ -1,0 +1,83 @@
+{
+  "name": "lucid",
+  "scopeName": "source.lucid",
+  "fileTypes": ["luc"],
+  "patterns": [
+    {
+      "name": "string.quoted.double.lucid",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.lucid" }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.lucid" }
+      },
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.lucid"
+        }
+      ]
+    },
+    {
+      "name": "comment.line.lucid",
+      "begin": "//",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.comment.lucid" }
+      },
+      "end": "$"
+    },
+    {
+      "name": "comment.block.lucid",
+      "begin": "/\\*",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.comment.begin.lucid" }
+      },
+      "end": "\\*/",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.comment.end.lucid" }
+      }
+    },
+    {
+      "match": "\\b(always|if|else|case|for|repeat|test|fun)\\b",
+      "name": "keyword.control.lucid"
+    },
+    {
+      "match": "\\b\\d+\\.\\d+\\b",
+      "name": "constant.real.lucid"
+    },
+    {
+      "match": "\\b(\\d*(?!\\.)b([01XzZ_]|(x(?!\\{)))+|\\d*(?!\\.)d[0-9_]+|\\d*(?!\\.)h([a-fA-F0-9XzZ_]|(x(?!\\{)))+|[0-9_]+(?!\\.))(?=\\b|x\\{)",
+      "name": "constant.numeric.lucid"
+    },
+    {
+      "match": "\\b[A-Z][A-Z0-9_]*([a-wyz]|(c(?!\\{)))([a-wyzA-Z0-9_]|(x(?!\\{)))*",
+      "name": "constant.global.lucid"
+    },
+    {
+      "match": "\\b[A-Z][A-Z0-9_]*",
+      "name": "constant.name.lucid"
+    },
+    {
+      "match": "\\b(input|output|inout|var|sig|dff|fsm|const|struct|enum)\\b",
+      "name": "keyword.type.lucid"
+    },
+    {
+      "match": "\\b(module|global|testbench)\\b",
+      "name": "keyword.namespace.lucid"
+    },
+    {
+      "match": "\\b(signed|default)\\b",
+      "name": "keyword.signed.lucid"
+    },
+    {
+      "match": "(([*!~+#\\-/:@|{}?^=><&\\]\\[,();]+)|(c\\{|x\\{)|(\\&(gt|lt|amp);))+",
+      "name": "operator.lucid"
+    },
+    {
+      "match": "\\$\\w*",
+      "name": "function.lucid"
+    }
+  ]
+}

@@ -4,21 +4,20 @@
     <div class="breadcrumbs">
         <div class="breadcrumb-container">
             <a class="breadcrumb-path" href="{{ config.base_url }}">Home</a>
-            {% set current = section | default(value=page) %}
-            {% for ancestor in current.ancestors %}
+            {% for ancestor in section.ancestors %}
                 {% if loop.first %}
                     {% continue %}
                 {% endif %}
                 <span class="breadcrumb-separator">»</span>
-                {% set section = get_section(path=ancestor) %}
-                <a class="breadcrumb-path" href="{{ section.permalink }}">{{ section.title }}</a>
+                {% set anc_section = get_section(path=ancestor) %}
+                <a class="breadcrumb-path" href="{{ anc_section.permalink }}">{{ anc_section.title }}</a>
             {% endfor %}
             <span class="breadcrumb-separator">»</span>
             <a class="breadcrumb-path" href="{{ section.permalink }}">{{ section.title }}</a>
         </div>
     </div>
     <h1 class="post-title">{{ section.title }}
-        <a href="{{ get_url(path=config.feed_filename, trailingslash=false) | safe }}" title="RSS" aria-label="RSS">
+        <a href="{{ get_url(path=config.feed_filenames[0], trailingslash=false) | safe }}" title="RSS" aria-label="RSS">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" height="23">
         <path d="M4 11a9 9 0 0 1 9 9"></path>
         <path d="M4 4a16 16 0 0 1 16 16"></path>
@@ -33,7 +32,12 @@
     {{ section.content | safe }}
 </div>
 {% endif %}
-{% for page in paginator.pages %}
+{% if paginator is defined %}
+{% set page_list = paginator.pages %}
+{% else %}
+{% set page_list = section.pages %}
+{% endif %}
+{% for page in page_list %}
 <article class="post-entry">
   <header class="entry-header">
       <h2>{{ page.title }}</h2>
@@ -49,6 +53,7 @@
   <a class="entry-link" aria-label="post link to {{ page.title }}" href="{{ page.permalink }}"></a>
 </article>
 {% endfor %}
+{% if paginator is defined %}
 <footer class="page-footer">
     <nav class="pagination">
         {% if paginator.previous %}
@@ -59,5 +64,6 @@
         {% endif %}
     </nav>
 </footer>
+{% endif %}
 {% endblock section_content %}
 {% endblock %}

@@ -188,7 +188,7 @@ Once everything has been sent, we return to the _IDLE_ state to await another ke
 
 The top level tile file is exactly the same as last time since the interface to our _greeter_ module is the same.
 
-{% fenced_code_tab(tabs=["Au", "Cu", "Mojo"]) %}
+{% <fenced_code_tab id={1} tabs={["Au", "Cu", "Mojo"]}> %}
 ```lucid
 module au_top (
     input clk,              // 100MHz clock
@@ -328,7 +328,7 @@ module mojo_top(
   }
 }
 ```
-{% end %}
+{% </fenced_code_tab> %}
 
 ## Building the Project
 
@@ -355,7 +355,7 @@ Notice that the moment you type 32 letters it cuts you off and says hello.
 
 Once you've played with it a bit, look back at the output from the build. If you scroll up a bit from the bottom you should find something that looks like the following.
 
-```short
+```plain,short=true
 Device Utilization Summary:
  
 Slice Logic Utilization:
@@ -398,7 +398,7 @@ dff name_count[8]; // 8 allows for 2^8 = 256 letters
 
 If you build the project again with the bigger RAM, you will get the following.
 
-```short
+```plain,short=true
 Device Utilization Summary:
  
 Slice Logic Utilization:

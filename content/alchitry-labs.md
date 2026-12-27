@@ -42,10 +42,10 @@ Alternatively, you can install [iCEcube2](@/tutorials/introduction/icecube2.md).
 
 # Version 1.2.7
 
-{% callout(type="warning") %}
+{% <callout type="warning"> %}
 Version 1.2.7 is deprecated.
 It is only recommend for the Mojo which isn't supported in V2.
-{% end %}
+{% </callout> %}
 
 ## Download Links
 

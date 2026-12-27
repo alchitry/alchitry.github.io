@@ -3,7 +3,7 @@ sort_by = "title"
 title = "Wave"
 +++
 
-```lucid,short
+```lucid,short=true
 module wave #(
     RES = $is_sim() ? 3 : 8 : RES > 1,
     CTR_LEN = $is_sim() ? 9 : 25 : CTR_LEN >= RES+1,
