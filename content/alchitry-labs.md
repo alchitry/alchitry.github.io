@@ -33,6 +33,14 @@ Or get it from the [Microsoft Store](https://apps.microsoft.com/detail/9mvzrn9db
 
 Or get it from the [Microsoft Store](https://apps.microsoft.com/detail/9nrzgb6phkrb) or [Arch User Repository](https://aur.archlinux.org/packages/alchitry-labs-beta-bin).
 
+## Nightly Channel
+
+<div class="img-left" >
+<a style="display: flex; align-items: center;" href="https://alchitry.com/Alchitry-Labs-V2-Nightly/download.html">
+<div style="margin-right: 14px;">Download the latest:</div><img style="display:inline;" src="https://img.shields.io/github/v/release/alchitry/Alchitry-Labs-V2-Nightly" height="30px" />
+</a>
+</div>
+
 ## Builders
 
 If you have an Au or Pt, you need to install [Vivado](@/tutorials/introduction/vivado.md).
