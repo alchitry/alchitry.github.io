@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+    
+    <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Register Interface</title>
+
+
+<meta name="keywords" content="keyword1, keyword2, keyword3">
+
+
+
+<meta name="description" content="">
+
+
+
+<meta name="author" content="Justin Rajewski">
+
+
+<link rel="canonical" href="https://alchitry.com/tutorials/intermediate/register-interface/">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+</script>
+<script type="module">
+    import '@material/web/all.js';
+    import {styles as typescaleStyles} from '@material/web/typography/md-typescale-styles.js';
+
+    document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+</script>
+
+<link rel="stylesheet" href="https://alchitry.com/styles.css">
+<link rel="stylesheet" href="https://alchitry.com/override.css">
+
+<link rel="icon" href="https://alchitry.com/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="16x16" href="https://alchitry.com/favicon_16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://alchitry.com/favicon_32.png">
+<link rel="apple-touch-icon" href="https://alchitry.com/apple-touch-icon.png"><!-- 180×180 -->
+<meta name="theme-color" content="#333333">
+
+
+<link rel="alternate" type="application/atom+xml" title="RSS" href="https://alchitry.com/atom.xml">
+
+
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+    </style>
+    
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+    
+</noscript>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VSQHJ80N5H"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-VSQHJ80N5H');
+</script>
+
+    
+</head>
+<body class=" dark" id="top">
+    
+    
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+</script>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0"/>
+
+<header class="header">
+
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://alchitry.com" accesskey="h" title="Alchitry (Alt + H)"><img src="https://alchitry.com/alchitry.svg"
+                                                         alt="Alchitry"
+                                                         aria-label="Alchitry">
+            </a>
+        </div>
+        
+        <div id="nav-search">
+            <ul id="menu" class="desktop-nav">
+                
+                
+                
+                <li>
+                    <a href="https://shop.alchitry.com/collections/products" title="Boards">
+                        <span>Boards</span>
+                        
+                    </a>
+                </li>
+                
+                
+                
+                <li>
+                    <a href="https://alchitry.com/news" title="News">
+                        <span>News</span>
+                        
+                    </a>
+                </li>
+                
+                
+                
+                <li>
+                    <a href="https://alchitry.com/tutorials" title="Tutorials">
+                        <span>Tutorials</span>
+                        
+                    </a>
+                </li>
+                
+                
+                
+                <li>
+                    <a href="https://alchitry.com/alchitry-labs" title="Alchitry Labs">
+                        <span>Alchitry Labs</span>
+                        
+                    </a>
+                </li>
+                
+                
+                
+                <li>
+                    <a href="https://forum.alchitry.com" title="Forum">
+                        <span>Forum</span>
+                        
+                    </a>
+                </li>
+                
+            </ul>
+            <div class="search-container">
+                <input class="search" type="search" placeholder="Search" autocomplete="off">
+                <span class="material-symbols-outlined search-icon">search</span>
+
+                <div class="search-results">
+                    <div class="search-results__items"></div>
+                </div>
+            </div>
+        </div>
+        <div id="overlayNavOpen">
+            <span onclick="openNav()" class="material-symbols-outlined">menu</span>
+        </div>
+        
+    </nav>
+</header>
+
+
+<div id="overlayNav" class="overlay">
+    <div class="overlay-header">
+        <div class="search-container">
+            <input class="search" type="search" placeholder="Search" autocomplete="off">
+            <span class="material-symbols-outlined search-icon">search</span>
+
+            <div class="search-results">
+                <div class="search-results__items"></div>
+            </div>
+        </div>
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    </div>
+
+    <div class="overlay-content">
+        
+        
+        
+        <a href="https://shop.alchitry.com/collections/products" title="Boards">
+            <span>Boards</span>
+            
+        </a>
+        
+        
+        
+        <a href="https://alchitry.com/news" title="News">
+            <span>News</span>
+            
+        </a>
+        
+        
+        
+        <a href="https://alchitry.com/tutorials" title="Tutorials">
+            <span>Tutorials</span>
+            
+        </a>
+        
+        
+        
+        <a href="https://alchitry.com/alchitry-labs" title="Alchitry Labs">
+            <span>Alchitry Labs</span>
+            
+        </a>
+        
+        
+        
+        <a href="https://forum.alchitry.com" title="Forum">
+            <span>Forum</span>
+            
+        </a>
+        
+    </div>
+</div>
+
+    
+    <main class="main">
+        
+<article class="post-single">
+    <header class="post-header">
+        <div class="breadcrumbs">
+            
+            <div class="breadcrumb-container">
+                <a class="breadcrumb-path" href="/">Home</a>
+                
+                
+                
+                
+                <span class="breadcrumb-separator">»</span>
+                
+                <a class="breadcrumb-path" href="https://alchitry.com/tutorials/">Tutorials</a>
+                
+                
+                <span class="breadcrumb-separator">»</span>
+                
+                <a class="breadcrumb-path" href="https://alchitry.com/tutorials/intermediate/">Intermediate Tutorials</a>
+                
+                <span class="breadcrumb-separator">»</span>
+                <a class="breadcrumb-path active" href="https://alchitry.com/tutorials/intermediate/register-interface/">Register Interface</a>
+            </div>
+            
+        </div>
+        <h1 class="post-title">Register Interface</h1>
+        
+        
+        <div class="post-meta">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<span>2025-04-28</span>&nbsp;·&nbsp;6 min&nbsp;·&nbsp;Justin Rajewski
+
+            &nbsp;|&nbsp;&nbsp;<a href="https://github.com/alchitry/alchitry.github.io/tree/master/content/tutorials/intermediate/register-interface.md" rel="noopener noreferrer" target="_blank">Suggest Changes</a>
+
+        </div>
+        
+    </header>
+
+    
+    
+
+<div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner">
+            <ul>
+                
+                <li>
+                    <a href="#introduction" aria-label="Introduction">Introduction</a>
+                    
+                </li>
+                
+                <li>
+                    <a href="#the-register-interface-component" aria-label="The Register Interface Component">The Register Interface Component</a>
+                    
+                </li>
+                
+                <li>
+                    <a href="#controlling-the-leds" aria-label="Controlling the LEDs">Controlling the LEDs</a>
+                    
+                </li>
+                
+                <li>
+                    <a href="#the-api" aria-label="The API">The API</a>
+                    
+                </li>
+                
+            </ul>
+        </div>
+    </details>
+</div>
+
+
+    
+
+    
+    <div class="post-content">
+        <p>This tutorial will introduce you to the <em>Register Interface</em> component and how you can use it to easily implement
+complex interfaces in your designs.</p>
+<span id="continue-reading"></span><h1 id="introduction">Introduction</h1>
+<p>Sometimes dealing with an interface, like the <a href="https://alchitry.com/tutorials/starter/serial-interface/">serial interface</a>, directly can become
+quite complicated depending on what you are trying to implement.
+The <em>Register Interface</em> component provides an abstraction on top of a basic interface (usually the USB&lt;-&gt;Serial port,
+but it doesn't have to be).</p>
+<p>The abstraction it provides is a <em>register</em> based one.
+The FPGA acts as a peripheral and responds to read and write requests targeted at specific addresses.</p>
+<p>You've likely seen a register interface many times if you've worked with anything over I2C or SPI.
+Datasheets will list the registers you can read and write and what the bits in each one does.</p>
+<p>In the most basic case, the thing you are reading and writing is actually a register.
+However, it doesn't <em>have</em> to be.
+Instead, you can respond to the reads/writes however you see fit.</p>
+<p>For example, you might choose to respond to a read at address 8 with data from a FIFO.
+Each time address 8 is read, you remove a value from the FIFO and return it.
+This is a common case when you are implementing something that collects data and needs to stream it out to the host.</p>
+<p>Enough theoretical, let's jump into the actual interface.</p>
+<h1 id="the-register-interface-component">The Register Interface Component</h1>
+<p>In Alchitry Labs, open a New Project using the base template and name it whatever you want.
+I'm calling mine <em>Register Interface Demo</em>.
+Now, open the <em>Component Library</em> and add the <em>Register Interface</em> (under <em>Interfaces</em>) to your project.
+You will also likely want to add the <em>UART Rx</em> and <em>UART Tx</em> components if you plan to use the interface with the
+built-in USB port.</p>
+<p>Here's the full module.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid" data-short="true"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 34</span><span style="color: #FAAC1F;font-weight: bold;">global</span><span style="color: #DA5A8C;"> Register</span><span style="color: #ED4343;"> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 35</span><span style="color: #0A8DBF;">    struct</span><span> request </span><span style="color: #ED4343;">{</span><span style="color: #969696;">                                // request device outputs</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 36</span><span>        new_cmd</span><span style="color: #ED4343;">,</span><span style="color: #969696;">                                    // 1 = new command</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 37</span><span>        write</span><span style="color: #ED4343;">,</span><span style="color: #969696;">                                      // 1 = write, 0 = read</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 38</span><span>        address</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">32</span><span style="color: #ED4343;">],</span><span style="color: #969696;">                                // address to read/write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 39</span><span>        data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">32</span><span style="color: #ED4343;">]</span><span style="color: #969696;">                                    // data to write (ignore on reads)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 40</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 41</span><span style="color: #0A8DBF;">    struct</span><span> response </span><span style="color: #ED4343;">{</span><span style="color: #969696;">                               // response inputs</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 42</span><span>        data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">32</span><span style="color: #ED4343;">],</span><span style="color: #969696;">                                   // data read from requested address</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 43</span><span>        drdy                                        </span><span style="color: #969696;">// read data valid (1 = valid)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 44</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 45</span><span style="color: #ED4343;">}</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 46</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 47</span><span style="color: #FAAC1F;font-weight: bold;">module</span><span> register_interface </span><span style="color: #ED4343;">#(</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 48</span><span style="color: #D45ADA;">    CLK_FREQ</span><span style="color: #ED4343;"> ~</span><span style="color: #A269DC;"> 100000000</span><span style="color: #ED4343;"> :</span><span style="color: #D45ADA;"> CLK_FREQ</span><span style="color: #ED4343;"> &gt;</span><span style="color: #A269DC;"> 0</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 49</span><span style="color: #ED4343;">)(</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 50</span><span style="color: #0A8DBF;">    input</span><span> clk</span><span style="color: #ED4343;">,</span><span style="color: #969696;">                                     // clock</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 51</span><span style="color: #0A8DBF;">    input</span><span> rst</span><span style="color: #ED4343;">,</span><span style="color: #969696;">                                     // reset</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 52</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 53</span><span style="color: #969696;">    // Serial RX Interface</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 54</span><span style="color: #0A8DBF;">    input</span><span> rx_data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">],</span><span style="color: #969696;">                              // data received</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 55</span><span style="color: #0A8DBF;">    input</span><span> new_rx_data</span><span style="color: #ED4343;">,</span><span style="color: #969696;">                             // new data flag (1 = new data)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 56</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 57</span><span style="color: #969696;">    // Serial Tx Interface</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 58</span><span style="color: #0A8DBF;">    output</span><span> tx_data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">],</span><span style="color: #969696;">                             // data to send</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 59</span><span style="color: #0A8DBF;">    output</span><span> new_tx_data</span><span style="color: #ED4343;">,</span><span style="color: #969696;">                            // new data flag (1 = new data)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 60</span><span style="color: #0A8DBF;">    input</span><span> tx_busy</span><span style="color: #ED4343;">,</span><span style="color: #969696;">                                 // transmitter is busy flag (1 = busy)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 61</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 62</span><span style="color: #969696;">    // Register Interface</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 63</span><span style="color: #0A8DBF;">    output</span><span> reg_out</span><span style="color: #ED4343;">&lt;</span><span style="color: #DA5A8C;">Register</span><span>.request</span><span style="color: #ED4343;">&gt;,</span><span style="color: #969696;">              // register outputs</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 64</span><span style="color: #0A8DBF;">    input</span><span> reg_in</span><span style="color: #ED4343;">&lt;</span><span style="color: #DA5A8C;">Register</span><span>.response</span><span style="color: #ED4343;">&gt;</span><span style="color: #969696;">                // register inputs</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 65</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 66</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 67</span><span style="color: #0A8DBF;">    enum</span><span style="color: #DA5A8C;"> States</span><span style="color: #ED4343;"> {</span><span style="color: #D45ADA;">IDLE</span><span style="color: #ED4343;">,</span><span style="color: #D45ADA;"> GET_ADDR</span><span style="color: #ED4343;">,</span><span style="color: #D45ADA;"> WRITE</span><span style="color: #ED4343;">,</span><span style="color: #D45ADA;"> REQUEST_WRITE</span><span style="color: #ED4343;">,</span><span style="color: #D45ADA;"> REQUEST_READ</span><span style="color: #ED4343;">,</span><span style="color: #D45ADA;"> WAIT_READ</span><span style="color: #ED4343;">,</span><span style="color: #D45ADA;"> READ_RESULT</span><span style="color: #ED4343;">}</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 68</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 69</span><span>    .clk</span><span style="color: #ED4343;">(</span><span>clk</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 70</span><span>        .rst</span><span style="color: #ED4343;">(</span><span>rst</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 71</span><span style="color: #0A8DBF;">            dff</span><span> state</span><span style="color: #ED4343;">[</span><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span style="color: #DA5A8C;">States</span><span style="color: #ED4343;">)](#</span><span style="color: #D45ADA;">INIT</span><span style="color: #ED4343;">(</span><span style="color: #DA5A8C;">States</span><span>.</span><span style="color: #D45ADA;">IDLE</span><span style="color: #ED4343;">))</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 72</span><span style="color: #ED4343;">        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 73</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 74</span><span style="color: #0A8DBF;">        dff</span><span> addr_ct </span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">6</span><span style="color: #ED4343;">]</span><span style="color: #969696;">                              // address counter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 75</span><span style="color: #0A8DBF;">        dff</span><span> byte_ct </span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">2</span><span style="color: #ED4343;">]</span><span style="color: #969696;">                              // byte counter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 76</span><span style="color: #0A8DBF;">        dff</span><span> inc                                      </span><span style="color: #969696;">// increment flag</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 77</span><span style="color: #0A8DBF;">        dff</span><span> wr                                       </span><span style="color: #969696;">// write flag</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 78</span><span style="color: #0A8DBF;">        dff</span><span> timeout</span><span style="color: #ED4343;">[</span><span style="color: #1BDDAF;">$clog2</span><span style="color: #ED4343;">(</span><span style="color: #D45ADA;">CLK_FREQ</span><span style="color: #ED4343;"> /</span><span style="color: #A269DC;"> 4</span><span style="color: #ED4343;">)]</span><span style="color: #969696;">            // timeout counter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 79</span><span style="color: #0A8DBF;">        dff</span><span> addr </span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">32</span><span style="color: #ED4343;">]</span><span style="color: #969696;">                                // saved address</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 80</span><span style="color: #0A8DBF;">        dff</span><span> data </span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">32</span><span style="color: #ED4343;">]</span><span style="color: #969696;">                                // saved data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 81</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 82</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 83</span><span style="color: #0ABFBF;font-weight: bold;">    always</span><span style="color: #ED4343;"> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 84</span><span style="color: #969696;">        // defaults</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 85</span><span>        reg_out.new_cmd </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;">                          // no new command</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 86</span><span>        reg_out.write </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> bx</span><span style="color: #969696;">                           // don&#39;t care</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 87</span><span>        reg_out.address </span><span style="color: #ED4343;">=</span><span> addr.q                     </span><span style="color: #969696;">// output addr</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 88</span><span>        reg_out.data </span><span style="color: #ED4343;">=</span><span> data.q                        </span><span style="color: #969696;">// output data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 89</span><span>        tx_data </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> bx</span><span style="color: #969696;">                                 // don&#39;t care</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 90</span><span>        new_tx_data </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;">                              // no new data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 91</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 92</span><span>        timeout.d </span><span style="color: #ED4343;">=</span><span> timeout.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                    // increment timeout counter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 93</span><span style="color: #0ABFBF;font-weight: bold;">        if</span><span style="color: #ED4343;"> (</span><span>new_rx_data</span><span style="color: #ED4343;">)</span><span style="color: #969696;">                             // if new serial data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 94</span><span>            timeout.d </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;">                            // reset counter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 95</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 96</span><span style="color: #0ABFBF;font-weight: bold;">        case</span><span style="color: #ED4343;"> (</span><span>state.q</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 97</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">IDLE</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 98</span><span>                timeout.d </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;">                        // reset timeout</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 99</span><span>                byte_ct.d </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;">                        // reset byte count</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">100</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">101</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>new_rx_data</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">                   // if new data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">102</span><span>                    wr.d </span><span style="color: #ED4343;">=</span><span> rx_data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">7</span><span style="color: #ED4343;">]</span><span style="color: #969696;">                // bit 7 is write flag</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">103</span><span>                    inc.d </span><span style="color: #ED4343;">=</span><span> rx_data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">6</span><span style="color: #ED4343;">]</span><span style="color: #969696;">               // bit 6 is auto increment flag</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">104</span><span>                    addr_ct.d </span><span style="color: #ED4343;">=</span><span> rx_data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">5</span><span style="color: #ED4343;">:</span><span style="color: #A269DC;">0</span><span style="color: #ED4343;">]</span><span style="color: #969696;">         // 7 LSBs are number of addresses to read/write (+1)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">105</span><span>                    state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">GET_ADDR</span><span style="color: #969696;">        // read in address bytes</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">106</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">107</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">108</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">GET_ADDR</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">109</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>new_rx_data</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">                        // if new data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">110</span><span>                    addr.d </span><span style="color: #ED4343;">= c{</span><span>rx_data</span><span style="color: #ED4343;">,</span><span> addr.q</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">31</span><span style="color: #ED4343;">-:</span><span style="color: #A269DC;">24</span><span style="color: #ED4343;">]}</span><span style="color: #969696;">   // shift in byte</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">111</span><span>                    byte_ct.d </span><span style="color: #ED4343;">=</span><span> byte_ct.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">             // increment byte count</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">112</span><span style="color: #0ABFBF;font-weight: bold;">                    if</span><span style="color: #ED4343;"> (</span><span>byte_ct.q </span><span style="color: #ED4343;">==</span><span style="color: #A269DC;"> 3</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">                 // if received all 4 bytes</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">113</span><span style="color: #0ABFBF;font-weight: bold;">                        if</span><span style="color: #ED4343;"> (</span><span>wr.q</span><span style="color: #ED4343;">)</span><span style="color: #969696;">                         // if write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">114</span><span>                            state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">WRITE</span><span style="color: #969696;">        // switch to WRITE</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">115</span><span style="color: #0ABFBF;font-weight: bold;">                        else</span><span style="color: #969696;">                              // else</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">116</span><span>                            state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">REQUEST_READ</span><span style="color: #969696;"> // switch to REQUEST_READ</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">117</span><span style="color: #ED4343;">                    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">118</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">119</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">120</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">WRITE</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">121</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>new_rx_data</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">                        // if new data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">122</span><span>                    data.d </span><span style="color: #ED4343;">= c{</span><span>rx_data</span><span style="color: #ED4343;">,</span><span> data.q</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">31</span><span style="color: #ED4343;">-:</span><span style="color: #A269DC;">24</span><span style="color: #ED4343;">]}</span><span style="color: #969696;">   // shift in data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">123</span><span>                    byte_ct.d </span><span style="color: #ED4343;">=</span><span> byte_ct.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">             // increment byte count</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">124</span><span style="color: #0ABFBF;font-weight: bold;">                    if</span><span style="color: #ED4343;"> (</span><span>byte_ct.q </span><span style="color: #ED4343;">==</span><span style="color: #A269DC;"> 3</span><span style="color: #ED4343;">)</span><span style="color: #969696;">                   // if received all 4 bytes</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">125</span><span>                        state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">REQUEST_WRITE</span><span style="color: #969696;">    // request the write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">126</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">127</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">128</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">REQUEST_WRITE</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">129</span><span>                reg_out.new_cmd </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                       // new command!</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">130</span><span>                reg_out.write </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                         // it&#39;s a write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">131</span><span>                addr_ct.d </span><span style="color: #ED4343;">=</span><span> addr_ct.q </span><span style="color: #ED4343;">-</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                 // decrement address count</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">132</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>addr_ct.q </span><span style="color: #ED4343;">==</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">                     // if no more commands to issue</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">133</span><span>                    state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">IDLE</span><span style="color: #969696;">                 // return to idle</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">134</span><span style="color: #ED4343;">                }</span><span style="color: #0ABFBF;font-weight: bold;"> else</span><span style="color: #ED4343;"> {</span><span style="color: #969696;">                                  // else</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">135</span><span>                    state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">WRITE</span><span style="color: #969696;">                // read in other data to write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">136</span><span style="color: #0ABFBF;font-weight: bold;">                    if</span><span style="color: #ED4343;"> (</span><span>inc.q</span><span style="color: #ED4343;">)</span><span style="color: #969696;">                            // if auto-increment</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">137</span><span>                        addr.d </span><span style="color: #ED4343;">=</span><span> addr.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">               // increment the address</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">138</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">139</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">140</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">REQUEST_READ</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">141</span><span>                reg_out.new_cmd </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                       // new command!</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">142</span><span>                reg_out.write </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;">                         // it&#39;s a read</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">143</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>reg_in.drdy</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">                        // if result valid</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">144</span><span>                    data.d </span><span style="color: #ED4343;">=</span><span> reg_in.data                  </span><span style="color: #969696;">// save the value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">145</span><span>                    state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">READ_RESULT</span><span style="color: #969696;">          // send it out</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">146</span><span style="color: #ED4343;">                }</span><span style="color: #0ABFBF;font-weight: bold;"> else</span><span style="color: #ED4343;"> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">147</span><span>                    state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">WAIT_READ</span><span style="color: #969696;">            // wait for the result</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">148</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">149</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">150</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">WAIT_READ</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">151</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>reg_in.drdy</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">                        // if result valid</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">152</span><span>                    data.d </span><span style="color: #ED4343;">=</span><span> reg_in.data                  </span><span style="color: #969696;">// save the value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">153</span><span>                    state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">READ_RESULT</span><span style="color: #969696;">          // send it out</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">154</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">155</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">156</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">READ_RESULT</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">157</span><span>                timeout.d </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;">                             // reset the timeout</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">158</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (!</span><span>tx_busy</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">                           // if serial not busy</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">159</span><span>                    tx_data </span><span style="color: #ED4343;">=</span><span> data.q</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">7</span><span style="color: #ED4343;">:</span><span style="color: #A269DC;">0</span><span style="color: #ED4343;">]</span><span style="color: #969696;">                 // write byte of data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">160</span><span>                    data.d </span><span style="color: #ED4343;">=</span><span> data.q </span><span style="color: #ED4343;">&gt;&gt;</span><span style="color: #A269DC;"> 8</span><span style="color: #969696;">                  // shift data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">161</span><span>                    new_tx_data </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                       // send the byte</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">162</span><span>                    byte_ct.d </span><span style="color: #ED4343;">=</span><span> byte_ct.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">             // increase the byte counter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">163</span><span style="color: #0ABFBF;font-weight: bold;">                    if</span><span style="color: #ED4343;"> (</span><span>byte_ct.q </span><span style="color: #ED4343;">==</span><span style="color: #A269DC;"> 3</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">                 // if we sent 4 bytes</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">164</span><span>                        addr_ct.d </span><span style="color: #ED4343;">=</span><span> addr_ct.q </span><span style="color: #ED4343;">-</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">         // decrement the number of reads to perform</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">165</span><span style="color: #0ABFBF;font-weight: bold;">                        if</span><span style="color: #ED4343;"> (</span><span>addr_ct.q </span><span style="color: #ED4343;">==</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">             // if no more commands</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">166</span><span>                            state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">IDLE</span><span style="color: #969696;">         // return to IDLE</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">167</span><span style="color: #ED4343;">                        }</span><span style="color: #0ABFBF;font-weight: bold;"> else</span><span style="color: #ED4343;"> {</span><span style="color: #969696;">                          // else</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">168</span><span>                            state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">REQUEST_READ</span><span style="color: #969696;"> // request another read</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">169</span><span style="color: #0ABFBF;font-weight: bold;">                            if</span><span style="color: #ED4343;"> (</span><span>inc.q</span><span style="color: #ED4343;">)</span><span style="color: #969696;">                    // if auto-increment</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">170</span><span>                                addr.d </span><span style="color: #ED4343;">=</span><span> addr.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">       // increment the address</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">171</span><span style="color: #ED4343;">                        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">172</span><span style="color: #ED4343;">                    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">173</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">174</span><span style="color: #ED4343;">        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">175</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">176</span><span style="color: #0ABFBF;font-weight: bold;">        if</span><span style="color: #ED4343;"> (&amp;</span><span>timeout.q</span><span style="color: #ED4343;">)</span><span style="color: #969696;">                                   // if we timed out</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">177</span><span>            state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">IDLE</span><span style="color: #969696;">                         // reset to IDLE</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">178</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">179</span><span style="color: #ED4343;">}</span></span></code></pre>
+<p>I'm not going to dive into too much detail on <em>how</em> it all works but mostly go over what it does and how to use it.
+It is essentially just a large FSM (see <a href="https://alchitry.com/tutorials/starter/roms-and-fsms/">the FSM tutorial</a> for background).
+Check out <a href="https://alchitry.com/tutorials/intermediate/register-interface/#the-api">The API</a> section for info on the actual protocol.</p>
+<p>For now, we will dive into using it.</p>
+<h1 id="controlling-the-leds">Controlling the LEDs</h1>
+<p>To get your feet wet, we will use the interface to control the LEDs on the board.</p>
+<p>First, we need to instantiate the modules in the <code class="language-lucid" data-lang="lucid"><span>alchitry_top</span></code> module.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">16</span><span>        .rst</span><span style="color: #ED4343;">(</span><span>rst</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">17</span><span style="color: #0A8DBF;">            dff</span><span> led_reg</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">]</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">18</span><span style="color: #ED4343;">            #</span><span style="color: #D45ADA;">CLK_FREQ</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">100_000_000</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">19</span><span>                register_interface reg</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">20</span><span style="color: #ED4343;">                #</span><span style="color: #D45ADA;">BAUD</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">1_000_000</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">21</span><span>                    uart_rx rx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">22</span><span>                    uart_tx tx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">23</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">24</span><span style="color: #ED4343;">            }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">25</span><span style="color: #ED4343;">        }</span></span></code></pre>
+<p>Here I used connection blocks for the parameters <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">CLK_FREQ</span></code> and <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">BAUD</span></code> to easily set them for all the modules that need them.
+This is optional, but I like to do it this way to guarantee they are all the same.</p>
+<p>I also added the <code class="language-lucid" data-lang="lucid"><span style="color: #0A8DBF;">dff</span><span> led_reg</span></code> that we will use to save the value written to the LEDs.</p>
+<p>In the <code class="language-lucid" data-lang="lucid"><span style="color: #0ABFBF;font-weight: bold;">always</span></code> block, we can connect up the modules.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">28</span><span style="color: #0ABFBF;font-weight: bold;">    always</span><span style="color: #ED4343;"> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">29</span><span>        reset_cond.in </span><span style="color: #ED4343;">= ~</span><span>rst_n  </span><span style="color: #969696;">// input raw inverted reset signal</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">30</span><span>        rst </span><span style="color: #ED4343;">=</span><span> reset_cond.out    </span><span style="color: #969696;">// conditioned reset</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">31</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">32</span><span>        led </span><span style="color: #ED4343;">=</span><span> led_reg.q</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">33</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">34</span><span>        usb_tx </span><span style="color: #ED4343;">=</span><span> tx.tx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">35</span><span>        rx.rx </span><span style="color: #ED4343;">=</span><span> usb_rx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">36</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">37</span><span>        reg.rx_data </span><span style="color: #ED4343;">=</span><span> rx.data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">38</span><span>        reg.new_rx_data </span><span style="color: #ED4343;">=</span><span> rx.new_data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">39</span><span>        tx.data </span><span style="color: #ED4343;">=</span><span> reg.tx_data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">40</span><span>        tx.new_data </span><span style="color: #ED4343;">=</span><span> reg.new_tx_data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">41</span><span>        reg.tx_busy </span><span style="color: #ED4343;">=</span><span> tx.busy</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">42</span><span style="color: #ED4343;">    }</span></span></code></pre>
+<p>We now need to deal with incoming requests.
+This is done through the <code class="language-lucid" data-lang="lucid"><span>reg_out</span></code> and <code class="language-lucid" data-lang="lucid"><span>reg_in</span></code> ports of the <code class="language-lucid" data-lang="lucid"><span>register_interface</span></code> module.
+These ports use <a href="https://alchitry.com/tutorials/references/lucid-reference/#struct">structs</a> to bundle a bunch of signals together.</p>
+<p>The <code class="language-lucid" data-lang="lucid"><span style="color: #0A8DBF;">struct</span></code> for each one is defined in the <code class="language-lucid" data-lang="lucid"><span style="color: #FAAC1F;font-weight: bold;">global</span></code> block in the same file.
+These are available anywhere in your design by using the designations <code class="language-lucid" data-lang="lucid"><span style="color: #DA5A8C;">Register</span><span>.request</span></code> and <code class="language-lucid" data-lang="lucid"><span style="color: #DA5A8C;">Register</span><span>.response</span></code>.</p>
+<p>We can connect up these signals to respond to read/write requests to address 0 with the value of the LEDs.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">44</span><span style="color: #969696;">        // default value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">45</span><span>        reg.reg_in </span><span style="color: #ED4343;">= &lt;</span><span style="color: #DA5A8C;">Register</span><span>.response</span><span style="color: #ED4343;">&gt;(</span><span>.data</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">32bx</span><span style="color: #ED4343;">),</span><span> .drdy</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">0</span><span style="color: #ED4343;">))</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">46</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">47</span><span style="color: #0ABFBF;font-weight: bold;">        if</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.new_cmd</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">48</span><span style="color: #0ABFBF;font-weight: bold;">            if</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.write</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">49</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.address </span><span style="color: #ED4343;">==</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // address matches</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">50</span><span>                    led_reg.d </span><span style="color: #ED4343;">=</span><span> reg.reg_out.data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">7</span><span style="color: #ED4343;">:</span><span style="color: #A269DC;">0</span><span style="color: #ED4343;">]</span><span style="color: #969696;"> // update the value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">51</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">52</span><span style="color: #ED4343;">            }</span><span style="color: #0ABFBF;font-weight: bold;"> else</span><span style="color: #ED4343;"> {</span><span style="color: #969696;"> // read</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">53</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.address </span><span style="color: #ED4343;">==</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // address matches</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">54</span><span>                    reg.reg_in.drdy </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;"> // data ready</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">55</span><span>                    reg.reg_in.data </span><span style="color: #ED4343;">=</span><span> led_reg.q </span><span style="color: #969696;">// return the value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">56</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">57</span><span style="color: #ED4343;">            }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">58</span><span style="color: #ED4343;">        }</span></span></code></pre>
+<p>Notice on line 45 I used the <a href="https://alchitry.com/tutorials/references/lucid-reference/#structs">struct literal syntax</a> to assign a constant value
+to every element in the struct.</p>
+<p>You can now build your project and load it onto your board.</p>
+<p>In Alchitry Labs, you can now open the <em>Register Interface</em> tool to read/write registers.
+Click the <em>Tools</em> icon (looks like a terminal) and select <em>Register Interface</em>.
+A new tab will open.</p>
+<p><img src="https://cdn.alchitry.com/tutorials/register-interface/register-interface.png" alt="Register Interface" /></p>
+<p>Click the chain icon to connect.
+Make sure the baud rate matches what you set in your code.
+In the above example I used 1M baud which is what Alchitry Labs defaults to.</p>
+<p>You can enter a value, like <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">3</span></code>, into the <em>Value</em> box and click <em>Write</em> to write it to address 0.
+If you then click <em>Read</em> it'll read it back.</p>
+<p><img src="https://cdn.alchitry.com/tutorials/register-interface/register-interface-read-write.png" alt="Read and Write" /></p>
+<p>You should see your board's first two LEDs turn on.
+Try writing a few other values just to make sure it's working as expected.</p>
+<p>Don't forget to disconnect the register interface by clicking the chain icon.
+You won't be able to program it while connected.</p>
+<p>If you try to read from an address other than 0, you'll get an error along the lines of
+"Read failed: Read 0 but expected 4 bytes!"
+This happens because we only set the <code class="language-lucid" data-lang="lucid"><span>drdy</span></code> flag to <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">1</span></code> when address <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">0</span></code> was read and ignored every other request.
+The tool only waits a short time after sending a read request for a result.</p>
+<p>To expand the address you respond to, you would typically use a <code class="language-lucid" data-lang="lucid"><span style="color: #0ABFBF;font-weight: bold;">case</span></code> statement instead of the <code class="language-lucid" data-lang="lucid"><span style="color: #0ABFBF;font-weight: bold;">if</span></code>.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">47</span><span style="color: #0ABFBF;font-weight: bold;">        if</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.new_cmd</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">48</span><span style="color: #0ABFBF;font-weight: bold;">            if</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.write</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">49</span><span style="color: #0ABFBF;font-weight: bold;">                case</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.address</span><span style="color: #ED4343;">) {</span><span> </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">50</span><span style="color: #A269DC;">                    0</span><span style="color: #ED4343;">:</span><span> led_reg.d </span><span style="color: #ED4343;">=</span><span> reg.reg_out.data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">7</span><span style="color: #ED4343;">:</span><span style="color: #A269DC;">0</span><span style="color: #ED4343;">]</span><span style="color: #969696;"> // update the value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">51</span><span style="color: #A269DC;">                    1</span><span style="color: #ED4343;">:</span><span style="color: #969696;"> // do something with address 1</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">52</span><span style="color: #A269DC;">                    2</span><span style="color: #ED4343;">:</span><span style="color: #969696;"> // do something with address 2</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">53</span><span style="color: #A269DC;">                    3</span><span style="color: #ED4343;">:</span><span style="color: #969696;"> // do something with address 3</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">54</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">55</span><span style="color: #ED4343;">            }</span><span style="color: #0ABFBF;font-weight: bold;"> else</span><span style="color: #ED4343;"> {</span><span style="color: #969696;"> // read</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">56</span><span style="color: #0ABFBF;font-weight: bold;">                case</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.address</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">  // address matches</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">57</span><span style="color: #A269DC;">                    0</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">58</span><span>                        reg.reg_in.drdy </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;"> // data ready</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">59</span><span>                        reg.reg_in.data </span><span style="color: #ED4343;">=</span><span> led_reg.q </span><span style="color: #969696;">// return the value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">60</span><span style="color: #A269DC;">                    1</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">61</span><span style="color: #969696;">                        // respond to address 1</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">62</span><span style="color: #A269DC;">                    2</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">63</span><span style="color: #969696;">                        // respond to address 2</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">64</span><span style="color: #A269DC;">                    3</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">65</span><span style="color: #969696;">                        // respond to address 3</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">66</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">67</span><span style="color: #ED4343;">            }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">68</span><span style="color: #ED4343;">        }</span></span></code></pre>
+<p>Each address targets a 32bit value.
+In the LED example, we are throwing away the top 24 bits, but you could use them for something else.</p>
+<p>Here's the full <code class="language-lucid" data-lang="lucid"><span>alchitry_top</span></code> module.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid" data-short="true"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 1</span><span style="color: #FAAC1F;font-weight: bold;">module</span><span> alchitry_top </span><span style="color: #ED4343;">(</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 2</span><span style="color: #0A8DBF;">    input</span><span> clk</span><span style="color: #ED4343;">,</span><span style="color: #969696;">              // 100MHz clock</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 3</span><span style="color: #0A8DBF;">    input</span><span> rst_n</span><span style="color: #ED4343;">,</span><span style="color: #969696;">            // reset button (active low)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 4</span><span style="color: #0A8DBF;">    output</span><span> led</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">],</span><span style="color: #969696;">          // 8 user controllable LEDs</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 5</span><span style="color: #0A8DBF;">    input</span><span> usb_rx</span><span style="color: #ED4343;">,</span><span style="color: #969696;">           // USB-&gt;Serial input</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 6</span><span style="color: #0A8DBF;">    output</span><span> usb_tx           </span><span style="color: #969696;">// USB-&gt;Serial output</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 7</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 8</span><span>    </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 9</span><span style="color: #0A8DBF;">    sig</span><span> rst                 </span><span style="color: #969696;">// reset signal</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">10</span><span>    </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">11</span><span>    .clk</span><span style="color: #ED4343;">(</span><span>clk</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">12</span><span style="color: #969696;">        // The reset conditioner is used to synchronize the reset signal to the FPGA</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">13</span><span style="color: #969696;">        // clock. This ensures the entire FPGA comes out of reset at the same time.</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">14</span><span>        reset_conditioner reset_cond</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">15</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">16</span><span>        .rst</span><span style="color: #ED4343;">(</span><span>rst</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">17</span><span style="color: #0A8DBF;">            dff</span><span> led_reg</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">]</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">18</span><span style="color: #ED4343;">            #</span><span style="color: #D45ADA;">CLK_FREQ</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">100_000_000</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">19</span><span>                register_interface reg</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">20</span><span style="color: #ED4343;">                #</span><span style="color: #D45ADA;">BAUD</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">1_000_000</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">21</span><span>                    uart_rx rx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">22</span><span>                    uart_tx tx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">23</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">24</span><span style="color: #ED4343;">            }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">25</span><span style="color: #ED4343;">        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">26</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">27</span><span>    </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">28</span><span style="color: #0ABFBF;font-weight: bold;">    always</span><span style="color: #ED4343;"> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">29</span><span>        reset_cond.in </span><span style="color: #ED4343;">= ~</span><span>rst_n  </span><span style="color: #969696;">// input raw inverted reset signal</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">30</span><span>        rst </span><span style="color: #ED4343;">=</span><span> reset_cond.out    </span><span style="color: #969696;">// conditioned reset</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">31</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">32</span><span>        led </span><span style="color: #ED4343;">=</span><span> led_reg.q</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">33</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">34</span><span>        usb_tx </span><span style="color: #ED4343;">=</span><span> tx.tx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">35</span><span>        rx.rx </span><span style="color: #ED4343;">=</span><span> usb_rx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">36</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">37</span><span>        reg.rx_data </span><span style="color: #ED4343;">=</span><span> rx.data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">38</span><span>        reg.new_rx_data </span><span style="color: #ED4343;">=</span><span> rx.new_data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">39</span><span>        tx.data </span><span style="color: #ED4343;">=</span><span> reg.tx_data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">40</span><span>        tx.new_data </span><span style="color: #ED4343;">=</span><span> reg.new_tx_data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">41</span><span>        reg.tx_busy </span><span style="color: #ED4343;">=</span><span> tx.busy</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">42</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">43</span><span style="color: #969696;">        // default value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">44</span><span>        reg.reg_in </span><span style="color: #ED4343;">= &lt;</span><span style="color: #DA5A8C;">Register</span><span>.response</span><span style="color: #ED4343;">&gt;(</span><span>.data</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">32bx</span><span style="color: #ED4343;">),</span><span> .drdy</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">0</span><span style="color: #ED4343;">))</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">45</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">46</span><span style="color: #0ABFBF;font-weight: bold;">        if</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.new_cmd</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">47</span><span style="color: #0ABFBF;font-weight: bold;">            if</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.write</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">48</span><span style="color: #0ABFBF;font-weight: bold;">                case</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.address</span><span style="color: #ED4343;">) {</span><span> </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">49</span><span style="color: #A269DC;">                    0</span><span style="color: #ED4343;">:</span><span> led_reg.d </span><span style="color: #ED4343;">=</span><span> reg.reg_out.data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">7</span><span style="color: #ED4343;">:</span><span style="color: #A269DC;">0</span><span style="color: #ED4343;">]</span><span style="color: #969696;"> // update the value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">50</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">51</span><span style="color: #ED4343;">            }</span><span style="color: #0ABFBF;font-weight: bold;"> else</span><span style="color: #ED4343;"> {</span><span style="color: #969696;"> // read</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">52</span><span style="color: #0ABFBF;font-weight: bold;">                case</span><span style="color: #ED4343;"> (</span><span>reg.reg_out.address</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">  // address matches</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">53</span><span style="color: #A269DC;">                    0</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">54</span><span>                        reg.reg_in.drdy </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;"> // data ready</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">55</span><span>                        reg.reg_in.data </span><span style="color: #ED4343;">=</span><span> led_reg.q </span><span style="color: #969696;">// return the value</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">56</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">57</span><span style="color: #ED4343;">            }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">58</span><span style="color: #ED4343;">        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">59</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">60</span><span style="color: #ED4343;">}</span></span></code></pre><h1 id="the-api">The API</h1>
+<p>This built in register interface tool is helpful, but manually entering everything isn't always practical.
+Here we will go over how the protocol works for issuing read and write requests so that you can use this in your own
+applications.</p>
+<p>Every request starts with 5 bytes being sent.
+The first byte is the command byte and the next four are the address (32 bits = 4 bytes) sent with the least significant
+byte first.</p>
+<p>In many cases you will want to read or write to many consecutive addresses, or perhaps the same address many times.
+It would be inefficient to have to issue the entire command each time so the command byte contains info for consecutive
+or multiple read/write requests in one.</p>
+<p>The MSB (bit 7) of the command byte specifies if the command is a read (0) or write (1).
+The next bit (bit 6), specifies if consecutive addresses should be read/written (1) or if the same address should be
+read/written multiple times (0).
+The 6 LSBs (bits 5-0) represent how many read/write requests should be generated. Note that the number of requests will
+always be 1 more than the value of these bits.
+That means if you want to read or write a single address, they should be set to 0.
+Setting them to 1 will generate two read or write requests.</p>
+<p>If you send a write request, after sending the command byte and address, you continue sending the data to be written.
+Data is always sent as four bytes per write request and the least significant byte should be sent first.</p>
+<p>For reads, after sending the command byte and address, you simply wait for the data to be returned.
+Data is returned in least significant byte order.
+Note that you may not always receive all the data you ask for if there is an issue with the FPGA design
+(i.e. the requested data is never presented, like in our LED example).</p>
+<p>Let's take a look at an example.</p>
+<p>If you want to write to addresses 5, 6, and 7, you could issue the following request.
+0xC2 (1100 0010), 0x05, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00.
+This would write 1 to address 5, 2 to address 6, and 3 to address 7.
+If you changed the command byte to 0x82 (1000 0010) you would write 1 to address 5, 2 to address 5, and then 3 to
+address 5 (in that order).</p>
+<p>Issuing a read follows the exact same format except the data bytes are received instead of sent.</p>
+<p>A single command can generate up to 64 read/write requests.
+If you need to read/write more, you need to issue separate commands.</p>
+<p>After a short period, the interface times out and resets to the <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">IDLE</span></code> state.
+This ensures that a bad command doesn't permanently mess up the stream.</p>
+
+    </div>
+    
+
+    <footer class="post-footer">
+        
+
+        
+        
+
+
+
+<nav class="paginav">
+    
+        
+        
+        <a class="next" href="https://alchitry.com/tutorials/intermediate/basic-cpu/">
+            <span class="title">Next »</span>
+            <br>
+            <span>Basic CPU</span>
+        </a>
+        
+    
+</nav>
+
+
+        
+        
+    </footer>
+
+</article>
+
+    </main>
+    
+    <footer class="footer">
+    <div>
+        <div class="social-icons">
+    
+    <a href="https://github.com/alchitry" target="_blank" rel="noopener noreferrer me" title="GitHub">
+        
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path
+        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+    </path>
+</svg>
+
+
+    </a>
+    
+    <a href="https://youtube.com/c/alchitry" target="_blank" rel="noopener noreferrer me" title="YouTube">
+        
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path
+        d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+    </path>
+    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+</svg>
+
+
+    </a>
+    
+    <a href="https://alchitry.com/atom.xml" target="_blank" rel="noopener noreferrer me" title="RSS">
+        
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 11a9 9 0 0 1 9 9" />
+    <path d="M4 4a16 16 0 0 1 16 16" />
+    <circle cx="5" cy="19" r="1" />
+</svg>
+
+
+    </a>
+    
+</div>
+
+        <span>&copy; 2026 <a href="https://alchitry.com">Alchitry</a></span>
+    </div>
+</footer>
+
+
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"><path d="M440-320h80v-168l64 64 56-56-160-160-160 160 56 56 64-64v168Zm40 240q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+</a>
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+
+
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+
+
+<script>
+    /* Open */
+    function openNav() {
+        document.getElementById("overlayNav").style.display = "block";
+    }
+
+    /* Close */
+    function closeNav() {
+        document.getElementById("overlayNav").style.display = "none";
+    }
+</script>
+
+
+
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerText = 'copy';
+
+        function copyingDone() {
+            copybutton.innerText = 'copied!';
+            setTimeout(() => {
+                copybutton.innerText = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            let codeText = '';
+
+            // 1. Check if the codeblock contains Giallo line spans (or legacy table line numbers)
+            const gialloLines = codeblock.querySelectorAll('.giallo-l');
+            const tableRows = codeblock.querySelectorAll('table tr');
+
+            if (gialloLines.length > 0) {
+                const lines = [];
+                gialloLines.forEach(line => {
+                    const clone = line.cloneNode(true);
+                    clone.querySelectorAll('.giallo-ln').forEach(ln => ln.remove());
+                    lines.push(clone.textContent);
+                });
+                codeText = lines.join('\n');
+            } else if (tableRows.length > 0) {
+                const lines = [];
+                tableRows.forEach(row => {
+                    // The actual code is in the last TD
+                    const codeCell = row.lastElementChild;
+                    if (codeCell) {
+                        let cellText = codeCell.textContent;
+
+                        if (cellText.endsWith('\n')) {
+                            cellText = cellText.slice(0, -1);
+                        }
+
+                        lines.push(cellText);
+                    }
+                });
+                codeText = lines.join('\n');
+            } else {
+                // 2. Plain code block, use standard text extraction
+                codeText = codeblock.textContent;
+            }
+
+            // 3. Copy the cleaned text to clipboard
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeText);
+                copyingDone();
+                return;
+            }
+
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = codeText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) {
+                console.error('Copy failed', e);
+            }
+            document.body.removeChild(textArea);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            // td containing LineNos
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            // table containing LineNos and code
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            // code blocks not having highlight as parent class
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://alchitry.com/elasticlunr.min.js"></script>
+<script type="text/javascript" src="https://alchitry.com/search.js"></script>
+<script type="text/javascript" src="https://alchitry.com/pinout-resizer.js"></script>
+<script type="text/javascript" src="https://alchitry.com/details-animation.js"></script>
+<script type="module" src="https://alchitry.com/table-toggles.js"></script>
+    
+</body>
+</html>

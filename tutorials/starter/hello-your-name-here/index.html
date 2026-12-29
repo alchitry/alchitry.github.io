@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+    
+    <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Hello YOUR_NAME_HERE</title>
+
+
+<meta name="keywords" content="keyword1, keyword2, keyword3">
+
+
+
+<meta name="description" content="">
+
+
+
+<meta name="author" content="Justin Rajewski">
+
+
+<link rel="canonical" href="https://alchitry.com/tutorials/starter/hello-your-name-here/">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+</script>
+<script type="module">
+    import '@material/web/all.js';
+    import {styles as typescaleStyles} from '@material/web/typography/md-typescale-styles.js';
+
+    document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+</script>
+
+<link rel="stylesheet" href="https://alchitry.com/styles.css">
+<link rel="stylesheet" href="https://alchitry.com/override.css">
+
+<link rel="icon" href="https://alchitry.com/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="16x16" href="https://alchitry.com/favicon_16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://alchitry.com/favicon_32.png">
+<link rel="apple-touch-icon" href="https://alchitry.com/apple-touch-icon.png"><!-- 180×180 -->
+<meta name="theme-color" content="#333333">
+
+
+<link rel="alternate" type="application/atom+xml" title="RSS" href="https://alchitry.com/atom.xml">
+
+
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+    </style>
+    
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+    
+</noscript>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VSQHJ80N5H"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-VSQHJ80N5H');
+</script>
+
+    
+</head>
+<body class=" dark" id="top">
+    
+    
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+</script>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0"/>
+
+<header class="header">
+
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://alchitry.com" accesskey="h" title="Alchitry (Alt + H)"><img src="https://alchitry.com/alchitry.svg"
+                                                         alt="Alchitry"
+                                                         aria-label="Alchitry">
+            </a>
+        </div>
+        
+        <div id="nav-search">
+            <ul id="menu" class="desktop-nav">
+                
+                
+                
+                <li>
+                    <a href="https://shop.alchitry.com/collections/products" title="Boards">
+                        <span>Boards</span>
+                        
+                    </a>
+                </li>
+                
+                
+                
+                <li>
+                    <a href="https://alchitry.com/news" title="News">
+                        <span>News</span>
+                        
+                    </a>
+                </li>
+                
+                
+                
+                <li>
+                    <a href="https://alchitry.com/tutorials" title="Tutorials">
+                        <span>Tutorials</span>
+                        
+                    </a>
+                </li>
+                
+                
+                
+                <li>
+                    <a href="https://alchitry.com/alchitry-labs" title="Alchitry Labs">
+                        <span>Alchitry Labs</span>
+                        
+                    </a>
+                </li>
+                
+                
+                
+                <li>
+                    <a href="https://forum.alchitry.com" title="Forum">
+                        <span>Forum</span>
+                        
+                    </a>
+                </li>
+                
+            </ul>
+            <div class="search-container">
+                <input class="search" type="search" placeholder="Search" autocomplete="off">
+                <span class="material-symbols-outlined search-icon">search</span>
+
+                <div class="search-results">
+                    <div class="search-results__items"></div>
+                </div>
+            </div>
+        </div>
+        <div id="overlayNavOpen">
+            <span onclick="openNav()" class="material-symbols-outlined">menu</span>
+        </div>
+        
+    </nav>
+</header>
+
+
+<div id="overlayNav" class="overlay">
+    <div class="overlay-header">
+        <div class="search-container">
+            <input class="search" type="search" placeholder="Search" autocomplete="off">
+            <span class="material-symbols-outlined search-icon">search</span>
+
+            <div class="search-results">
+                <div class="search-results__items"></div>
+            </div>
+        </div>
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    </div>
+
+    <div class="overlay-content">
+        
+        
+        
+        <a href="https://shop.alchitry.com/collections/products" title="Boards">
+            <span>Boards</span>
+            
+        </a>
+        
+        
+        
+        <a href="https://alchitry.com/news" title="News">
+            <span>News</span>
+            
+        </a>
+        
+        
+        
+        <a href="https://alchitry.com/tutorials" title="Tutorials">
+            <span>Tutorials</span>
+            
+        </a>
+        
+        
+        
+        <a href="https://alchitry.com/alchitry-labs" title="Alchitry Labs">
+            <span>Alchitry Labs</span>
+            
+        </a>
+        
+        
+        
+        <a href="https://forum.alchitry.com" title="Forum">
+            <span>Forum</span>
+            
+        </a>
+        
+    </div>
+</div>
+
+    
+    <main class="main">
+        
+<article class="post-single">
+    <header class="post-header">
+        <div class="breadcrumbs">
+            
+            <div class="breadcrumb-container">
+                <a class="breadcrumb-path" href="/">Home</a>
+                
+                
+                
+                
+                <span class="breadcrumb-separator">»</span>
+                
+                <a class="breadcrumb-path" href="https://alchitry.com/tutorials/">Tutorials</a>
+                
+                
+                <span class="breadcrumb-separator">»</span>
+                
+                <a class="breadcrumb-path" href="https://alchitry.com/tutorials/starter/">Starter Tutorials</a>
+                
+                <span class="breadcrumb-separator">»</span>
+                <a class="breadcrumb-path active" href="https://alchitry.com/tutorials/starter/hello-your-name-here/">Hello YOUR_NAME_HERE</a>
+            </div>
+            
+        </div>
+        <h1 class="post-title">Hello YOUR_NAME_HERE</h1>
+        
+        
+        <div class="post-meta">
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<span>2024-09-19</span>&nbsp;·&nbsp;6 min&nbsp;·&nbsp;Justin Rajewski
+
+            &nbsp;|&nbsp;&nbsp;<a href="https://github.com/alchitry/alchitry.github.io/tree/master/content/tutorials/starter/hello-your-name-here.md" rel="noopener noreferrer" target="_blank">Suggest Changes</a>
+
+        </div>
+        
+    </header>
+
+    
+    
+
+<div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner">
+            <ul>
+                
+                <li>
+                    <a href="#the-ram" aria-label="The RAM">The RAM</a>
+                    
+                </li>
+                
+                <li>
+                    <a href="#the-greeter-revisited" aria-label="The Greeter (revisited)">The Greeter (revisited)</a>
+                    
+                    <ul>
+                    
+                        <li>
+                            <a href="#no-more-rom" aria-label="No More ROM">No More ROM</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="#modules-and-dffs" aria-label="Modules and DFFs">Modules and DFFs</a>
+                            
+                            <ul>
+                                
+                                <li>
+                                    <a href="#the-fsm" aria-label="The FSM">The FSM</a>
+                                    
+                                </li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="#the-top-level" aria-label="The Top Level">The Top Level</a>
+                            
+                        </li>
+                    
+                        <li>
+                            <a href="#building-the-project" aria-label="Building the Project">Building the Project</a>
+                            
+                        </li>
+                    
+                    </ul>
+                    
+                </li>
+                
+            </ul>
+        </div>
+    </details>
+</div>
+
+
+    
+
+    
+    <div class="post-content">
+        <p>In this tutorial we will be personalizing the greeter so that it first asks for your name and then prints "Hello NAME" where NAME is the name you entered.
+To do this we will need some form of memory and in this case we will use a single port RAM.</p>
+<span id="continue-reading"></span>
+<p>We will be continuing the project from the last tutorial so make sure you have read the <a href="https://alchitry.com/tutorials/starter/roms-and-fsms/">ROMs and FSMs tutorial</a> first.</p>
+<p>With the project open from the last tutorial, you can make a copy to edit for this tutorial by going to <em>Alchitry Icon-&gt;Save Project As...</em>.
+Enter a new name in the dialog that pops up and click <em>Create Project</em>.</p>
+<h1 id="the-ram">The RAM</h1>
+<p>We need to add the RAM component to our project.
+Open the <em>Component Library</em> and under <em>Memory</em> check off <em>Simple RAM</em>.</p>
+<p>Go ahead and open up the <code class="language-lucid" data-lang="lucid"><span>simple_ram</span></code> file.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="verilog"><span class="giallo-l"><span style="color: #0A8DBF;">module</span><span> simple_ram #(</span></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">    parameter</span><span style="color: #CCCECE;"> WIDTH</span><span style="color: #ED4343;"> =</span><span style="color: #A269DC;"> 1</span><span>,                 </span><span style="color: #969696;">// size of each entry</span></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">    parameter</span><span style="color: #CCCECE;"> ENTRIES</span><span style="color: #ED4343;"> =</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                // number of entries</span></span>
+<span class="giallo-l"><span>  )(</span></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">    input</span><span style="color: #CCCECE;"> clk</span><span>,                           </span><span style="color: #969696;">// clock</span></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">    input</span><span> [$clog2(</span><span style="color: #CCCECE;">ENTRIES</span><span>)</span><span style="color: #ED4343;">-</span><span style="color: #A269DC;">1</span><span>:</span><span style="color: #A269DC;">0</span><span>] </span><span style="color: #CCCECE;">address</span><span>, </span><span style="color: #969696;">// address to read or write</span></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">    output reg</span><span> [</span><span style="color: #CCCECE;">WIDTH</span><span style="color: #ED4343;">-</span><span style="color: #A269DC;">1</span><span>:</span><span style="color: #A269DC;">0</span><span>] </span><span style="color: #CCCECE;">read_data</span><span>,    </span><span style="color: #969696;">// data read</span></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">    input</span><span> [</span><span style="color: #CCCECE;">WIDTH</span><span style="color: #ED4343;">-</span><span style="color: #A269DC;">1</span><span>:</span><span style="color: #A269DC;">0</span><span>] </span><span style="color: #CCCECE;">write_data</span><span>,        </span><span style="color: #969696;">// data to write</span></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">    input</span><span style="color: #CCCECE;"> write_enable</span><span style="color: #969696;">                   // write enable (1 = write)</span></span>
+<span class="giallo-l"><span>  );</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">  reg</span><span> [</span><span style="color: #CCCECE;">WIDTH</span><span style="color: #ED4343;">-</span><span style="color: #A269DC;">1</span><span>:</span><span style="color: #A269DC;">0</span><span>] </span><span style="color: #CCCECE;">ram</span><span> [</span><span style="color: #CCCECE;">ENTRIES</span><span style="color: #ED4343;">-</span><span style="color: #A269DC;">1</span><span>:</span><span style="color: #A269DC;">0</span><span>];     </span><span style="color: #969696;">// memory array</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">  always</span><span> @(</span><span style="color: #0ABFBF;font-weight: bold;">posedge</span><span style="color: #CCCECE;"> clk</span><span>) </span><span style="color: #0ABFBF;font-weight: bold;">begin</span></span>
+<span class="giallo-l"><span style="color: #CCCECE;">    read_data</span><span style="color: #ED4343;"> &lt;=</span><span style="color: #CCCECE;"> ram</span><span>[</span><span style="color: #CCCECE;">address</span><span>];           </span><span style="color: #969696;">// read the entry</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">    if</span><span> (</span><span style="color: #CCCECE;">write_enable</span><span>)                    </span><span style="color: #969696;">// if we need to write</span></span>
+<span class="giallo-l"><span style="color: #CCCECE;">      ram</span><span>[</span><span style="color: #CCCECE;">address</span><span>] </span><span style="color: #ED4343;">&lt;=</span><span style="color: #CCCECE;"> write_data</span><span>;        </span><span style="color: #969696;">// update that value</span></span>
+<span class="giallo-l"><span style="color: #0ABFBF;font-weight: bold;">  end</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #0A8DBF;">endmodule</span></span></code></pre>
+<p>Note that this component is written in Verilog instead of Lucid.
+This is because the tools that actually build your project can be very picky when it comes to deciding if something is a block of RAM or not.
+By using this module we can ensure that our RAM is properly recognized as RAM.
+This is important because FPGAs actually have dedicated block RAM (also known as BRAM).
+If your RAM is big enough, the tools will use BRAM to implement it instead of the FPGA fabric.
+Using BRAM is both substantially faster and smaller than the FPGA fabric.</p>
+<p>A single port RAM like this works much the same as the ROM from the last tutorial.
+However, we now have the option to write to an address instead of only reading.
+To write to an address, we simply supply the address and data to write then set <code class="language-lucid" data-lang="lucid"><span>write_enable</span></code> to 1.
+The data at that address will then be updated to whatever <code class="language-lucid" data-lang="lucid"><span>write_data</span></code> is.</p>
+<p>The parameters <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">WIDTH</span></code> and <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">ENTRIES</span></code> are used to specify how big we want the RAM to be.
+<code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">WIDTH</span></code> specifies how big each entry is.
+In our case we will be storing letters and a letter is 8 bits wide so <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">WIDTH</span></code> will be set to 8.
+<code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">ENTRIES</span></code> is used to specify how many entries we want.
+This will be the maximum name length we can accept.</p>
+<h1 id="the-greeter-revisited">The Greeter (revisited)</h1>
+<p>Just like the last tutorial we will have a <code class="language-lucid" data-lang="lucid"><span>greeter</span></code> module.
+The interface to this module is exactly the same as before but it is now a bit more mannered and will greet you personally.</p>
+<p>Like most tutorials, I'll post the entire module here and then break it down.
+Feel free to copy and paste this into our old 'greeter' module and follow along.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid" data-short="true"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">  1</span><span style="color: #FAAC1F;font-weight: bold;">module</span><span> greeter </span><span style="color: #ED4343;">(</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">  2</span><span style="color: #0A8DBF;">    input</span><span> clk</span><span style="color: #ED4343;">,</span><span style="color: #969696;">         // clock</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">  3</span><span style="color: #0A8DBF;">    input</span><span> rst</span><span style="color: #ED4343;">,</span><span style="color: #969696;">         // reset</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">  4</span><span style="color: #0A8DBF;">    input</span><span> new_rx</span><span style="color: #ED4343;">,</span><span style="color: #969696;">      // new RX flag</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">  5</span><span style="color: #0A8DBF;">    input</span><span> rx_data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">],</span><span style="color: #969696;">  // RX data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">  6</span><span style="color: #0A8DBF;">    output</span><span> new_tx</span><span style="color: #ED4343;">,</span><span style="color: #969696;">     // new TX flag</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">  7</span><span style="color: #0A8DBF;">    output</span><span> tx_data</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">],</span><span style="color: #969696;"> // TX data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">  8</span><span style="color: #0A8DBF;">    input</span><span> tx_busy      </span><span style="color: #969696;">// TX is busy flag</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">  9</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 10</span><span style="color: #0A8DBF;">    const</span><span style="color: #D45ADA;"> HELLO_TEXT</span><span style="color: #ED4343;"> =</span><span style="color: #1BDDAF;"> $reverse</span><span style="color: #ED4343;">(</span><span style="color: #77BF0A;">&quot;</span><span style="color: #5FB3B3;">\r\n</span><span style="color: #77BF0A;">Hello @!</span><span style="color: #5FB3B3;">\r\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;">)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 11</span><span style="color: #0A8DBF;">    const</span><span style="color: #D45ADA;"> PROMPT_TEXT</span><span style="color: #ED4343;"> =</span><span style="color: #1BDDAF;"> $reverse</span><span style="color: #ED4343;">(</span><span style="color: #77BF0A;">&quot;Please type your name: &quot;</span><span style="color: #ED4343;">)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 12</span><span>    </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 13</span><span style="color: #0A8DBF;">    enum</span><span style="color: #DA5A8C;"> States</span><span style="color: #ED4343;"> {</span><span style="color: #D45ADA;">IDLE</span><span style="color: #ED4343;">,</span><span style="color: #D45ADA;"> PROMPT</span><span style="color: #ED4343;">,</span><span style="color: #D45ADA;"> LISTEN</span><span style="color: #ED4343;">,</span><span style="color: #D45ADA;"> HELLO</span><span style="color: #ED4343;">}</span><span style="color: #969696;"> // our state machine</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 14</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 15</span><span>    .clk</span><span style="color: #ED4343;">(</span><span>clk</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 16</span><span>        .rst</span><span style="color: #ED4343;">(</span><span>rst</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 17</span><span style="color: #0A8DBF;">            dff</span><span> state</span><span style="color: #ED4343;">[</span><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span style="color: #DA5A8C;">States</span><span style="color: #ED4343;">)]</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 18</span><span style="color: #ED4343;">        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 19</span><span style="color: #969696;">        // we need our counters to be large enough to store all the indices of our text</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 20</span><span style="color: #0A8DBF;">        dff</span><span> hello_count</span><span style="color: #ED4343;">[</span><span style="color: #1BDDAF;">$clog2</span><span style="color: #ED4343;">(</span><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span style="color: #D45ADA;">HELLO_TEXT</span><span style="color: #ED4343;">,</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">))]</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 21</span><span style="color: #0A8DBF;">        dff</span><span> prompt_count</span><span style="color: #ED4343;">[</span><span style="color: #1BDDAF;">$clog2</span><span style="color: #ED4343;">(</span><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span style="color: #D45ADA;">PROMPT_TEXT</span><span style="color: #ED4343;">,</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">))]</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 22</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 23</span><span style="color: #0A8DBF;">        dff</span><span> name_count</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">5</span><span style="color: #ED4343;">]</span><span style="color: #969696;"> // 5 allows for 2^5 = 32 letters</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 24</span><span style="color: #969696;">        // we need our RAM to have an entry for every value of name_count</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 25</span><span>        simple_ram ram </span><span style="color: #ED4343;">(#</span><span style="color: #D45ADA;">WIDTH</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">), #</span><span style="color: #D45ADA;">ENTRIES</span><span style="color: #ED4343;">(</span><span style="color: #1BDDAF;">$pow</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">2</span><span style="color: #ED4343;">,</span><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span>name_count.q</span><span style="color: #ED4343;">))))</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 26</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 27</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 28</span><span style="color: #0ABFBF;font-weight: bold;">    always</span><span style="color: #ED4343;"> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 29</span><span>        ram.address </span><span style="color: #ED4343;">=</span><span> name_count.q </span><span style="color: #969696;">// use name_count as the address</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 30</span><span>        ram.write_data </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 8hxx</span><span style="color: #969696;">      // don&#39;t care</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 31</span><span>        ram.write_enable </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;">       // read by default</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 32</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 33</span><span>        new_tx </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;">                 // default to no new data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 34</span><span>        tx_data </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 8hxx</span><span style="color: #969696;">             // don&#39;t care</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 35</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 36</span><span style="color: #0ABFBF;font-weight: bold;">        case</span><span style="color: #ED4343;"> (</span><span>state.q</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // our FSM</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 37</span><span style="color: #969696;">            // IDLE: Reset everything and wait for a new byte.</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 38</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">IDLE</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 39</span><span>                hello_count.d </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 40</span><span>                prompt_count.d </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 41</span><span>                name_count.d </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 42</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>new_rx</span><span style="color: #ED4343;">)</span><span style="color: #969696;"> // wait for any letter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 43</span><span>                    state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">PROMPT</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 44</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 45</span><span style="color: #969696;">            // PROMPT: Print out name prompt.</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 46</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">PROMPT</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 47</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (!</span><span>tx_busy</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 48</span><span>                    prompt_count.d </span><span style="color: #ED4343;">=</span><span> prompt_count.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">   // move to the next letter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 49</span><span>                    new_tx </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                            // send data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 50</span><span>                    tx_data </span><span style="color: #ED4343;">=</span><span style="color: #D45ADA;"> PROMPT_TEXT</span><span style="color: #ED4343;">[</span><span>prompt_count.q</span><span style="color: #ED4343;">]</span><span style="color: #969696;"> // send letter from PROMPT_TEXT</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 51</span><span style="color: #0ABFBF;font-weight: bold;">                    if</span><span style="color: #ED4343;"> (</span><span>prompt_count.q </span><span style="color: #ED4343;">==</span><span style="color: #1BDDAF;"> $width</span><span style="color: #ED4343;">(</span><span style="color: #D45ADA;">PROMPT_TEXT</span><span style="color: #ED4343;">,</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">) -</span><span style="color: #A269DC;"> 1</span><span style="color: #ED4343;">)</span><span style="color: #969696;"> // no more letters</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 52</span><span>                        state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">LISTEN</span><span style="color: #969696;">           // change states</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 53</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 54</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 55</span><span style="color: #969696;">            // LISTEN: Listen to the user as they type his/her/their name.</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 56</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">LISTEN</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 57</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (</span><span>new_rx</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // wait for a new byte</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 58</span><span>                    ram.write_data </span><span style="color: #ED4343;">=</span><span> rx_data        </span><span style="color: #969696;">// write the received letter to RAM</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 59</span><span>                    ram.write_enable </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">            // signal we want to write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 60</span><span>                    name_count.d </span><span style="color: #ED4343;">=</span><span> name_count.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;"> // increment the address</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 61</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 62</span><span style="color: #969696;">                    // We aren&#39;t checking tx_busy here that means if someone types super</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 63</span><span style="color: #969696;">                    // fast we could drop bytes. In practice this doesn&#39;t happen.</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 64</span><span>                    new_tx </span><span style="color: #ED4343;">=</span><span> rx_data </span><span style="color: #ED4343;">!=</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> &amp;&amp;</span><span> rx_data </span><span style="color: #ED4343;">!=</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\r</span><span style="color: #77BF0A;">&quot;</span><span style="color: #969696;"> // only echo non-new line characters</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 65</span><span>                    tx_data </span><span style="color: #ED4343;">=</span><span> rx_data </span><span style="color: #969696;">// echo text back so you can see what you type</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 66</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 67</span><span style="color: #969696;">                    // if we run out of space or they pressed enter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 68</span><span style="color: #0ABFBF;font-weight: bold;">                    if</span><span style="color: #ED4343;"> (&amp;</span><span>name_count.q </span><span style="color: #ED4343;">||</span><span> rx_data </span><span style="color: #ED4343;">==</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> ||</span><span> rx_data </span><span style="color: #ED4343;">==</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\r</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 69</span><span>                        state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">HELLO</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 70</span><span>                        name_count.d </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;"> // reset name_count</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 71</span><span style="color: #ED4343;">                    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 72</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 73</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 74</span><span style="color: #969696;">            // HELLO: Prints the hello text with the given name inserted</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 75</span><span style="color: #DA5A8C;">            States</span><span>.</span><span style="color: #D45ADA;">HELLO</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 76</span><span style="color: #0ABFBF;font-weight: bold;">                if</span><span style="color: #ED4343;"> (!</span><span>tx_busy</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // wait for tx to not be busy</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 77</span><span style="color: #0ABFBF;font-weight: bold;">                    if</span><span style="color: #ED4343;"> (</span><span style="color: #D45ADA;">HELLO_TEXT</span><span style="color: #ED4343;">[</span><span>hello_count.q</span><span style="color: #ED4343;">] !=</span><span style="color: #77BF0A;"> &quot;@&quot;</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">  // if we are not at the sentry</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 78</span><span>                        hello_count.d </span><span style="color: #ED4343;">=</span><span> hello_count.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">    // increment to next letter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 79</span><span>                        new_tx </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                           // new data to send</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 80</span><span>                        tx_data </span><span style="color: #ED4343;">=</span><span style="color: #D45ADA;"> HELLO_TEXT</span><span style="color: #ED4343;">[</span><span>hello_count.q</span><span style="color: #ED4343;">]</span><span style="color: #969696;">  // send the letter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 81</span><span style="color: #ED4343;">                    }</span><span style="color: #0ABFBF;font-weight: bold;"> else</span><span style="color: #ED4343;"> {</span><span style="color: #969696;">                                 // we are at the sentry</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 82</span><span>                        name_count.d </span><span style="color: #ED4343;">=</span><span> name_count.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">      // increment the name_count letter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 83</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 84</span><span style="color: #0ABFBF;font-weight: bold;">                        if</span><span style="color: #ED4343;"> (</span><span>ram.read_data </span><span style="color: #ED4343;">!=</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> &amp;&amp;</span><span> ram.read_data </span><span style="color: #ED4343;">!=</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\r</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;">)</span><span style="color: #969696;"> // if we are not at the end</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 85</span><span>                            new_tx </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                                      // send data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 86</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 87</span><span>                        tx_data </span><span style="color: #ED4343;">=</span><span> ram.read_data </span><span style="color: #969696;">// send the letter from the RAM</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 88</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 89</span><span style="color: #969696;">                        // if we are at the end of the name or out of letters to send</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 90</span><span style="color: #0ABFBF;font-weight: bold;">                        if</span><span style="color: #ED4343;"> (</span><span>ram.read_data </span><span style="color: #ED4343;">==</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> ||</span><span> ram.read_data </span><span style="color: #ED4343;">==</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\r</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> || &amp;</span><span>name_count.q</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 91</span><span>                            hello_count.d </span><span style="color: #ED4343;">=</span><span> hello_count.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">  // increment hello_count to pass the sentry</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 92</span><span style="color: #ED4343;">                        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 93</span><span style="color: #ED4343;">                    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 94</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 95</span><span style="color: #969696;">                    // if we have sent all of HELLO_TEXT</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 96</span><span style="color: #0ABFBF;font-weight: bold;">                    if</span><span style="color: #ED4343;"> (</span><span>hello_count.q </span><span style="color: #ED4343;">==</span><span style="color: #1BDDAF;"> $width</span><span style="color: #ED4343;">(</span><span style="color: #D45ADA;">HELLO_TEXT</span><span style="color: #ED4343;">,</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">) -</span><span style="color: #A269DC;"> 1</span><span style="color: #ED4343;">)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 97</span><span>                        state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">IDLE</span><span style="color: #969696;"> // return to IDLE</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 98</span><span style="color: #ED4343;">                }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 99</span><span style="color: #ED4343;">        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">100</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">101</span><span style="color: #ED4343;">}</span></span></code></pre><h2 id="no-more-rom">No More ROM</h2>
+<p>So unlike last tutorial, we aren't going to use an explicit ROM module.
+This is because some convenient features of Lucid allow us to easily use constants with strings as ROMs.
+Let us take a look at the constant declaration.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">10</span><span style="color: #0A8DBF;">const</span><span style="color: #D45ADA;"> HELLO_TEXT</span><span style="color: #ED4343;"> =</span><span style="color: #1BDDAF;"> $reverse</span><span style="color: #ED4343;">(</span><span style="color: #77BF0A;">&quot;</span><span style="color: #5FB3B3;">\r\n</span><span style="color: #77BF0A;">Hello @!</span><span style="color: #5FB3B3;">\r\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;">)</span><span style="color: #969696;"> // reverse so index 0 is the left most letter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">11</span><span style="color: #0A8DBF;">const</span><span style="color: #D45ADA;"> PROMPT_TEXT</span><span style="color: #ED4343;"> =</span><span style="color: #1BDDAF;"> $reverse</span><span style="color: #ED4343;">(</span><span style="color: #77BF0A;">&quot;Please type your name: &quot;</span><span style="color: #ED4343;">)</span></span></code></pre>
+<p>Here we are using a function called <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$reverse</span><span style="color: #ED4343;">()</span></code>.
+This function takes a constant expression and reverses the order of the top most dimension of the array.
+Since strings are 2D arrays with the top most dimension being the letter order, this is exactly the same as typing the string backwards like we did in the last tutorial.
+This is just a little bit cleaner and easier to deal with.</p>
+<p>Because strings are 2D arrays, we can simply use <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">HELLO_TEXT</span><span style="color: #ED4343;">[</span><span>i</span><span style="color: #ED4343;">]</span></code> to access the <code class="language-lucid" data-lang="lucid"><span>i</span></code>th letter of it.</p>
+<p>Note that we are using the @ symbol in place of a name.
+This will signal to our design where to insert the name that was recorded.</p>
+<h2 id="modules-and-dffs">Modules and DFFs</h2>
+<p>Just like before we have an FSM <code class="language-lucid" data-lang="lucid"><span>state</span></code>.
+This will store the current state of our module.
+<code class="language-lucid" data-lang="lucid"><span style="color: #DA5A8C;">States</span><span>.</span><span style="color: #D45ADA;">IDLE</span></code> is where we will start, and it will initialize everything.
+<code class="language-lucid" data-lang="lucid"><span style="color: #DA5A8C;">States</span><span>.</span><span style="color: #D45ADA;">PROMPT</span></code> will print the prompt asking for your name.
+<code class="language-lucid" data-lang="lucid"><span style="color: #DA5A8C;">States</span><span>.</span><span style="color: #D45ADA;">LISTEN</span></code> will listen to you type your name and echo it back.
+Finally, <code class="language-lucid" data-lang="lucid"><span style="color: #DA5A8C;">States</span><span>.</span><span style="color: #D45ADA;">HELLO</span></code> will greet you personally.</p>
+<p>We need counters to keep track of what letter in each ROM we are currently positioned.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">20</span><span style="color: #0A8DBF;">dff</span><span> hello_count</span><span style="color: #ED4343;">[</span><span style="color: #1BDDAF;">$clog2</span><span style="color: #ED4343;">(</span><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span style="color: #D45ADA;">HELLO_TEXT</span><span style="color: #ED4343;">,</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">))]</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">21</span><span style="color: #0A8DBF;">dff</span><span> prompt_count</span><span style="color: #ED4343;">[</span><span style="color: #1BDDAF;">$clog2</span><span style="color: #ED4343;">(</span><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span style="color: #D45ADA;">PROMPT_TEXT</span><span style="color: #ED4343;">,</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">))]</span></span></code></pre>
+<p>Let us take a look at <code class="language-lucid" data-lang="lucid"><span>hello_count</span></code>.
+We need it to be wide enough so that we can index all the letters in <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">HELLO_TEXT</span></code>.
+We can get how many letters there are in the string by using the <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">()</span></code> function.</p>
+<p>The <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span>expr</span><span style="color: #ED4343;">,</span><span> dim</span><span style="color: #ED4343;">)</span></code> function takes two arguments.
+<code class="language-lucid" data-lang="lucid"><span>expr</span></code> is the value to get width of and <code class="language-lucid" data-lang="lucid"><span>dim</span></code> is the dimension along we're measuring.
+If <code class="language-lucid" data-lang="lucid"><span>expr</span></code> is a 1D array or bit, then <code class="language-lucid" data-lang="lucid"><span>dim</span></code> is optional and assumed to be <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">0</span></code>.</p>
+<p>Because <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">HELLO_TEXT</span></code> is a multidimensional array, we need to specify <code class="language-lucid" data-lang="lucid"><span>dim</span></code> explicitly as <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">0</span></code> to get the outermost dimension.
+With <code class="language-lucid" data-lang="lucid"><span>dim</span></code> as <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">0</span></code>, <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">()</span></code> will return the number of letters.
+If it was <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">1</span></code> instead, <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">()</span></code> would return <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">8</span></code> since each letter is 8 bits wide.</p>
+<p>We can then use the <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$clog2</span><span style="color: #ED4343;">()</span></code> function as before to make sure it is large enough to store values from <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">0</span></code> to <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span style="color: #D45ADA;">HELLO_TEXT</span><span style="color: #ED4343;">,</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">)-</span><span style="color: #A269DC;">1</span></code>.</p>
+<p>Next take a look at <code class="language-lucid" data-lang="lucid"><span>name_count</span></code>. This will be used to index into the RAM.
+We can set this width to be whatever we want, but the size of the RAM will grow exponentially with it.
+I set it to 5 which will allow for a name of 2<sup>5</sup>, or 32 letters long.
+We will play with this towards the end of the tutorial.</p>
+<p>We need the size of the RAM to match the size of <code class="language-lucid" data-lang="lucid"><span>name_count</span></code>.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">25</span><span>simple_ram ram </span><span style="color: #ED4343;">(#</span><span style="color: #D45ADA;">WIDTH</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">), #</span><span style="color: #D45ADA;">ENTRIES</span><span style="color: #ED4343;">(</span><span style="color: #1BDDAF;">$pow</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">2</span><span style="color: #ED4343;">,</span><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span>name_count.q</span><span style="color: #ED4343;">))))</span></span></code></pre>
+<p>Here we are using the function <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$pow</span><span style="color: #ED4343;">()</span></code> which takes two constants and returns the first to the power of the second.
+In this case, <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span>name_count.q</span><span style="color: #ED4343;">)</span></code> is <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">5</span></code>, so 2<sup>5</sup> is 32.
+By using <code class="language-lucid" data-lang="lucid"><span style="color: #1BDDAF;">$width</span><span style="color: #ED4343;">(</span><span>name_count.q</span><span style="color: #ED4343;">)</span></code> instead of typing in 5 or 32 directly, we ensure that if we change the width of <code class="language-lucid" data-lang="lucid"><span>name_count</span></code> then everything will still work.</p>
+<h3 id="the-fsm">The FSM</h3>
+<p>The <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">IDLE</span></code> and <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">PROMPT</span></code> states should look very familiar to the last tutorial so we will jump to the <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">LISTEN</span></code> state.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">55</span><span style="color: #969696;">// LISTEN: Listen to the user as they type his/her name.</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">56</span><span style="color: #DA5A8C;">States</span><span>.</span><span style="color: #D45ADA;">LISTEN</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">57</span><span style="color: #0ABFBF;font-weight: bold;">    if</span><span style="color: #ED4343;"> (</span><span>new_rx</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // wait for a new byte</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">58</span><span>        ram.write_data </span><span style="color: #ED4343;">=</span><span> rx_data        </span><span style="color: #969696;">// write the received letter to RAM</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">59</span><span>        ram.write_enable </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">            // signal we want to write</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">60</span><span>        name_count.d </span><span style="color: #ED4343;">=</span><span> name_count.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;"> // increment the address</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">61</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">62</span><span style="color: #969696;">        // We aren&#39;t checking tx_busy here that means if someone types super</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">63</span><span style="color: #969696;">        // fast we could drop bytes. In practice this doesn&#39;t happen.</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">64</span><span>        new_tx </span><span style="color: #ED4343;">=</span><span> rx_data </span><span style="color: #ED4343;">!=</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> &amp;&amp;</span><span> rx_data </span><span style="color: #ED4343;">!=</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\r</span><span style="color: #77BF0A;">&quot;</span><span style="color: #969696;"> // only echo non-new line characters</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">65</span><span>        tx_data </span><span style="color: #ED4343;">=</span><span> rx_data </span><span style="color: #969696;">// echo text back so you can see what you type</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">66</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">67</span><span style="color: #969696;">        // if we run out of space or they pressed enter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">68</span><span style="color: #0ABFBF;font-weight: bold;">        if</span><span style="color: #ED4343;"> (&amp;</span><span>name_count.q </span><span style="color: #ED4343;">||</span><span> rx_data </span><span style="color: #ED4343;">==</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> ||</span><span> rx_data </span><span style="color: #ED4343;">==</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\r</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">69</span><span>            state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">HELLO</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">70</span><span>            name_count.d </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 0</span><span style="color: #969696;"> // reset name_count</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">71</span><span style="color: #ED4343;">        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">72</span><span style="color: #ED4343;">    }</span></span></code></pre>
+<p>Here we wait until <code class="language-lucid" data-lang="lucid"><span>new_rx</span></code> is <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">1</span></code>.
+This signals that we have a new byte to process and that the data on <code class="language-lucid" data-lang="lucid"><span>rx_data</span></code> is valid.
+We then write <code class="language-lucid" data-lang="lucid"><span>rx_data</span></code> into our RAM.
+We are writing to the address specified by <code class="language-lucid" data-lang="lucid"><span>name_count.q</span></code> as <code class="language-lucid" data-lang="lucid"><span>ram.address</span></code> is set to this in the beginning of the always block.</p>
+<p>We also need to send the character we received back so that you can see your name as you type it.
+We simply set <code class="language-lucid" data-lang="lucid"><span>new_tx</span></code> to <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">1</span></code> and <code class="language-lucid" data-lang="lucid"><span>tx_data</span></code> to <code class="language-lucid" data-lang="lucid"><span>rx_data</span></code>.
+Note that we aren't checking <code class="language-lucid" data-lang="lucid"><span>tx_busy</span></code> so it is possible this byte will be dropped.
+However, in practice you can't type fast enough for this to be an issue.
+If you wanted to make this more robust you would need to buffer the received letters and send them out only when <code class="language-lucid" data-lang="lucid"><span>tx_busy</span></code> was <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">0</span></code>.</p>
+<p>The if statement is used to know when to stop.
+We have two conditions to stop on.
+The first is if we simply run out of space.
+To check this, we use <code class="language-lucid" data-lang="lucid"><span style="color: #ED4343;">&amp;</span><span>name_count.q</span></code>.
+The <code class="language-lucid" data-lang="lucid"><span style="color: #ED4343;">&amp;</span></code> operator here <strong>and</strong>s all the bits of <code class="language-lucid" data-lang="lucid"><span>name_count.q</span></code> together into a single bit.
+This tells us if all the bits of <code class="language-lucid" data-lang="lucid"><span>name_count.q</span></code> are <code class="language-lucid" data-lang="lucid"><span style="color: #A269DC;">1</span></code>.
+The second condition is that the user pressed the enter key.
+We want to accept <code class="language-lucid" data-lang="lucid"><span style="color: #77BF0A;">&quot;</span><span style="color: #5FB3B3;">\n</span><span style="color: #77BF0A;">&quot;</span></code> or <code class="language-lucid" data-lang="lucid"><span style="color: #77BF0A;">&quot;</span><span style="color: #5FB3B3;">\r</span><span style="color: #77BF0A;">&quot;</span></code> as a stop character so we check for both.</p>
+<p>When we are moving onto the next state, notice that we reset <code class="language-lucid" data-lang="lucid"><span>name_count</span></code>.
+This is so that we can start printing the name from the beginning.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 74</span><span style="color: #969696;">// HELLO: Prints the hello text with the given name inserted</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 75</span><span style="color: #DA5A8C;">States</span><span>.</span><span style="color: #D45ADA;">HELLO</span><span style="color: #ED4343;">:</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 76</span><span style="color: #0ABFBF;font-weight: bold;">    if</span><span style="color: #ED4343;"> (!</span><span>tx_busy</span><span style="color: #ED4343;">) {</span><span style="color: #969696;"> // wait for tx to not be busy</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 77</span><span style="color: #0ABFBF;font-weight: bold;">        if</span><span style="color: #ED4343;"> (</span><span style="color: #D45ADA;">HELLO_TEXT</span><span style="color: #ED4343;">[</span><span>hello_count.q</span><span style="color: #ED4343;">] !=</span><span style="color: #77BF0A;"> &quot;@&quot;</span><span style="color: #ED4343;">) {</span><span style="color: #969696;">  // if we are not at the sentry</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 78</span><span>            hello_count.d </span><span style="color: #ED4343;">=</span><span> hello_count.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">    // increment to next letter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 79</span><span>            new_tx </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                           // new data to send</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 80</span><span>            tx_data </span><span style="color: #ED4343;">=</span><span style="color: #D45ADA;"> HELLO_TEXT</span><span style="color: #ED4343;">[</span><span>hello_count.q</span><span style="color: #ED4343;">]</span><span style="color: #969696;">  // send the letter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 81</span><span style="color: #ED4343;">        }</span><span style="color: #0ABFBF;font-weight: bold;"> else</span><span style="color: #ED4343;"> {</span><span style="color: #969696;">                                 // we are at the sentry</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 82</span><span>            name_count.d </span><span style="color: #ED4343;">=</span><span> name_count.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">      // increment the name_count letter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 83</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 84</span><span style="color: #0ABFBF;font-weight: bold;">            if</span><span style="color: #ED4343;"> (</span><span>ram.read_data </span><span style="color: #ED4343;">!=</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> &amp;&amp;</span><span> ram.read_data </span><span style="color: #ED4343;">!=</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\r</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;">)</span><span style="color: #969696;"> // if we are not at the end</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 85</span><span>                new_tx </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">                                      // send data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 86</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 87</span><span>            tx_data </span><span style="color: #ED4343;">=</span><span> ram.read_data </span><span style="color: #969696;">// send the letter from the RAM</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 88</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 89</span><span style="color: #969696;">            // if we are at the end of the name or out of letters to send</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 90</span><span style="color: #0ABFBF;font-weight: bold;">            if</span><span style="color: #ED4343;"> (</span><span>ram.read_data </span><span style="color: #ED4343;">==</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\n</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> ||</span><span> ram.read_data </span><span style="color: #ED4343;">==</span><span style="color: #77BF0A;"> &quot;</span><span style="color: #5FB3B3;">\r</span><span style="color: #77BF0A;">&quot;</span><span style="color: #ED4343;"> || &amp;</span><span>name_count.q</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 91</span><span>                hello_count.d </span><span style="color: #ED4343;">=</span><span> hello_count.q </span><span style="color: #ED4343;">+</span><span style="color: #A269DC;"> 1</span><span style="color: #969696;">  // increment hello_count to pass the sentry</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 92</span><span style="color: #ED4343;">            }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 93</span><span style="color: #ED4343;">        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 94</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 95</span><span style="color: #969696;">        // if we have sent all of HELLO_TEXT</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 96</span><span style="color: #0ABFBF;font-weight: bold;">        if</span><span style="color: #ED4343;"> (</span><span>hello_count.q </span><span style="color: #ED4343;">==</span><span style="color: #1BDDAF;"> $width</span><span style="color: #ED4343;">(</span><span style="color: #D45ADA;">HELLO_TEXT</span><span style="color: #ED4343;">,</span><span style="color: #A269DC;"> 0</span><span style="color: #ED4343;">) -</span><span style="color: #A269DC;"> 1</span><span style="color: #ED4343;">)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 97</span><span>            state.d </span><span style="color: #ED4343;">=</span><span style="color: #DA5A8C;"> States</span><span>.</span><span style="color: #D45ADA;">IDLE</span><span style="color: #969696;"> // return to IDLE</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 98</span><span style="color: #ED4343;">    }</span></span></code></pre>
+<p>In the <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">HELLO</span></code> state, we are going to use two counters, <code class="language-lucid" data-lang="lucid"><span>hello_count</span></code> and <code class="language-lucid" data-lang="lucid"><span>name_count</span></code>.
+First we will start by sending each letter of <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">HELLO_TEXT</span></code>.
+However, once we hit the <code class="language-lucid" data-lang="lucid"><span style="color: #77BF0A;">&quot;@&quot;</span></code> letter we will send all the letters in our RAM.
+Once that is done, we will finish sending the rest of <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">HELLO_TEXT</span></code>.</p>
+<p>Once everything has been sent, we return to the <code class="language-lucid" data-lang="lucid"><span style="color: #D45ADA;">IDLE</span></code> state to await another key press to start it all over again.</p>
+<h2 id="the-top-level">The Top Level</h2>
+<p>The top level tile file is exactly the same as last time since the interface to our <code class="language-lucid" data-lang="lucid"><span>greeter</span></code> module is the same.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="lucid"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 1</span><span style="color: #FAAC1F;font-weight: bold;">module</span><span> alchitry_top </span><span style="color: #ED4343;">(</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 2</span><span style="color: #0A8DBF;">    input</span><span> clk</span><span style="color: #ED4343;">,</span><span style="color: #969696;">              // 100MHz clock</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 3</span><span style="color: #0A8DBF;">    input</span><span> rst_n</span><span style="color: #ED4343;">,</span><span style="color: #969696;">            // reset button (active low)</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 4</span><span style="color: #0A8DBF;">    output</span><span> led</span><span style="color: #ED4343;">[</span><span style="color: #A269DC;">8</span><span style="color: #ED4343;">],</span><span style="color: #969696;">          // 8 user controllable LEDs</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 5</span><span style="color: #0A8DBF;">    input</span><span> usb_rx</span><span style="color: #ED4343;">,</span><span style="color: #969696;">           // USB-&gt;Serial input</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 6</span><span style="color: #0A8DBF;">    output</span><span> usb_tx           </span><span style="color: #969696;">// USB-&gt;Serial output</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 7</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 8</span><span>    </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;"> 9</span><span style="color: #0A8DBF;">    sig</span><span> rst                 </span><span style="color: #969696;">// reset signal</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">10</span><span>    </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">11</span><span>    .clk</span><span style="color: #ED4343;">(</span><span>clk</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">12</span><span style="color: #969696;">        // The reset conditioner is used to synchronize the reset signal to the FPGA</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">13</span><span style="color: #969696;">        // clock. This ensures the entire FPGA comes out of reset at the same time.</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">14</span><span>        reset_conditioner reset_cond</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">15</span><span>        </span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">16</span><span>        .rst</span><span style="color: #ED4343;">(</span><span>rst</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">17</span><span style="color: #ED4343;">            #</span><span style="color: #D45ADA;">BAUD</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">1_000_000</span><span style="color: #ED4343;">), #</span><span style="color: #D45ADA;">CLK_FREQ</span><span style="color: #ED4343;">(</span><span style="color: #A269DC;">100_000_000</span><span style="color: #ED4343;">) {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">18</span><span>                uart_rx rx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">19</span><span>                uart_tx tx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">20</span><span style="color: #ED4343;">            }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">21</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">22</span><span>            greeter greeter</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">23</span><span style="color: #ED4343;">        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">24</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">25</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">26</span><span style="color: #0ABFBF;font-weight: bold;">    always</span><span style="color: #ED4343;"> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">27</span><span>        reset_cond.in </span><span style="color: #ED4343;">= ~</span><span>rst_n  </span><span style="color: #969696;">// input raw inverted reset signal</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">28</span><span>        rst </span><span style="color: #ED4343;">=</span><span> reset_cond.out    </span><span style="color: #969696;">// conditioned reset</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">29</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">30</span><span>        led </span><span style="color: #ED4343;">=</span><span style="color: #A269DC;"> 8h00</span><span style="color: #969696;">              // turn LEDs off</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">31</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">32</span><span>        rx.rx </span><span style="color: #ED4343;">=</span><span> usb_rx          </span><span style="color: #969696;">// connect rx input</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">33</span><span>        usb_tx </span><span style="color: #ED4343;">=</span><span> tx.tx          </span><span style="color: #969696;">// connect tx output</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">34</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">35</span><span>        greeter.new_rx </span><span style="color: #ED4343;">=</span><span> rx.new_data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">36</span><span>        greeter.rx_data </span><span style="color: #ED4343;">=</span><span> rx.data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">37</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">38</span><span>        tx.new_data </span><span style="color: #ED4343;">=</span><span> greeter.new_tx</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">39</span><span>        tx.data </span><span style="color: #ED4343;">=</span><span> greeter.tx_data</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">40</span><span>        greeter.tx_busy </span><span style="color: #ED4343;">=</span><span> tx.busy</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">41</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">42</span><span style="color: #ED4343;">    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: #7F7F7F;">43</span><span style="color: #ED4343;">}</span></span></code></pre><h2 id="building-the-project">Building the Project</h2>
+<p>You should now be all set to build the project.
+Once the project has built successfully, load it onto your board and open up the serial port monitor to test it out.
+Note that you have to send it a letter to get it to prompt you for your name.</p>
+<p>Here is some demo output.</p>
+<pre class="giallo" style="color: #FFFFFF; background-color: #282828;" ><code data-lang="plain"><span class="giallo-l"><span>Please type your name: Justin</span></span>
+<span class="giallo-l"><span>Hello Justin!</span></span>
+<span class="giallo-l"><span>Please type your name: Steve</span></span>
+<span class="giallo-l"><span>Hello Steve!</span></span>
+<span class="giallo-l"><span>Please type your name: 01234567890123456789012345678901</span></span>
+<span class="giallo-l"><span>Hello 01234567890123456789012345678901!</span></span></code></pre>
+<p>Notice that the moment you type 32 letters it cuts you off and says hello.</p>
+
+    </div>
+    
+
+    <footer class="post-footer">
+        
+
+        
+        
+
+
+
+<nav class="paginav">
+    
+        
+        <a class="prev" href="https://alchitry.com/tutorials/starter/roms-and-fsms/">
+            <span class="title">« Prev</span>
+            <br>
+            <span>ROMs and FSMs</span>
+        </a>
+        
+        
+    
+</nav>
+
+
+        
+        
+    </footer>
+
+</article>
+
+    </main>
+    
+    <footer class="footer">
+    <div>
+        <div class="social-icons">
+    
+    <a href="https://github.com/alchitry" target="_blank" rel="noopener noreferrer me" title="GitHub">
+        
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path
+        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+    </path>
+</svg>
+
+
+    </a>
+    
+    <a href="https://youtube.com/c/alchitry" target="_blank" rel="noopener noreferrer me" title="YouTube">
+        
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path
+        d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+    </path>
+    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+</svg>
+
+
+    </a>
+    
+    <a href="https://alchitry.com/atom.xml" target="_blank" rel="noopener noreferrer me" title="RSS">
+        
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 11a9 9 0 0 1 9 9" />
+    <path d="M4 4a16 16 0 0 1 16 16" />
+    <circle cx="5" cy="19" r="1" />
+</svg>
+
+
+    </a>
+    
+</div>
+
+        <span>&copy; 2026 <a href="https://alchitry.com">Alchitry</a></span>
+    </div>
+</footer>
+
+
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"><path d="M440-320h80v-168l64 64 56-56-160-160-160 160 56 56 64-64v168Zm40 240q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+</a>
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+
+
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+
+
+<script>
+    /* Open */
+    function openNav() {
+        document.getElementById("overlayNav").style.display = "block";
+    }
+
+    /* Close */
+    function closeNav() {
+        document.getElementById("overlayNav").style.display = "none";
+    }
+</script>
+
+
+
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerText = 'copy';
+
+        function copyingDone() {
+            copybutton.innerText = 'copied!';
+            setTimeout(() => {
+                copybutton.innerText = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            let codeText = '';
+
+            // 1. Check if the codeblock contains Giallo line spans (or legacy table line numbers)
+            const gialloLines = codeblock.querySelectorAll('.giallo-l');
+            const tableRows = codeblock.querySelectorAll('table tr');
+
+            if (gialloLines.length > 0) {
+                const lines = [];
+                gialloLines.forEach(line => {
+                    const clone = line.cloneNode(true);
+                    clone.querySelectorAll('.giallo-ln').forEach(ln => ln.remove());
+                    lines.push(clone.textContent);
+                });
+                codeText = lines.join('\n');
+            } else if (tableRows.length > 0) {
+                const lines = [];
+                tableRows.forEach(row => {
+                    // The actual code is in the last TD
+                    const codeCell = row.lastElementChild;
+                    if (codeCell) {
+                        let cellText = codeCell.textContent;
+
+                        if (cellText.endsWith('\n')) {
+                            cellText = cellText.slice(0, -1);
+                        }
+
+                        lines.push(cellText);
+                    }
+                });
+                codeText = lines.join('\n');
+            } else {
+                // 2. Plain code block, use standard text extraction
+                codeText = codeblock.textContent;
+            }
+
+            // 3. Copy the cleaned text to clipboard
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeText);
+                copyingDone();
+                return;
+            }
+
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = codeText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) {
+                console.error('Copy failed', e);
+            }
+            document.body.removeChild(textArea);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            // td containing LineNos
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            // table containing LineNos and code
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            // code blocks not having highlight as parent class
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://alchitry.com/elasticlunr.min.js"></script>
+<script type="text/javascript" src="https://alchitry.com/search.js"></script>
+<script type="text/javascript" src="https://alchitry.com/pinout-resizer.js"></script>
+<script type="text/javascript" src="https://alchitry.com/details-animation.js"></script>
+<script type="module" src="https://alchitry.com/table-toggles.js"></script>
+    
+</body>
+</html>
