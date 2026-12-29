@@ -41,6 +41,10 @@ Or get it from the [Microsoft Store](https://apps.microsoft.com/detail/9nrzgb6ph
 </a>
 </div>
 
+Or get it from the [Arch User Repository](https://aur.archlinux.org/packages/alchitry-labs-nightly-bin).
+
+Note that 2.1.0 won't be released from the Microsoft Store and is signed directly now.
+
 ## Builders
 
 If you have an Au or Pt, you need to install [Vivado](@/tutorials/introduction/vivado.md).
